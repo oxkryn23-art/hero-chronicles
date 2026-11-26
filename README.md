@@ -175,6 +175,15 @@ Without Docker: `npm --prefix web run build:release`, then
 the built client on `:8787`. The server keeps its state in `DATA_DIR`
 (snapshot + rotating backups, see `docs/RESTORE.md`).
 
+### Render (the public demo)
+
+`render.yaml` is a Render Blueprint for the free plan: one Docker web service built
+from the `Dockerfile`, with a generated `SEED_SALT`.
+[Deploy it on Render](https://render.com/deploy?repo=https://github.com/oxkryn23-art/hero-chronicles).
+The free service sleeps after 15 idle minutes and has no persistent disk, so the
+state starts fresh after a sleep or a deploy. Auto-deploy is off because every
+build clones the Git LFS sprites; deploy by hand from the Render dashboard.
+
 ## Docs
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — how the engine, the server and the client fit together
