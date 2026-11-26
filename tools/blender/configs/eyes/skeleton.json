@@ -1,0 +1,50 @@
+{
+  "_note": "Glowing eyes, option B (the designer's pick 2026-10-09): two ember spheres in the empty sockets, Child Of the head bone (the skull is weighted to the head alone). Colours are EYE_GLOWS.ember (monsterAvatarAura.ts). Render: tools/blender/configs/skeleton.json with base_blend pointed at the copy, in its own job order. See tools/pack_monster_eyes.py.",
+  "render_config": "tools/blender/configs/skeleton.json",
+  "bone": "mixamorig:Head",
+  "eyes": [
+    [
+      -0.034,
+      -0.063,
+      0.868
+    ],
+    [
+      0.034,
+      -0.063,
+      0.868
+    ]
+  ],
+  "radius": 0.019,
+  "core": [
+    255,
+    200,
+    120
+  ],
+  "color": [
+    255,
+    110,
+    25
+  ],
+  "rim": [
+    150,
+    40,
+    8
+  ],
+  "strength": 1.0,
+  "gate": {
+    "hue": [
+      0,
+      50
+    ],
+    "sat": 0.45,
+    "val": 0.45
+  },
+  "alpha_before": {
+    "skeleton_front_idle": "11b9553dba8eb9a9",
+    "skeleton_front_hit": "d3e60158e346766a",
+    "skeleton_front_dead": "791bf088c869cce4",
+    "skeleton_front_spell1": "f74735e5af9acd13",
+    "skeleton_front_spell2": "f74735e5af9acd13",
+    "skeleton_front_spell3": "d47b9ace6a1051e7"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "avatar_skin_smooth": 5.0,
+  "_note_avatar_skin": "render_avatar.py only (the sprites never read it). The light on the skin smoothed and the texture kept (tools/blender/skin_smooth.py): sigma 5 px, no tone. Turned on 2026-09-29 for every head avatar but dagerna's own V3, after measuring the faceting on all ten. Remove the key, or --skin-smooth 0, for the render without it.",
+  "avatar_specular": 0.0,
+  "_note_avatar_specular": "render_avatar.py only (the sprites never read it). Her body material ships Specular IOR Level 1.0. At 0 her face keeps its modelling (large-scale light range 52 -> 69 L*, darker shadows) and her hair loses some sheen (relief 3.44 -> 2.67). Measured 2026-09-28; the designer's pick.",
+  "_comment": "Flena's own PERSISTED render recipe — kept in the repo (not a temporary folder) so a re-render never needs re-deriving face_fix/frame_fill/views from scratch. base_blend/out_dir are absolute machine paths (matches every other config field here — this recipe is developer-machine-specific, same as render_opcam.py's own hardcoded precedent). Re-render: blender -b --python tools/blender/render_character.py -- tools/blender/configs/flena.json",
+  "base_blend": "render-sources/lukHra.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/flena_render_out",
+  "face_fix": 0.0,
+  "resolution": 1024,
+  "frame_fill": 0.43,
+  "views": {
+    "ne": 160,
+    "nw": 200,
+    "se": 340,
+    "sw": 20
+  },
+  "attack_anims": ["spell1"],
+  "attack_yaws": [-45.0, -22.5, 0.0, 22.5, 45.0],
+  "attack_yaw_tags": ["m45", "m22", "00", "p22", "p45"],
+  "jobs": [
+    {
+      "src": "mixamo.com",
+      "out": "idle",
+      "freeze_legs": false,
+      "ref_mode": "median"
+    },
+    {
+      "src": "mixamo.com.001",
+      "out": "spell1",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.001",
+      "out": "spell2",
+      "reuse": "spell1"
+    },
+    {
+      "src": "mixamo.com.001",
+      "out": "spell3",
+      "reuse": "spell1"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0",
+      "frame_start": 5,
+      "frame_end": 40
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    }
+  ],
+  "mask_protect": [
+    "Meshy_Meshy_Model_mesh_node",
+    "Meshy_Meshy_Model_mesh_node.001"
+  ],
+  "_note_mask": "The 'skin' attribute is painted in THIS file (11815 of 152834 body vertices). mask_protect is the bow (mixamorig:LeftForeArm) and the quiver (mixamorig:Spine1); neither carries 'skin', so both would otherwise be recoloured. out_dir's folder was archer01_render_out until 2026-09-15, renamed to match this config. The mask render itself has not been run yet: four views times every yaw-tagged spell is about three hours."
+}

@@ -1,0 +1,19 @@
+{
+  "superseded": true,
+  "_comment": "SUPERSEDED - DO NOT RUN. dagerna.json now carries this same 1-80 trim on its own hit job, so this file only re-renders what that pass already produced. Worse, it has no cam_ref_action, so it calibrates the rig off the HIT take's first frame instead of the idle's - and cam_setup scales body+prop together, so a pass whose reference frame holds the dagger differently renders a differently-sized character into the same staging tree (the mechanism that shipped deathknight's spell3 18% too small). Kept because repack_sheets.py's dagerna block cites it as the record of where the trim came from. CHAR_CONFIGS lists only dagerna.json, so the packer already ignores this file.",
+  "base_blend": "render-sources/dagernaNew.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/dagerna_render_out",
+  "face_fix": 20.0,
+  "frame_fill": 0.88,
+  "jobs": [
+    {
+      "src": "mixamo.com.005",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0",
+      "frame_start": 1,
+      "frame_end": 80
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+/* The landscape stage (landscapeStage.ts): every rule here is under
+   `html.ls-stage`, which only a touch-first device ever gets, so none of it
+   reaches a desktop. */
+
+/* The letterbox: what lies around the 1920x1080 stage when the screen is not
+   16:9. Dark, in the Onyx & Gold palette, lit a little from the stage's
+   middle - nothing stretched, nothing of the game repeated. */
+html.ls-stage {
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 50%, rgba(232, 196, 118, 0.07), rgba(232, 196, 118, 0) 70%),
+    radial-gradient(ellipse at 50% 50%, #15120d 0%, #0a0907 55%, #040303 100%);
+  /* no pinch and no double-tap zoom of the stage; lists still scroll */
+  touch-action: pan-x pan-y;
+}
+html.ls-stage body {
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  /* The stage is centred in the whole screen; a notch, where there is one,
+     falls in the letterbox. */
+  padding: 0;
+}
+
+/* THE stage. Fixed 1920x1080 CSS px at a whole-px offset, so nothing in it is
+   drawn at half a pixel. `contain: layout paint` makes it the containing block
+   of every `position: fixed` element inside (a full-screen layer is the stage,
+   not the screen) and clips what would spill into the letterbox. */
+html.ls-stage #app {
+  position: fixed;
+  left: var(--ls-x, 0px);
+  top: var(--ls-y, 0px);
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  contain: layout paint;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px rgba(232, 196, 118, 0.14), 0 0 48px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------------------------------------------------------------------------
+   What sizes itself to the VIEWPORT (vw / vh / dvh), re-pointed at the stage.
+   The page zoom makes the viewport at least 1920x1080, so a `min()` of a px cap
+   and a viewport term resolves as at 1920x1080 already; these are the rules
+   whose result would differ. Each value is the original expression with
+   100vw = 1920px and 100vh = 100dvh = 1080px. landscapeStage.test.ts reads
+   every one of them back out of its component, so a rule changed there fails
+   the test instead of silently drifting from its copy here.
+   --------------------------------------------------------------------------- */
+
+/* World.svelte - the village fills the stage, not a taller tablet screen. */
+html.ls-stage .world { height: 1080px; }
+
+/* Landing.svelte - the front page: its frame is the window's height; on the
+   stage it is the stage's. Everything inside is cut from the frame itself
+   (container units), so this is the one rule. */
+html.ls-stage .landing { height: 1080px; }
+
+/* The window over the landing - the name - is cut in desktop px: on the stage (~0.37x on 844x390) its words read
+   ~5 px and its button is a small target, so it is drawn twice as large. */
+html.ls-stage .name .card { zoom: 2; }
+
+/* The tutorial and every conversation - TutorialCoach.svelte's bar and card,
+   Dialogue.svelte's box - are cut in desktop px too: on the stage their words
+   read ~6 px, so they are drawn twice as large
+   (STAGE_WORDS_ZOOM, landscapeStage.ts). The bar is placed by its own px
+   (bottom, the coach's `top`), which a zoom on it would double, so its
+   CONTENT is zoomed and the bar made as wide as that needs; the coach reads
+   the same factor for where the bar stands (stageWords()). */
+html.ls-stage .coach .bar { width: min(1440px, 94%); padding: 24px 32px; gap: 24px; }
+html.ls-stage .coach .bar > * { zoom: 2; }
+html.ls-stage .infowrap .info { zoom: 2; }
+html.ls-stage .dlg .box { zoom: 2; }
+
+/* LocationIntro.svelte - a region fight's chapter card, cut in vw. NOT a
+   restatement of its 1920 sizes, unlike the rules above: the stage shrinks
+   the 1920-wide page to the phone (~0.37x on 844x390), and at its 1920 sizes
+   the line read ~8 px on the glass, so the words are set larger here (the
+   line ~12 px; landscapeStage.test.ts holds that none of them is left in vw). */
+html.ls-stage .locintro .lettering { width: 813px; }
+html.ls-stage .locintro .lb { height: 103px; }
+html.ls-stage .locintro .name { font-size: calc(1920px * 0.052); }
+html.ls-stage .locintro .ch { font-size: 30px; }
+html.ls-stage .locintro .rule { gap: 14px; margin: 9px 0 4px; }
+html.ls-stage .locintro .rule i { width: 220px; }
+html.ls-stage .locintro .part { font-size: 46px; margin-top: 12px; }
+html.ls-stage .locintro .sub { font-size: 26px; margin-top: 10px; }
+html.ls-stage .locintro .quote { font-size: 32px; margin-top: 16px; max-width: 1500px; }
+html.ls-stage .locintro .foot { font-size: 32px; }
+/* the diamonds and lines in px, at twice their 1920 size: at ~0.37x they would draw 1-3 px */
+html.ls-stage .locintro .rule i { height: 6px; background-size: 100% 2px, 100% 2px; }
+html.ls-stage .locintro .rule s { width: 8px; height: 8px; }
+html.ls-stage .locintro .rule b { width: 18px; height: 18px; border-width: 2px; box-shadow: inset 0 0 0 4px var(--ob-deep), inset 0 0 0 6px rgba(228, 192, 126, 0.85), 0 0 18px rgba(228, 192, 126, 0.35); }
+html.ls-stage .locintro :is(.ch i, .sub::before, .sub::after, .foot i) { height: 2px; }
+html.ls-stage .locintro .foot b { width: 10px; height: 10px; border-width: 2px; }
+
+/* BattlePrep.svelte - the Nelychbo art at its own aspect, fitted to the stage. */
+html.ls-stage .nlart {
+  width: min(1920px, calc(1080px * (3328 / 1856)));
+  height: min(1080px, calc(1920px / (3328 / 1856)));
+}
+
+/* WorldMapScene.svelte - the world map, the same fit. */
+html.ls-stage .worldmapwrap {
+  width: min(1920px, calc(1080px * (6656 / 3712)));
+  height: min(1080px, calc(1920px / (6656 / 3712)));
+}
+
+/* Adventure.svelte - the region menu's margin. */
+html.ls-stage .regionwrap { padding: calc(1080px * 0.03) calc(1920px * 0.03); }
+
+/* ChestReward.svelte - the chest's box. */
+html.ls-stage .chestwrap { width: min(calc(1920px * 0.7), calc(1080px * 0.52)); }
+/* ChestReward.svelte - a defeat's empty room where the chest stands. */
+
+/* Window.svelte - the window's height cap. */
+html.ls-stage .winwrap > .win { max-height: calc(1080px * 0.92); }
+
+/* ---------------------------------------------------------------------------
+   The HUD factors (landscapeStage.ts: `--ls-hud` = HUD_SCALE_VILLAGE 1.4 for the
+   village and the windows, `--ls-hud-battle` = HUD_SCALE_BATTLE 1.6): the HUD drawn
+   bigger than the desktop's, each piece from its own corner, so it stays where
+   it was and grows into the screen. The island, the map and the battle field
+   are not touched. A transform, not new sizes: every piece keeps its desktop
+   layout exactly, only drawn larger - and a transformed element is hit-tested
+   where it is drawn, so its presses follow it.
+   --------------------------------------------------------------------------- */
+
+/* World.svelte - the village HUD */
+html.ls-stage .world .hud > .tl { transform: scale(var(--ls-hud, 1)); transform-origin: left top; }
+html.ls-stage .world .hud > .res { transform: scale(var(--ls-hud, 1)); transform-origin: right top; }
+/* The left rail hangs under the profile plate, and both are pinned to the
+   top-left corner: the rail keeps its place in that corner group, so the
+   bigger plate does not grow over the Quest icon. World.svelte: .tl at 12px,
+   .rail.left at 190px - so (190 - 12) * factor + 12. */
+html.ls-stage .world .hud > .rail.left { top: calc(12px + 178px * var(--ls-hud, 1)); transform: scale(var(--ls-hud, 1)); transform-origin: left top; }
+html.ls-stage .world .hud > .rail.right { transform: scale(var(--ls-hud, 1)); transform-origin: right top; }
+html.ls-stage .world .hud > .bottom { transform: scale(var(--ls-hud, 1)); transform-origin: right bottom; }
+html.ls-stage .world .chatbox,
+html.ls-stage .world .chatreopen { transform: scale(var(--ls-hud, 1)); transform-origin: left bottom; }
+
+/* The OPEN chat, made smaller by hand for the stage (the developer,
+   2026-10-11: with the chat open, the Ranking icon and its label must stay
+   visible). The desktop panel is 430 x ~350 px; drawn 1.4x from the corner it
+   reached up over the left rail. Here it is narrower, its log lower and its
+   type a size down, so its top stays well under Ranking's label at 1.4:
+   ~330 x ~215 px laid out, ~460 x ~300 drawn, top near y 760 of the stage;
+   the label ends near y 605. Log text 13px x 1.4 = 18.2 stage px - the rail
+   labels' own size (6.6 px on the glass of an 844x390 phone, 6.1 at 740x360).
+   World.svelte's own values in px (its --u is 1 on the 1920x1080 stage). */
+html.ls-stage .world .chatbox { width: 330px; gap: 8px; padding: 10px; }
+html.ls-stage .world .chathead { gap: 8px; }
+html.ls-stage .world .chattabs { gap: 8px; }
+html.ls-stage .world .chattabs button { padding: 6px 12px; }
+html.ls-stage .world .chatmin { width: 26px; height: 26px; font-size: 13px; }
+html.ls-stage .world .chatlog { height: 120px; padding: 8px 10px; gap: 8px; font-size: 13px; }
+html.ls-stage .world .chatlog .hint { font-size: 12px; }
+html.ls-stage .world .cform { gap: 8px; }
+html.ls-stage .world .cform input { padding: 8px 10px; font-size: 13px; }
+html.ls-stage .world .cform button { padding: 0 14px; font-size: 12px; }
+
+/* CombatHudScene.svelte - the battle HUD (cog, stage/timer plates, speed,
+   AUTO, the skills, the pause window), at the BATTLE factor. Its canvas is
+   laid out in a layer 1/factor of the stage (given that size outright -
+   Scale.NONE, since Scale.RESIZE would read the drawn box), and the layer is
+   drawn back up to the stage's size: every control the factor bigger. On the
+   stage the buttons also go round the field's edges instead of across the
+   ally figures (CombatHudScene.js, hudLayout `edge`). Its DOM hotzones map
+   through the canvas's own drawn box (CombatHudScene.svelte, recomputeBoxes). */
+html.ls-stage .combathudlayer {
+  inset: auto;
+  left: 0;
+  top: 0;
+  width: calc(100% / var(--ls-hud-battle, 1));
+  height: calc(100% / var(--ls-hud-battle, 1));
+  transform: scale(var(--ls-hud-battle, 1));
+  transform-origin: left top;
+}
+
+/* CombatHudScene.svelte - the word about the speed row and AUTO ("Autoplay
+   not unlocked"): DOM over the HUD layer, not inside it, so it is drawn at
+   the battle factor here, like the buttons it sits over. */
+html.ls-stage .rowtip {
+  font-size: calc(12px * var(--ls-hud-battle, 1));
+  padding: calc(5px * var(--ls-hud-battle, 1)) calc(10px * var(--ls-hud-battle, 1));
+  border-radius: calc(8px * var(--ls-hud-battle, 1));
+}

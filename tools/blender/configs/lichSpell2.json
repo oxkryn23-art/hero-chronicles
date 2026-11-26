@@ -1,0 +1,23 @@
+{
+  "_note": "Lich PASS 5/6 - spell2, the straightened take whole. See lich.json.",
+  "base_blend": "render-sources/Lich/Lich2_front.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "no_shadow_objects": ["Meshy_lich-scythe-textured_Mesh_0"],
+  "out_dir": "render-sources/lich_render_out",
+  "face_fix": 0.0,
+  "views": {
+    "front": 0
+  },
+  "frame_fill": 0.4,
+  "resolution": 1536,
+  "cam_ref_action": "mixamo.com.009",
+  "cam_scale_factor": 0.7227,
+  "jobs": [
+    {
+      "src": "mixamo.com.006.front",
+      "out": "spell2",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    }
+  ]
+}

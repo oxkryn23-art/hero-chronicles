@@ -1,0 +1,14 @@
+{
+  "_comment": "deathknight PASS 2/3 - the idle that actually ships. The character renders from THREE .blend files: deathKnight.blend (hit/dead/spell1/spell2 and the SCALE REFERENCE idle), this one (the real idle), and deathknight3spell.blend (spell3). Until 2026-09-08 only the first had a config and the other two takes were injected into the packed sheets by hand with --replace-anim, so a full repack would have silently reverted them; identified by rendering every candidate action and matching it against the shipped sheets frame by frame (median IoU 0.82 against the packed idle, vs 0.66 for the take deathKnight.blend's own config renders). Renders to out 'idle_real', NOT 'idle': the packed idle holds this take, but the character's SCALE has to come from the sheathed-sword take in deathKnight.blend, because this one's silhouette is a 2m vertical blade and normalising THAT to 310px would shrink the knight by a third. repack_sheets.py's 'idle_replaced_by' says so; see the deathknight block there. CAM CALIBRATION: cam_scale_factor pins this pass to deathKnight.blend's own x0.7360. Left to itself it measures 2.3537 m raw against that file's 2.3097 m - identical body, sword tip 4cm higher at the reference frame - and would calibrate x0.7223, rendering the knight 1.9% smaller than in his other animations. cam_ref_action cannot fix this the way it does for hanca/longbo: these files share no action to pin to. Re-render: blender -b --python tools/blender/render_character.py -- tools/blender/configs/deathKnightIdle.json",
+  "base_blend": "render-sources/deathknightIdle.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/deathknight_render_out",
+  "face_fix": 0.0,
+  "views": { "front": 0 },
+  "frame_fill": 0.5,
+  "cam_scale_factor": 0.736,
+  "cam_ref_action": "mixamo.com.001",
+  "jobs": [
+    { "src": "mixamo.com.001", "out": "idle_real", "freeze_legs": true, "ref_mode": "median" }
+  ]
+}

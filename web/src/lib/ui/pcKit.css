@@ -1,0 +1,172 @@
+/* The PC windows' one look (ui/pcKit.ts): every rule is scoped to a kit window,
+   so nothing here reaches the phone or the fight. Summon, which is not
+   drawn in a Stage, takes `.pc-win-frame` and `--u`, the window's scale. */
+:root {
+  /* The PC look: smoked glass (the developer's pick of 2026-11-09, proposal D), made nearly opaque by his call of
+     2026-11-11 (too see-through to read): a window is navy at 92-96 % over a darker, blurred scene, framed in one
+     pale line; the bar and the menu are the same navy over their picture. Every colour of the kit, of the PC bar and menu and of the windows' own surfaces is
+     named here once. */
+  --ob-title: #fbefd2;
+  --ob-head: #f0d595;
+  --ob-ink: #f1f4fa;
+  --ob-muted: #c3cddc;
+  --ob-line: rgba(220, 232, 255, 0.2);
+  --ob-line2: rgba(220, 232, 255, 0.42);
+  --ob-win: linear-gradient(180deg, rgba(10, 20, 38, 0.94), rgba(6, 13, 27, 0.96));
+  --ob-panel: linear-gradient(180deg, rgba(4, 10, 22, 0.92), rgba(8, 16, 32, 0.92));
+  --ob-hover: rgba(220, 232, 255, 0.12);
+  /* Where every window's X stands: its right edge this far in from the window's. */
+  --pc-close-gap: 40px;
+  /* The picture under the PC top bar and side menu: the one place to change it. One picture under both,
+     fixed to the window, so it runs on from the bar into the menu; this is where it is cropped. */
+  --pc-hud-bg: url("/bg/official/map_idea_03.jpg");
+  --pc-hud-bg-pos: center 30%;
+
+  /* the window's frame and its parts */
+  --ob-frame-rim: rgba(0, 0, 0, 0.5);
+  --ob-frame-gold: rgba(220, 232, 255, 0.34);
+  --ob-frame-dark: rgba(0, 0, 0, 0.35);
+  --ob-frame-drop: rgba(0, 0, 0, 0.7);
+  --ob-frame-inner: rgba(4, 10, 22, 0.92);
+  --ob-corner: #e6eefc;
+  --ob-head-glow: linear-gradient(180deg, rgba(220, 232, 255, 0.1), rgba(220, 232, 255, 0));
+  --ob-close-bg: rgba(0, 0, 0, 0.3);
+  --ob-panel-ring: rgba(0, 0, 0, 0.25);
+  --ob-panel-ring2: rgba(220, 232, 255, 0.1);
+  --ob-slot: rgba(4, 10, 22, 0.92);
+  /* a nearly opaque card straight on a scene (the quest tracker, a fight's pills, the shop's limit) */
+  --ob-glass: rgba(6, 13, 27, 0.94);
+  /* a small solid dark fill: a portrait's ground, an HP bar's track, a diamond's middle */
+  --ob-deep: #050a15;
+  --ob-tab: #c3cddc;
+  --ob-tab-on: #fbefd2;
+  --ob-tab-on-bg: linear-gradient(0deg, rgba(220, 232, 255, 0.16), transparent);
+  --ob-scroll-track: rgba(0, 0, 0, 0.25);
+  --ob-tip: linear-gradient(180deg, rgba(14, 24, 44, 0.95), rgba(8, 16, 32, 0.96));
+  /* a tooltip or a card over a live scene - a skill's card in a fight, a spell's window beside a unit: SOLID, never glass,
+     so nothing moving behind it shows through its words (2026-11-10) */
+  --ob-tip-solid: linear-gradient(180deg, #0e182c, #081020);
+  /* what lies behind a window is darker and blurred (it shows only at the window's edges now) */
+  --ob-behind: blur(14px) brightness(0.5) saturate(1.1);
+  --ob-behind-tint: rgba(2, 8, 20, 0.18);
+  /* the PC top bar and side menu (PcHud.svelte) */
+  --hud-ink: #e9e3d4;
+  --hud-item: #e2f2f8;
+  --hud-item-on: #fff;
+  --hud-name: #eefcff;
+  --hud-label: #9ff0de;
+  --hud-value: #f3fbff;
+  --hud-lv: #c8fff2;
+  --hud-lv-bg: #06182a;
+  --hud-edge: rgba(220, 232, 255, 0.2);
+  --hud-edge-rgb: 220, 232, 255;
+  --hud-aurora-a: #dce8ff;
+  --hud-aurora-b: #8fb2e8;
+  --hud-xp-a: #4fd6b8;
+  --hud-chip: linear-gradient(180deg, rgba(14, 26, 46, 0.94), rgba(6, 14, 28, 0.96));
+  --hud-lights:
+    radial-gradient(ellipse 40% 60% at 30% 0%, rgba(70, 230, 190, 0.066), transparent 70%),
+    radial-gradient(ellipse 35% 50% at 62% 0%, rgba(140, 110, 255, 0.06), transparent 70%),
+    radial-gradient(ellipse 30% 45% at 88% 0%, rgba(70, 200, 230, 0.048), transparent 70%);
+  --hud-veil: linear-gradient(180deg, rgba(4, 12, 28, 0.93), rgba(2, 8, 20, 0.95));
+  --hud-base: #04101e;
+  --hud-shade: rgba(0, 3, 9, 0.8);
+  --hud-hover: linear-gradient(90deg, rgba(220, 232, 255, 0.12), transparent);
+  --hud-active: linear-gradient(90deg, rgba(220, 232, 255, 0.22), rgba(220, 232, 255, 0.05) 60%, transparent);
+  --hud-active-glow: rgba(220, 232, 255, 0.6);
+}
+
+/* a menu row's line is the pale edge at a third, not at 0.9 (over PcHud's own rule) */
+html .pcnav .item::after { opacity: 0.35; }
+/* windows that stand straight on the scene (a fight in the box) blur what is behind them themselves */
+html .battleport .pc-win-frame,
+html .pcb.port :is(.tl, .vs, .log ul, .plate),
+html.pc .battleport .mglay .card { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* ---- the window ---- */
+.pc-win-frame {
+  /* A window's own rule outranks this one: it takes `var(--ob-frame)`, never a shadow of its own. */
+  --ob-frame:
+    0 0 0 1px var(--ob-frame-rim),
+    0 0 0 calc(3px * var(--u, 1)) var(--ob-frame-gold),
+    0 0 0 calc(3px * var(--u, 1) + 1px) var(--ob-frame-dark),
+    0 calc(24px * var(--u, 1)) calc(60px * var(--u, 1)) var(--ob-frame-drop),
+    inset 0 0 0 1px var(--ob-line2),
+    inset 0 0 0 calc(6px * var(--u, 1)) var(--ob-frame-inner),
+    inset 0 0 0 calc(6px * var(--u, 1) + 1px) var(--ob-line);
+  background: var(--ob-win);
+  box-shadow: var(--ob-frame);
+}
+.pc-win-corner {
+  position: absolute; z-index: 3; pointer-events: none;
+  width: calc(64px * var(--u, 1)); height: calc(64px * var(--u, 1));
+  margin: calc(-5px * var(--u, 1));
+  color: var(--ob-corner); filter: drop-shadow(0 1px 2px #000);
+}
+/* the corners' own names (PcCorners.svelte says why never `.tl` / `.bl`) */
+.pc-win-corner.pc-wc-tl { left: 0; top: 0; }
+.pc-win-corner.pc-wc-tr { right: 0; top: 0; transform: scaleX(-1); }
+.pc-win-corner.pc-wc-bl { left: 0; bottom: 0; transform: scaleY(-1); }
+.pc-win-corner.pc-wc-br { right: 0; bottom: 0; transform: scale(-1, -1); }
+
+/* Behind a kit window lies what lies behind Summon: the village, blurred. */
+html.pc .ui-layer:has(> .ui-stage > .pc-win) {
+  backdrop-filter: var(--ob-behind);
+  background: var(--ob-behind-tint) !important;
+}
+
+/* ---- the frames a Box draws in a kit window ---- */
+.ui-kit-panel, .ui-kit-btn, .ui-kit-slot { position: absolute; inset: 0; pointer-events: none; }
+.ui-kit-panel { box-shadow: inset 0 0 0 1px var(--kit-line, var(--ob-line2)); }
+.ui-kit-panel.ui-kit-fill {
+  background: var(--ob-panel);
+  box-shadow: inset 0 0 0 1px var(--kit-line, var(--ob-line2)), inset 0 0 0 3px var(--ob-panel-ring), inset 0 0 0 4px var(--ob-panel-ring2);
+}
+.pc-kit-solid > .ui-box > .ui-kit-panel.ui-kit-fill { background: var(--ob-win); }
+.ui-kit-btn {
+  background: var(--obsidian-fill);
+  box-shadow: inset 0 0 0 1px var(--kit-line, var(--obsidian-line));
+}
+.ui-kit-slot { background: var(--ob-slot); box-shadow: inset 0 0 0 1px var(--kit-line, var(--ob-line2)); }
+
+/* The level on a tile: the number alone, which reads at 1366. */
+.pc-win .lvt { --fs: 18px !important; }
+.pc-win .lvt-cap { display: none; }
+
+/* ---- tabs: a word over a line, the chosen one lit ---- */
+.pc-tabs { display: flex; align-items: stretch; gap: 6px; height: 46px; }
+.pc-tab {
+  position: relative; display: flex; align-items: center; gap: 8px; padding: 0 18px; border: 0; background: none;
+  font: 700 16px Cinzel, Georgia, serif; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ob-tab); cursor: var(--cursor-pointer);
+}
+.pc-tab::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 1px; background: var(--ob-line); }
+.pc-tab:not(:disabled):not(.is-locked):hover { color: var(--ob-title); background: var(--ob-hover); }
+.pc-tab.on { color: var(--ob-tab-on); background: var(--ob-tab-on-bg); }
+.pc-tab.on::after { left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--ob-tab-on), transparent); }
+/* the alert badge (ui/AlertBadge.svelte) after the tab's word */
+.pc-tab .n { margin-left: 3px; vertical-align: -2px; }
+
+/* ---- a panel's title row ---- */
+.pc-panel-head {
+  position: absolute; left: 0; right: 0; top: 0; height: 46px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: inset 0 -1px 0 var(--ob-line);
+  font: 700 17px Cinzel, Georgia, serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ob-head); white-space: nowrap;
+}
+.pc-panel-aside { position: absolute; right: 12px; top: 0; height: 46px; display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+
+/* ---- nothing here yet ---- */
+.pc-empty {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 0 24px;
+  font: 500 17px/1.4 Manrope, sans-serif; color: var(--ob-muted); pointer-events: none;
+}
+.pc-empty b { font: 700 19px Cinzel, Georgia, serif; letter-spacing: 0.06em; color: var(--ob-head); }
+
+/* ---- a list that scrolls ---- */
+.pc-win .ui-scrolllist-view, .pc-scroll { scrollbar-width: thin; scrollbar-color: var(--ob-line2) var(--ob-scroll-track); }
+
+/* ---- the one tooltip, and the item panel beside a window ---- */
+html.pc .lock-tip {
+  border-radius: 0; background: var(--ob-tip-solid); border: 1px solid var(--ob-line2);
+  color: var(--ob-ink); font: 600 13px/1.35 Manrope, sans-serif;
+}

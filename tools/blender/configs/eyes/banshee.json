@@ -1,0 +1,60 @@
+{
+  "_note": "Glowing eyes, V3c (the designer's pick 2026-10-09): her eyes WHITE as on her head avatar - a white core with a pale blue-white rim (radius 0.0092, strength 1.6) and a small halo (radius 0.015, strength 0.55) that stays in the eye sockets, both ADDITIVE (emission + Transparent BSDF: her far eye on a three-quarter spell head stood 1-2 px past the brow's profile otherwise). Skinned like the face (attach 'skin': head 0.995). The keep-mask holds the near-white core only (hue null, sat_max 0.10, val 0.95 - at 0.15 / 0.9 the halo-lit skin by the brow of a turned head came in too); the halo is left to the ramp and reads as a pale violet glow round it. Eyes at the eyeballs' centres read off a frontal face map of Banshee_front.blend, 0.5 mm proud of the eyeball. Render: tools/blender/configs/banshee.json with base_blend pointed at the copy, in its own job order. See tools/pack_monster_eyes.py.",
+  "render_config": "tools/blender/configs/banshee.json",
+  "bone": "mixamorig:Head",
+  "attach": "skin",
+  "eyes": [
+    [
+      -0.0377,
+      -0.0521,
+      0.8265
+    ],
+    [
+      0.0361,
+      -0.0521,
+      0.8262
+    ]
+  ],
+  "radius": 0.0105,
+  "core": [
+    255,
+    255,
+    255
+  ],
+  "color": [
+    245,
+    248,
+    255
+  ],
+  "rim": [
+    200,
+    212,
+    255
+  ],
+  "strength": 1.6,
+  "additive": true,
+  "halo": {
+    "radius": 0.015,
+    "color": [
+      210,
+      225,
+      255
+    ],
+    "strength": 0.55,
+    "fade": 0.55
+  },
+  "gate": {
+    "hue": null,
+    "sat": 0,
+    "sat_max": 0.1,
+    "val": 0.95
+  },
+  "alpha_before": {
+    "banshee_front_idle": "c0a02ab57cd76b9c",
+    "banshee_front_hit": "bde71f46147d53b5",
+    "banshee_front_dead": "30650edede33fb4b",
+    "banshee_front_spell1": "2c3f320c1a813692",
+    "banshee_front_spell2": "2c3f320c1a813692",
+    "banshee_front_spell3": "fe999e973d766525"
+  }
+}

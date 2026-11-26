@@ -1,0 +1,1868 @@
+{
+  "nelychbo-1-1": {
+    "bg": "/bg/official/map_09.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.3701,
+        "y": -2.7461,
+        "scaleMult": 1.042,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.1032,
+        "y": -2.7461,
+        "scaleMult": 1.0333,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 2.1201,
+        "y": -2.7461,
+        "scaleMult": 1.0137,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 5.3651,
+        "y": -2.7461,
+        "scaleMult": 1.0582,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "skeleton",
+        "x": -2.4611,
+        "y": 0.1522,
+        "scaleMult": 1.2455,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "skeleton",
+        "x": -0.6583,
+        "y": 0.0892,
+        "scaleMult": 1.21,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "zombie",
+        "x": 1.1445,
+        "y": 0.0263,
+        "scaleMult": 1.2376,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "zombie",
+        "x": 2.9473,
+        "y": -0.0367,
+        "scaleMult": 1.2346,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1792361375520
+  },
+  "nelychbo-2-1": {
+    "bg": "/bg/official/map_09.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.3701,
+        "y": -2.7461,
+        "scaleMult": 1.042,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.1032,
+        "y": -2.7461,
+        "scaleMult": 1.0333,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 2.1201,
+        "y": -2.7461,
+        "scaleMult": 1.0137,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 5.3651,
+        "y": -2.7461,
+        "scaleMult": 1.0582,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "skeleton",
+        "x": -2.6542,
+        "y": -0.35,
+        "scaleMult": 1.2455,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "skeleton",
+        "x": -0.8514,
+        "y": -0.3657,
+        "scaleMult": 1.21,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "zombie",
+        "x": 0.9514,
+        "y": -0.3815,
+        "scaleMult": 1.2376,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "zombie",
+        "x": 2.7542,
+        "y": -0.3972,
+        "scaleMult": 1.2346,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499097465
+  },
+  "nelychbo-2-2": {
+    "bg": "/bg/official/map_08.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.446,
+        "y": -1.8098,
+        "scaleMult": 1.0176,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.7417,
+        "y": -1.8461,
+        "scaleMult": 1.0053,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 0.9625,
+        "y": -1.8933,
+        "scaleMult": 0.9932,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 3.6667,
+        "y": -1.9405,
+        "scaleMult": 0.9814,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "banshee",
+        "x": -2.4608,
+        "y": 0.0204,
+        "scaleMult": 1.1,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "banshee",
+        "x": -0.6579,
+        "y": 0.0047,
+        "scaleMult": 1.0892,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "zombie",
+        "x": 1.1449,
+        "y": -0.0111,
+        "scaleMult": 1.0785,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "zombie",
+        "x": 2.9477,
+        "y": -0.0268,
+        "scaleMult": 1.0681,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499114848
+  },
+  "nelychbo-2-3": {
+    "bg": "/bg/official/map_08.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.5548,
+        "y": -2.082,
+        "scaleMult": 1.1001,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.8506,
+        "y": -2.082,
+        "scaleMult": 1.0956,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 0.8536,
+        "y": -2.082,
+        "scaleMult": 1.0979,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 3.5578,
+        "y": -2.082,
+        "scaleMult": 1.0828,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "witch",
+        "x": -1.3445,
+        "y": 0.3216,
+        "scaleMult": 1.331,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "witch",
+        "x": 1.3598,
+        "y": 0.3216,
+        "scaleMult": 1.331,
+        "rotDeg": 0,
+        "slot": 1
+      }
+    ],
+    "savedAt": 1791845258686
+  },
+  "nelychbo-3-1": {
+    "bg": "/bg/official/map_09.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.2756,
+        "y": -2.5094,
+        "scaleMult": 1.0162,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.2108,
+        "y": -2.5629,
+        "scaleMult": 1.0096,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.854,
+        "y": -2.6164,
+        "scaleMult": 1.0044,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.9188,
+        "y": -2.6699,
+        "scaleMult": 0.9957,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "gravedigger",
+        "x": -2.5916,
+        "y": -0.2779,
+        "scaleMult": 1.2902,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "gravedigger",
+        "x": -0.7887,
+        "y": -0.2936,
+        "scaleMult": 1.2779,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "zombie",
+        "x": 1.0141,
+        "y": -0.3093,
+        "scaleMult": 1.2659,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "zombie",
+        "x": 2.8169,
+        "y": -0.3251,
+        "scaleMult": 1.2541,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499162191
+  },
+  "nelychbo-3-2": {
+    "bg": "/bg/official/map_14.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.5334,
+        "y": -2.3953,
+        "scaleMult": 1.0538,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.2883,
+        "y": -2.5086,
+        "scaleMult": 1.0411,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.9568,
+        "y": -2.6219,
+        "scaleMult": 1.0287,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 5.2018,
+        "y": -2.7353,
+        "scaleMult": 1.0166,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "banshee",
+        "x": -2.1211,
+        "y": 0.3058,
+        "scaleMult": 1.3751,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "banshee",
+        "x": 1.8836,
+        "y": 0.3416,
+        "scaleMult": 1.3642,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "bonegolem",
+        "x": -0.0864,
+        "y": 0.3001,
+        "scaleMult": 1.3696,
+        "rotDeg": 0,
+        "slot": 2
+      }
+    ],
+    "savedAt": 1794499216158
+  },
+  "nelychbo-3-3": {
+    "bg": "/bg/official/map_13.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -5.5642,
+        "y": -2.7628,
+        "scaleMult": 0.8642,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -2.1388,
+        "y": -2.8226,
+        "scaleMult": 0.8589,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.2866,
+        "y": -2.8824,
+        "scaleMult": 0.8537,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.7119,
+        "y": -2.9422,
+        "scaleMult": 0.8485,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "witch",
+        "x": -3.6149,
+        "y": -0.2089,
+        "scaleMult": 1.0692,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "witch",
+        "x": -1.4515,
+        "y": -0.2277,
+        "scaleMult": 1.0692,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "gargoyle",
+        "x": 0.7119,
+        "y": -0.2466,
+        "scaleMult": 1.0905,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "skeleton",
+        "x": 2.8753,
+        "y": -0.2655,
+        "scaleMult": 1,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499283584
+  },
+  "nelychbo-4-1": {
+    "bg": "/bg/official/map_07.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.4754,
+        "y": -2.3708,
+        "scaleMult": 1.0778,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.0501,
+        "y": -2.4306,
+        "scaleMult": 1.0732,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 2.3753,
+        "y": -2.4904,
+        "scaleMult": 1.0709,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 5.8006,
+        "y": -2.5502,
+        "scaleMult": 1.0676,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "banshee",
+        "x": -2.652,
+        "y": -0.4783,
+        "scaleMult": 1.2261,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "banshee",
+        "x": -0.8491,
+        "y": -0.494,
+        "scaleMult": 1.2207,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "banshee",
+        "x": 0.9537,
+        "y": -0.5097,
+        "scaleMult": 1.2153,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "banshee",
+        "x": 2.7565,
+        "y": -0.5255,
+        "scaleMult": 1.21,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499304646
+  },
+  "nelychbo-4-2": {
+    "bg": "/bg/official/map_07.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -3.9708,
+        "y": -2.259,
+        "scaleMult": 1.0162,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -0.8951,
+        "y": -2.3125,
+        "scaleMult": 1.0096,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 2.1588,
+        "y": -2.366,
+        "scaleMult": 1.0044,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 5.2345,
+        "y": -2.4195,
+        "scaleMult": 0.9957,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "gravedigger",
+        "x": -2.5534,
+        "y": -0.5135,
+        "scaleMult": 1.1135,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "witch",
+        "x": -0.7506,
+        "y": -0.5292,
+        "scaleMult": 1.109,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "gravedigger",
+        "x": 1.0522,
+        "y": -0.545,
+        "scaleMult": 1.1045,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "witch",
+        "x": 2.8551,
+        "y": -0.5607,
+        "scaleMult": 1.1,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499374198
+  },
+  "nelychbo-4-3": {
+    "bg": "/bg/official/map_07.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -3.5968,
+        "y": -2.2017,
+        "scaleMult": 1.039,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -0.8925,
+        "y": -2.2598,
+        "scaleMult": 1.0336,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.8117,
+        "y": -2.2961,
+        "scaleMult": 1.0283,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.5159,
+        "y": -2.3433,
+        "scaleMult": 1.023,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "deathknight",
+        "x": 0.0999,
+        "y": -0.3086,
+        "scaleMult": 1.3376,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "skeleton",
+        "x": -1.8572,
+        "y": -0.3372,
+        "scaleMult": 1.1255,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "skeleton",
+        "x": 1.7483,
+        "y": -0.2757,
+        "scaleMult": 1.1,
+        "rotDeg": -15,
+        "slot": 2
+      }
+    ],
+    "savedAt": 1794499484650
+  },
+  "nelychbo-5-1": {
+    "bg": "/bg/official/map_10.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.428,
+        "y": -3.2607,
+        "scaleMult": 1.0674,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.3632,
+        "y": -3.3142,
+        "scaleMult": 1.0618,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.7015,
+        "y": -3.3677,
+        "scaleMult": 1.0563,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.7663,
+        "y": -3.4212,
+        "scaleMult": 1.0508,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "skeleton",
+        "x": -2.4673,
+        "y": -0.5019,
+        "scaleMult": 1.2242,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "skeleton",
+        "x": -0.8448,
+        "y": -0.516,
+        "scaleMult": 1.2194,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "gravedigger",
+        "x": 0.7777,
+        "y": -0.5302,
+        "scaleMult": 1.2147,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "gravedigger",
+        "x": 2.4003,
+        "y": -0.5443,
+        "scaleMult": 1.21,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499535663
+  },
+  "nelychbo-5-2": {
+    "bg": "/bg/official/map_10.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.9689,
+        "y": -3.2621,
+        "scaleMult": 0.9496,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.7238,
+        "y": -3.3188,
+        "scaleMult": 1.0257,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.5213,
+        "y": -3.3754,
+        "scaleMult": 1.0237,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.7663,
+        "y": -3.432,
+        "scaleMult": 1.0183,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "bonegolem",
+        "x": -2.1176,
+        "y": -0.3217,
+        "scaleMult": 1.1,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "bonegolem",
+        "x": 0.7798,
+        "y": -0.3085,
+        "scaleMult": 1.1,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "banshee",
+        "x": -0.7139,
+        "y": -0.3082,
+        "scaleMult": 1.1,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "banshee",
+        "x": 2.1577,
+        "y": -0.3723,
+        "scaleMult": 1.1,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499563201
+  },
+  "nelychbo-5-3": {
+    "bg": "/bg/official/map_11.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.6893,
+        "y": -3.1627,
+        "scaleMult": 0.9496,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.5483,
+        "y": -3.3468,
+        "scaleMult": 1.0257,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.6798,
+        "y": -3.3677,
+        "scaleMult": 1.0237,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.7663,
+        "y": -3.4212,
+        "scaleMult": 1.0183,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "deathknight",
+        "x": 1.8115,
+        "y": -0.3811,
+        "scaleMult": 1.21,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "witch",
+        "x": -1.9282,
+        "y": -0.4688,
+        "scaleMult": 1.2107,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "bonegolem",
+        "x": -0.0089,
+        "y": -0.403,
+        "scaleMult": 1.2059,
+        "rotDeg": 0,
+        "slot": 2
+      }
+    ],
+    "savedAt": 1794499584390
+  },
+  "nelychbo-6-1": {
+    "bg": "/bg/official/map_12.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -5.673,
+        "y": -2.8063,
+        "scaleMult": 1.1376,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -2.2477,
+        "y": -2.8661,
+        "scaleMult": 1.13,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.1559,
+        "y": -2.915,
+        "scaleMult": 1.1249,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.603,
+        "y": -2.9857,
+        "scaleMult": 1.1199,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "witch",
+        "x": -2.513,
+        "y": -0.9395,
+        "scaleMult": 1.1079,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "witch",
+        "x": -0.8905,
+        "y": -0.9537,
+        "scaleMult": 1.1,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "gravedigger",
+        "x": 0.732,
+        "y": -0.9678,
+        "scaleMult": 1.1062,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "gravedigger",
+        "x": 2.3546,
+        "y": -0.982,
+        "scaleMult": 1.103,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499796873
+  },
+  "nelychbo-6-2": {
+    "bg": "/bg/official/map_15.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.2138,
+        "y": -3.5205,
+        "scaleMult": 0.9342,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.3293,
+        "y": -3.5709,
+        "scaleMult": 0.9297,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.5552,
+        "y": -3.6212,
+        "scaleMult": 0.9253,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.4397,
+        "y": -3.6716,
+        "scaleMult": 0.9209,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "banshee",
+        "x": -2.3476,
+        "y": -1.1531,
+        "scaleMult": 1.012,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "banshee",
+        "x": -0.7251,
+        "y": -1.1672,
+        "scaleMult": 1.008,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "witch",
+        "x": 0.8974,
+        "y": -1.1814,
+        "scaleMult": 1.004,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "witch",
+        "x": 2.52,
+        "y": -1.1956,
+        "scaleMult": 1,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499704692
+  },
+  "nelychbo-6-3": {
+    "bg": "/bg/official/map_15.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.2574,
+        "y": -3.5641,
+        "scaleMult": 0.9179,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.3729,
+        "y": -3.6144,
+        "scaleMult": 0.9135,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.5117,
+        "y": -3.6648,
+        "scaleMult": 0.9091,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.3962,
+        "y": -3.7151,
+        "scaleMult": 0.9048,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "deathknight",
+        "x": -2.4196,
+        "y": -1.1331,
+        "scaleMult": 1.0109,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "deathknight",
+        "x": -0.797,
+        "y": -1.1473,
+        "scaleMult": 1.0143,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "gravedigger",
+        "x": 0.8255,
+        "y": -1.1615,
+        "scaleMult": 1.0135,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "gravedigger",
+        "x": 2.4481,
+        "y": -1.1756,
+        "scaleMult": 1,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499689004
+  },
+  "nelychbo-7-1": {
+    "bg": "/bg/official/map_17.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -3.0294,
+        "y": -3.8334,
+        "scaleMult": 0.7767,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -0.5054,
+        "y": -3.8555,
+        "scaleMult": 0.7656,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 2.0185,
+        "y": -3.8775,
+        "scaleMult": 0.7667,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.5425,
+        "y": -3.8995,
+        "scaleMult": 0.7654,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "witch",
+        "x": -2.2943,
+        "y": -2.5686,
+        "scaleMult": 0.9049,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "banshee",
+        "x": -0.4915,
+        "y": -2.5844,
+        "scaleMult": 0.9059,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "gravedigger",
+        "x": 1.3114,
+        "y": -2.6001,
+        "scaleMult": 0.9007,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "gravedigger",
+        "x": 3.1142,
+        "y": -2.6158,
+        "scaleMult": 0.9091,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794499837326
+  },
+  "nelychbo-7-2": {
+    "bg": "/bg/official/map_16.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -2.7718,
+        "y": -3.7175,
+        "scaleMult": 0.8544,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -0.1835,
+        "y": -3.7911,
+        "scaleMult": 0.8422,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 2.5851,
+        "y": -3.8002,
+        "scaleMult": 0.8434,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 5.0447,
+        "y": -3.745,
+        "scaleMult": 0.8419,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "gargoyle",
+        "x": -0.9253,
+        "y": -1.1999,
+        "scaleMult": 1.1009,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "gargoyle",
+        "x": 1.2123,
+        "y": -1.1529,
+        "scaleMult": 1.1,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "banshee",
+        "x": 3.1439,
+        "y": -1.1959,
+        "scaleMult": 1.1025,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "banshee",
+        "x": 5.1657,
+        "y": -1.2132,
+        "scaleMult": 1.0984,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794500097795
+  },
+  "nelychbo-7-3": {
+    "bg": "/bg/official/map_19.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -3.5831,
+        "y": -3.3636,
+        "scaleMult": 0.9398,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.2266,
+        "y": -3.3712,
+        "scaleMult": 0.9264,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.1171,
+        "y": -3.3916,
+        "scaleMult": 0.9277,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 3.4608,
+        "y": -3.4121,
+        "scaleMult": 0.9261,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "deathknight",
+        "x": -2.6846,
+        "y": -0.823,
+        "scaleMult": 1.2258,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "deathknight",
+        "x": -1.062,
+        "y": -0.8372,
+        "scaleMult": 1.1096,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "witch",
+        "x": 0.5605,
+        "y": -0.8514,
+        "scaleMult": 1.1048,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "witch",
+        "x": 2.183,
+        "y": -0.8655,
+        "scaleMult": 1.1,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794500161869
+  },
+  "nelychbo-8-1": {
+    "bg": "/bg/official/map_18.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -3.6217,
+        "y": -3.1896,
+        "scaleMult": 0.7767,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.2523,
+        "y": -3.3712,
+        "scaleMult": 0.9264,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.0656,
+        "y": -3.2714,
+        "scaleMult": 0.7667,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 3.4093,
+        "y": -3.3123,
+        "scaleMult": 0.7654,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "witch",
+        "x": -2.1938,
+        "y": -0.9777,
+        "scaleMult": 0.9918,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "zombie",
+        "x": -0.7515,
+        "y": -0.9902,
+        "scaleMult": 1.0139,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "zombie",
+        "x": 0.6908,
+        "y": -1.0028,
+        "scaleMult": 0.9955,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "witch",
+        "x": 2.133,
+        "y": -1.0154,
+        "scaleMult": 1,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794500199512
+  },
+  "nelychbo-8-2": {
+    "bg": "/bg/official/map_01.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -4.8579,
+        "y": -3.1704,
+        "scaleMult": 1.0338,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.8246,
+        "y": -3.1969,
+        "scaleMult": 1.019,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 1.2088,
+        "y": -3.2234,
+        "scaleMult": 1.0205,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 4.2421,
+        "y": -3.2498,
+        "scaleMult": 1.0187,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "witch",
+        "x": -4.3289,
+        "y": -0.5624,
+        "scaleMult": 1.3124,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "skeleton",
+        "x": -1.5289,
+        "y": -0.5869,
+        "scaleMult": 1.3124,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "skeleton",
+        "x": 1.2711,
+        "y": -0.6113,
+        "scaleMult": 1.3124,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "witch",
+        "x": 4.0711,
+        "y": -0.6358,
+        "scaleMult": 1.3124,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "savedAt": 1794500248949
+  },
+  "nelychbo-8-3": {
+    "bg": "/bg/official/map_05.jpg",
+    "cam": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "ground": {
+      "groundTop": 1.3,
+      "groundBottom": -4.8,
+      "scaleFar": 0.55,
+      "scaleNear": 1.15
+    },
+    "shadow": {
+      "opacity": 0.35,
+      "size": 1
+    },
+    "heroes": [
+      {
+        "id": "flena",
+        "x": -6.207,
+        "y": -3.1925,
+        "scaleMult": 1.1216,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "flena",
+        "x": -1.9961,
+        "y": -3.3283,
+        "scaleMult": 1.1055,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "flena",
+        "x": 2.193,
+        "y": -3.4859,
+        "scaleMult": 1.0899,
+        "rotDeg": 0,
+        "slot": 2
+      },
+      {
+        "id": "flena",
+        "x": 6.393,
+        "y": -3.6325,
+        "scaleMult": 1.0747,
+        "rotDeg": 0,
+        "slot": 3
+      }
+    ],
+    "enemies": [
+      {
+        "id": "lich",
+        "x": -0.0489,
+        "y": -1.1372,
+        "scaleMult": 2.0418,
+        "rotDeg": 0,
+        "slot": 0
+      },
+      {
+        "id": "bonegolem",
+        "x": -3.0753,
+        "y": -1.089,
+        "scaleMult": 1.0541,
+        "rotDeg": 0,
+        "slot": 1
+      },
+      {
+        "id": "bonegolem",
+        "x": 3.5771,
+        "y": -1.2244,
+        "scaleMult": 1.0324,
+        "rotDeg": 0,
+        "slot": 2
+      }
+    ],
+    "savedAt": 1791843800320
+  }
+}

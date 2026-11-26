@@ -1,0 +1,18 @@
+{
+  "_note_avatar": "HEAD AVATAR (2026-10-03): render_avatar.py on a COPY of base_blend, never the original, with --center-face --cam-yaw 0 --hdri courtyard and --zoom 0.95 --cam-height 0.12 --flat-light 0.8 --hide-object Meshy_Meshy_Model_mesh_node. The object is her staff (2326 vertices, 164 islands): at the heroes' framing its orb sat over her face. The wider, higher frame keeps the hat's tip in. No --mask.",
+  "_comment": "addCharacterMonster (front-only, skip back view) — base_blend is the designer's own raw single-file export, used directly (no build_base merge needed, unlike zombie/skeleton's own idle-swap detour). Re-render: blender -b --python tools/blender/render_character.py -- tools/blender/configs/witch.json",
+  "base_blend": "render-sources/Witch.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/witch_render_out",
+  "face_fix": 0.0,
+  "views": { "front": 0 },
+  "frame_fill": 0.45,
+  "jobs": [
+    { "src": "mixamo.com.002", "out": "idle", "freeze_legs": true, "ref_mode": "median" },
+    { "src": "mixamo.com.001", "out": "hit", "freeze_legs": false, "ref_mode": "frame0" },
+    { "src": "mixamo.com", "out": "dead", "freeze_legs": false, "ref_mode": "frame0" },
+    { "src": "mixamo.com.003", "out": "spell1", "freeze_legs": false, "ref_mode": "frame0" },
+    { "src": "mixamo.com.004", "out": "spell2", "freeze_legs": false, "ref_mode": "frame0" },
+    { "src": "mixamo.com.004", "out": "spell3", "reuse": "spell2" }
+  ]
+}

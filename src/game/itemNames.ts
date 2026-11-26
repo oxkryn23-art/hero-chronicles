@@ -1,0 +1,58 @@
+/**
+ * The items' names, one per art id in the catalog (src/game/itemCatalog.ts),
+ * at most two words, approved by the designer (2026-10-11). A piece is named after its picture, so every
+ * rarity of one art shares its name; the item window heads it "Legendary:
+ * Oathkeeper".
+ *
+ * The names they replace were built from class + slot ("Hunter Armor",
+ * "Mythical Hunter Helmet"); `plainItemName` in displayNames.ts still builds
+ * them for an art this table does not know yet.
+ */
+export const ITEM_NAMES: Readonly<Record<string, string>> = {
+  "armor-hunter-1": "Nightshroud",
+  "armor-hunter-2": "Duskstalker Garb",
+  "armor-hunter-3": "Ravenhide",
+  "armor-mage-cleric-1": "Emberveil Robe",
+  "armor-mage-cleric-2": "Hexweave",
+  "armor-mage-cleric-3": "Mourning Robe",
+  "armor-warrior-1": "Ironheart Plate",
+  "armor-warrior-2": "Grimward Mail",
+  "armor-warrior-3": "Obsidian Bulwark",
+  "boots-hunter-1": "Silent Treads",
+  "boots-hunter-2": "Bloodtrail Boots",
+  "boots-mage-cleric-1": "Ashwalkers",
+  "boots-mage-cleric-2": "Moonstep",
+  "boots-mage-cleric-3": "Hexstride",
+  "boots-mage-cleric-4": "Emberstride",
+  "boots-warrior-1": "Ironstride",
+  "boots-warrior-2": "Gravewalkers",
+  "gloves-mage-cleric-hunter-1": "Spellgrip",
+  "gloves-mage-cleric-hunter-2": "Hexfingers",
+  "gloves-mage-cleric-hunter-3": "Shadowgrip",
+  "gloves-mage-cleric-hunter-4": "Runegrasp",
+  "gloves-mage-cleric-hunter-5": "Crimson Grasp",
+  "gloves-warrior-1": "Jadeclaw",
+  "gloves-warrior-2": "Ironfist",
+  "helmet-hunter-mythical": "Plague Warden",
+  "helmet-all-mask-1": "Hollow Visage",
+  "helmet-all-mask-2": "Silver Veil",
+  "helmet-all-mask-3": "Duskmask",
+  "helmet-all-mask-4": "Amethyst Guise",
+  "helmet-cleric-mythical": "Sacred Mitre",
+  "helmet-mage-mythical": "Starweaver Hat",
+  "helmet-warrior-mythical": "Stormcrown",
+  "helmet-warrior-1": "Sentinel Helm",
+  "helmet-warrior-2": "Dread Helm",
+  "ring-all-1": "Stormcoil",
+  "ring-all-2": "Amethyst Seal",
+  "ring-all-3": "Bloodband",
+  "weapon-hunter-1": "Jadewing Bow",
+  "weapon-hunter-2": "Bloodthorn Bow",
+  "weapon-mage-3": "Ashen Wand",
+  "weapon-mage-1": "Oracle Staff",
+  "weapon-mage-2": "Frostspire",
+  "weapon-cleric-1": "Elder Codex",
+  "weapon-cleric-2": "Verdant Grimoire",
+  "weapon-warrior-1": "Oathkeeper",
+  "weapon-warrior-2": "Venomedge",
+};

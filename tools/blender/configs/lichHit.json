@@ -1,0 +1,25 @@
+{
+  "_note": "Lich PASS 2/6 - hit, f35-117 (the hands joined until ~f29; still again after f117). See lich.json.",
+  "base_blend": "render-sources/Lich/LichHit_fix.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "no_shadow_objects": ["Meshy_lich-scythe-textured_Mesh_0"],
+  "out_dir": "render-sources/lich_render_out",
+  "face_fix": 0.0,
+  "views": {
+    "front": 0
+  },
+  "frame_fill": 0.4,
+  "resolution": 1536,
+  "cam_ref_action": "mixamo.com.009",
+  "cam_scale_factor": 0.7227,
+  "jobs": [
+    {
+      "src": "mixamo.com.007",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0",
+      "frame_start": 35,
+      "frame_end": 117
+    }
+  ]
+}

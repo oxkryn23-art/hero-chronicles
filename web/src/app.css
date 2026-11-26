@@ -1,0 +1,188 @@
+:root {
+  /* Onyx & Gold theme */
+  --bg: #0c0b09;
+  --panel: #1a1813;
+  --panel-2: #23211c;
+  --border: rgba(232, 196, 118, 0.28);
+  --text: #ece3d0;
+  --muted: #9a8b6e;
+  --accent: #e0bc70;
+  --ally: #5bd6a0;
+  --enemy: #f0776a;
+  --gold: #f6e6c2;
+  /* gold fill for primary buttons/accents */
+  --gold-fill: linear-gradient(180deg, #ffd982, #cf8a2a);
+  --gold-ink: #3e2606;
+  --panel-grad: linear-gradient(180deg, #23211c, #0d0c0a);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  /* The game's own cursor (2026-10-11): a gilded arrowhead, and the same one
+     glowing over anything that can be pressed. Every rule that wants a cursor
+     names one of these two; the system's arrow and hand stay as fallbacks. */
+  --cursor: url("/ui/cursor/cursor.png") 1 2, auto;
+  --cursor-pointer: url("/ui/cursor/cursor-pointer.png") 1 2, pointer;
+}
+
+/* The PC layout's obsidian (the developer's pick, 2026-10-31, UI proposals v2):
+   no yellow fill on a button or a badge - a warm gold word on nearly opaque
+   navy glass (2026-11-11) with one pale line (since 2026-11-09, the smoked-glass look; it
+   was a grey near-black, which stood out of the navy as a foreign block). Off
+   the PC layout the old gold stays. The name stays: it is the button's look. */
+:root {
+  --obsidian-fill: linear-gradient(180deg, rgba(40, 54, 80, 0.94), rgba(16, 24, 40, 0.96));
+  --obsidian-ink: #f6e2ae;
+  --obsidian-line: rgba(220, 232, 255, 0.45);
+  --gold-hi: #ffe2a0;
+}
+html.pc {
+  --gold-fill: var(--obsidian-fill);
+  --gold-ink: var(--obsidian-ink);
+  --gold-hi: #eec778;
+}
+
+* { box-sizing: border-box; }
+
+/* A game, not a page: a mouse drag never paints the blue text selection and
+   never lifts a picture off the screen (the developer, 2026-10-11). What the
+   player types or copies opts back in - every field, and `.selectable` on a
+   value worth copying (the Support ID). Firefox ignores -webkit-user-drag;
+   noDrag.ts stops the drag itself there. */
+html { -webkit-user-select: none; user-select: none; cursor: var(--cursor); }
+/* Phaser points at a pressable object by writing `cursor: pointer` straight
+   onto its canvas (useHandCursor); the game's own pointer wins over it. */
+canvas[style*="cursor: pointer"] { cursor: var(--cursor-pointer) !important; }
+img { -webkit-user-drag: none; }
+input, textarea, [contenteditable="true"], .selectable { -webkit-user-select: text; user-select: text; }
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]), textarea, [contenteditable="true"] { cursor: text; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  /* A phone's safe areas (no-op elsewhere); keeps the app off the system bars. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#app {
+  /* full-bleed: fill the whole browser width on every scene (no centered card / side bars) */
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Phone layout: tighter spacing, full-width controls, smaller headings. */
+@media (max-width: 560px) {
+  #app { padding: 0; }
+  h1 { font-size: 19px; }
+  h2 { font-size: 17px; }
+  button { padding: 9px 12px; } /* a touch bigger for tap targets */
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: var(--cursor-pointer);
+  transition: border-color 0.12s, background 0.12s;
+}
+button:hover:not(:disabled):not(.is-locked) { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: var(--cursor); }
+
+/* A control the player cannot use right now (lib/ui/lockHint.ts): greyed like
+   a disabled one, no hover light, and the game's arrow instead of the hand.
+   Important, because every screen's own hover rules are scoped classes that
+   would otherwise win. No transform here: many controls are placed with one. */
+.is-locked {
+  opacity: 0.5 !important;
+  filter: grayscale(0.85) !important;
+  cursor: var(--cursor) !important;
+}
+.is-locked * { cursor: var(--cursor) !important; }
+/* Refuses the press with its reason but keeps its full look (lockHint `dim: false`). */
+.is-locked-soft, .is-locked-soft * { cursor: var(--cursor) !important; }
+.lock-tip {
+  position: fixed;
+  z-index: 1250;
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(2, 10, 22, 0.97);
+  border: 1px solid rgba(214, 176, 108, 0.6);
+  color: #e8dcc0;
+  font: 600 13px/1.35 system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s;
+}
+.lock-tip[data-shown] { opacity: 1; visibility: visible; }
+/* The phone's landscape stage is 1920 px wide shown at ~0.44 (844x390): a
+   13 px tip came out ~6 px on the glass. Twice the size reads like the
+   windows' own small print there (lib/landscapeStage.ts). */
+html.ls-stage .lock-tip { max-width: 560px; padding: 12px 20px; border-radius: 10px; font-size: 26px; }
+
+/* Onyx & Gold: Cinzel headings; a reusable gold primary button. */
+h1, h2, h3 { font-family: Cinzel, serif; font-weight: 700; color: var(--gold); letter-spacing: 0.3px; }
+.btn-gold {
+  background: var(--gold-fill); color: var(--gold-ink); border: 1px solid rgba(255, 238, 190, 0.7);
+  font-family: Cinzel, serif; font-weight: 800;
+}
+.btn-gold:hover:not(:disabled):not(.is-locked) { filter: brightness(1.06); border-color: rgba(255, 238, 190, 0.7); }
+
+.panel {
+  background: var(--panel-grad);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: inset 0 1px 0 rgba(247, 224, 170, 0.1);
+}
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+.tag {
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* THE FLAT-ORTHO MAP CROP — one rule, both screens that draw a published scene.
+   Sprite Lab authors a scene under an orthographic camera and stores the crop
+   in the scene itself; projectMap() turns that into a left/top/width/height box
+   the caller sets inline. What the stylesheet has to supply is the rest of it,
+   and it is not obvious: WITHOUT `.positioned` the image keeps `object-fit:
+   cover`, so the box is right and the picture inside it is cropped to fill —
+   the middle of the map, blown up. The Spells bench had exactly that for as
+   long as it existed, because it set the box and never took the class.
+   Global (here, not in a component) so the battle and the bench genuinely
+   share it: a copy in each is how they came apart in the first place. */
+/* object-position: a picture cropped top and bottom is cropped more from the sky than from the ground -
+   COVER_GROUND_BIAS (officialScene.ts) as a percentage, 50% + 50% x 0.4; coverBox (combat/groundShadow.ts)
+   places the map's light by the same number (2026-10-12). */
+.ortho-map { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+.ortho-map.positioned { inset: auto; object-fit: fill; }
+
+/* ---- PC layout (lib/pcLayout.ts): hover and press states, transitions ----
+   Only under html.pc - a phone (the landscape stage) and a small desktop
+   window keep the page exactly as it was. A highlight recolours the line a
+   control already has (brightness on its own frame) and never adds a second
+   outline or glow (the UI kit's rule). A press moves a kit box by
+   a pixel; a plain <button> only darkens, because many buttons are placed
+   with a transform of their own that a press transform would replace. */
+html.pc button { transition: border-color 0.12s, background 0.12s, filter 0.12s; }
+html.pc button:not(:disabled):not(.is-locked):active { filter: brightness(0.86); }
+html.pc .ui-control { transition: transform 0.08s; }
+html.pc .ui-control > .ui-frame { transition: filter 0.12s; }
+html.pc .ui-control:not(.is-locked):not(.is-locked-soft):hover > .ui-frame { filter: brightness(1.3); }
+html.pc .ui-control:not(.is-locked):active { transform: translateY(1px); }
+/* A window opening over the village fades in, instead of appearing in one
+   frame. Opacity only: the stage's own transform is its scale. */
+html.pc .ui-layer:not(.ui-pass) > .ui-stage,
+html.pc .winwrap > .win { animation: pc-open 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes pc-open { from { opacity: 0; } }

@@ -1,0 +1,19 @@
+{
+  "_note_avatar": "HEAD AVATAR (re-rendered 2026-10-09, an ELITE now - the lich took the boss's place): a regular monster's head, on the monsters' smoke. render_avatar.py on a COPY of base_blend (<source>/Lich/avatars/deathKnight_avatar_copy.blend) with --center-face --cam-yaw 0 --hdri courtyard --zoom 0.95 --hdri-strength 0.2 --flat-light 0.35 --hide-object Meshy_Meshy_Model_mesh_node, and avatar_specular 0 below: the witch's and gravedigger's zoom (1.20 cut his helmet's spike), no rim light, no corona. His light stays LOW because his BASE_RAMPS row reads only luminance 0.03-0.38 - at full courtyard light his helmet came out near-white (that is not a boss look, it is his ramp). His MASK keeps his eyes their own blue: python tools/blender/monster_glow_mask.py web/public/heroes/avatars/deathknight.png web/public/heroes/avatars/deathknight_mask.png --hue 180,250 - re-run it after every re-render. THE BOSS HEAD he had from 2026-10-04 (--zoom 0.85 --cam-height -0.05 --rim-light 6, the corona) is parked in web/_legacy_prerepack/heroes/avatars/deathknight_boss_2026-10-04.png with its mask.",
+  "avatar_specular": 0.0,
+  "_comment": "deathknight PASS 1/3 (addCharacterMonster, front-only, skip back view). Final-boss content per the designer, but no special wiring here - just a normal ENEMY_CATALOG monster like every other front-only character. base_blend is the designer's own raw single-file export, used directly. This file supplies hit/dead/spell1/spell2 and the idle the character's SCALE is derived from; the idle that actually ships comes from deathKnightIdle.json and spell3 from deathKnight3Spell.json - see those two for why. The idle job below stays even though its frames are not what the packed idle holds: repack_sheets derives scale = HERO_TARGET_PX / idle_max_h, and this sheathed-sword take is the only one that measures the knight's BODY rather than the tip of a raised blade. CAM_SCALE_FACTOR 0.7360 is what this pass computes on its own (raw 2.3097 m at mixamo.com.004 frame 1); it is stated here so the other two passes have something to be pinned TO, and so a re-export that moves the sword fails loudly instead of quietly resizing the knight. Re-render: blender -b --python tools/blender/render_character.py -- tools/blender/configs/deathKnight.json",
+  "base_blend": "render-sources/deathKnight.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/deathknight_render_out",
+  "face_fix": 0.0,
+  "views": { "front": 0 },
+  "frame_fill": 0.5,
+  "cam_scale_factor": 0.736,
+  "jobs": [
+    { "src": "mixamo.com.004", "out": "idle", "freeze_legs": true, "ref_mode": "median" },
+    { "src": "mixamo.com.005", "out": "hit", "freeze_legs": false, "ref_mode": "frame0" },
+    { "src": "mixamo.com", "out": "dead", "freeze_legs": false, "ref_mode": "frame0" },
+    { "src": "mixamo.com.002", "out": "spell1", "freeze_legs": false, "ref_mode": "frame0" },
+    { "src": "mixamo.com.003", "out": "spell2", "freeze_legs": false, "ref_mode": "frame0" }
+  ]
+}

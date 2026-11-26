@@ -1,0 +1,34 @@
+{
+  "_note": "Hanca - rare HERO, rendered in THREE passes from the three .blend files the developer's addCharacter.txt names, one pass per file: Hanca1 -> spell1 (+spell3 reuse), Hanca2 -> idle/hit/dead, Hanca3 -> spell2 from frame 76 (the first ~75 frames are skipped). All three passes share the same out_dir, the same frame_fill and the same cam_ref_action - that last one is what keeps one camera calibration across three runs; without it each pass would scale the rig off its own first job and the character would change size between animations. IDLE IS mixamo.com.004, the action the note assigns to it - an earlier round swapped it for mixamo.com.001 on a misreading of the takes; that was wrong, the note decides. PASS 2/3.",
+  "base_blend": "render-sources/Hanca2.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/render_out/hanca",
+  "face_fix": 20.0,
+  "frame_fill": 0.45,
+  "cam_ref_action": "mixamo.com.004",
+  "jobs": [
+    {
+      "src": "mixamo.com.004",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    }
+  ],
+  "mask_snap": [
+    "Meshy_Meshy_Model_mesh_node"
+  ],
+  "mask_snap_threshold": 13,
+  "_note_mask": "The 'skin' attribute was painted in Hanca1.blend and COPIED into the other two with tools/blender/copy_mask_attribute.py - not borrowed with mask_blend, because the held prop sits in a different place in each of the three files (Hanca1 vs 2 is 0.155 m apart, 2 vs 3 is 0.119 m, on a 2.0 m body) even though the meshes, rest pose and all six actions are identical. A prop's placement lives on the OBJECT and is in none of those. STEP PAINT, 2026-09-22. The designer painted one attribute per part in Hanca1.blend; tools/blender/merge_step_paint.py folds them into a single 'elem_step' and carries it into Hanca2 and Hanca3 with --into (mask_blend is out for the same prop-placement reason - the tool measured 0.191 m between Hanca1 and Hanca2 on this save). Body: 81877 of 154866 vertices - step 1 hair 64917, step 2 eyes 6, step 4 ornaments 2623, step 5 trims 14331. The trims were widened after a first pass left them with no plateau at all (0.4x); at 14331 they stand 6.7x over the continuum. Steps 2 and 4 are painted and deliberately left as they are: 6 vertices and a scatter of 2623 have no interior left once the sheet is packed, so only steps 1 and 5 carry a readable plateau on the packed sheet. THE WEAPON left mask_protect for mask_snap on the same day. It carries 'elem_step' #808080 on 3414 of its 25463 vertices and black elsewhere, so at level 5 only the painted ornament recolours and the rest of it reads as step 6. BUT IT IS NO LONGER PROTECTED, so at level 6 - which is what BASE_RAMPS.hanca draws, having no `level` - the whole weapon takes the element. The threshold 13 is hers, measured her own way: an UNPAINTED, unprotected weapon produced green max 1 across both views (p99 1), so 13 is an order of magnitude clear of her noise while still promoting every pixel that carries a readable step. Dagerna's 72 would be two orders of magnitude wrong here - her dagger is a thin blade, this is a 25463-vertex prop covering ~320 px a frame, which has an interior the downscale cannot erase. Keep this number the same in all three configs: repack_sheets.py pairs them by out_dir and STOPS if they disagree."
+}

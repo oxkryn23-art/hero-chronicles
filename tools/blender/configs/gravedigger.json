@@ -1,0 +1,49 @@
+{
+  "_note_avatar": "HEAD AVATAR (2026-10-03): render_avatar.py on a COPY of base_blend, never the original, with --center-face --cam-yaw 0 --hdri courtyard and --zoom 0.95 --flat-light 0.8 --auto-head-roll (re-rendered 2026-10-04, the designer's pick out of four: the roll straightens his head, which leant 6.4 degrees). At the heroes' 1.20 his hair filled the whole square and no background showed. No mask.",
+  "_note": "Grave Digger - MONSTER, so front view only (the same call zombie/skeleton make: a monster is only ever fielded as an enemy, and a second view costs a full extra set of sheets). spell2 reuses spell1 per the note ('mixamo.com02 - spell1 a 2'). mixamo.com.004 is unassigned in the note and is NOT rendered. Prop: a shovel on RightHand, parented to the armature object, so _meshes() already includes it in the fit measurement. FACING: determined empirically via test_yaws.py (0/90/160/180/270/340 on the idle take) and LOOKED at \u2014 yaw 0 shows chest/abs/face, yaw 180 the spine and shoulder blades, so front=0 and face_fix=0. FILL: 0.46, and NOT what --measure suggests. --measure at 0.88 reports idle 75.2 / hit 103.4 / dead 149.4 / spell1 143.3 / spell3 140.0, but that number is wrong in both directions here (see the README's GOTCHA #6): dead/spell1/spell3 are inflated by travel the grounding cancels, while spell1's real problem is not size at all \u2014 the camera aims at REF_HEIGHT*0.5, so the feet sit ~78% down the frame and the overhead shovel raise runs off the TOP. 0.80 clipped 44 frames, 0.60 still clipped 5; the linear model in solve_fill.py puts the boundary at ~0.546, so 0.46 is that with real margin. It costs nothing: idle is still 384px in source against a 310px packed target.",
+  "base_blend": "render-sources/graveDigger.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/render_out/gravedigger",
+  "face_fix": 0.0,
+  "frame_fill": 0.46,
+  "jobs": [
+    {
+      "src": "mixamo.com.005",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median"
+    },
+    {
+      "src": "mixamo.com",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.001",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "spell1",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "spell2",
+      "reuse": "spell1"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "spell3",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    }
+  ],
+  "views": {
+    "front": 0
+  }
+}

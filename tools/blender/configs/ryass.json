@@ -1,0 +1,19 @@
+{
+  "_comment": "Ryass — HERO (Back+Front), blue-haired caster with glasses, no prop (rule 6d does not apply — no bone-parented mesh exists). Six SEPARATE takes, one per animation — no reuse job, unlike lena. Action mapping is the designer's own, verified frame-by-frame (mixamo.com.005 ends lying on its back = dead).",
+  "base_blend": "render-sources/ryass_base.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/ryass_render_out",
+  "face_fix": 0.0,
+  "frame_fill": 0.80,
+  "jobs": [
+    {"src": "mixamo.com",     "out": "idle",   "freeze_legs": true,  "ref_mode": "median"},
+    {"src": "mixamo.com.001", "out": "spell1", "freeze_legs": false, "ref_mode": "frame0"},
+    {"src": "mixamo.com.004", "out": "spell2", "freeze_legs": false, "ref_mode": "frame0"},
+    {"src": "mixamo.com.002", "out": "spell3", "freeze_legs": false, "ref_mode": "frame0"},
+    {"src": "mixamo.com.003", "out": "hit",    "freeze_legs": false, "ref_mode": "frame0"},
+    {"src": "mixamo.com.005", "out": "dead",   "freeze_legs": false, "ref_mode": "frame0"}
+  ],
+  "_note_mask": "The 'skin' attribute was painted in <source>/Ryass.blend and COPIED into this file with tools/blender/copy_mask_attribute.py on 2026-09-15 (2521 of 152259 vertices, co_sha 564a7f0544fea3b4 on both). Only the face and neck are painted, and that is complete: ryass wears gloves that run past the wrist, so no other skin shows. THE STEP PAINT came from the same file and was folded in on 2026-09-23 (backup ryass_base.bak-2026-09-23-preSteps.blend): 77368 of 152259 - step 1 hair 58073, step 2 eyes 38, step 4 glasses 261, step 5 trims 18996, with 126 vertices in both 1 and 5 and 14 in both 1 and 4, each kept at the lower. The two files still agree vertex for vertex and the mesh sits at the same place in both, so --into carried it index to index. The save dropped 100.5 MB of orphans - five duplicate copies of one 20.1 MB texture with no users - taking the file from 141.9 MB to 41.4 MB.",
+  "_note_mask_snap": "NO mask_protect AND NO mask_snap, and that is checked on the MODEL rather than taken from this file's word: ryass is ONE mesh with no bone-parented object at all, so there is no prop to protect or to snap and no threshold to measure. He is the only painted character so far with none.",
+  "_note_glasses": "THE GLASSES ARE PAINTED AND THE PAINT DOES NOTHING, written down so the idea is not had twice. The designer painted `styl69_bryle` - 261 vertices - to have one variant with the glasses recoloured and one without, and the name says step SIXTY-NINE, which step_paint.py refuses outright: PAINTABLE is (1,2,3,4,5) and 6 is what an unpainted vertex already means. Renamed to `step4_bryle` in a copy (the pick: the README's scheme puts ornaments on 4, 3 is the beard slot he has none of, 1 and 5 are his hair and trims). Measured after the fold, it does not work: step 4 sits at 1.0x over the interpolation continuum, and between a level-3 and a level-4 render not ONE pixel of the head changes - the 713 px that do change are 321 separate blobs whose largest is 29 px, gradient flanks rather than a part. In the packed mask the step-4 bytes sit at y 103-368 while the figure starts at y 65, so nothing of them is on his face. The reason is area, not vertex count: lena's step 4 holds a plateau on 1560 vertices because her ornaments are solid pieces with an interior, while his are a wire frame that is thinner than a pixel after the 0.4324 downscale. Widening it would mean painting the LENSES, not the rims. The layer is left painted - it costs nothing - but no variant pair should be planned on it."
+}

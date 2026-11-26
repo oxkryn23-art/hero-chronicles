@@ -1,0 +1,17 @@
+{
+  "_note_avatar": "HEAD AVATAR (2026-10-03): render_avatar.py on a COPY of base_blend, never the original, with --center-face --cam-yaw 0 --hdri courtyard and --zoom 1.20 --flat-light 0.8 - the heroes' recipe, unchanged. No --mask.",
+  "base_blend": "render-sources/zombie_base.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/zombie_render_out",
+  "face_fix": 0.0,
+  "views": { "front": 0 },
+  "frame_fill": 0.77,
+  "jobs": [
+    {"src": "mixamo.com.003", "out": "idle", "freeze_legs": true, "ref_mode": "median"},
+    {"src": "mixamo.com", "out": "hit", "freeze_legs": false, "ref_mode": "frame0"},
+    {"src": "mixamo.com.001", "out": "dead", "freeze_legs": false, "ref_mode": "frame0"},
+    {"src": "mixamo.com.002", "out": "spell1", "freeze_legs": false, "ref_mode": "frame0"},
+    {"src": "mixamo.com.002", "out": "spell2", "reuse": "spell1"},
+    {"src": "kick", "out": "spell3", "freeze_legs": false, "ref_mode": "frame0"}
+  ]
+}

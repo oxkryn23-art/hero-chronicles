@@ -1,0 +1,130 @@
+[
+  {
+    "label": "Official: Map 01",
+    "url": "/bg/official/map_01.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 05",
+    "url": "/bg/official/map_05.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 07",
+    "url": "/bg/official/map_07.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 08",
+    "url": "/bg/official/map_08.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 09",
+    "url": "/bg/official/map_09.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 10",
+    "url": "/bg/official/map_10.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 11",
+    "url": "/bg/official/map_11.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 12",
+    "url": "/bg/official/map_12.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 13",
+    "url": "/bg/official/map_13.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 14",
+    "url": "/bg/official/map_14.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 15",
+    "url": "/bg/official/map_15.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 16",
+    "url": "/bg/official/map_16.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 17",
+    "url": "/bg/official/map_17.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 18",
+    "url": "/bg/official/map_18.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 19",
+    "url": "/bg/official/map_19.jpg",
+    "pool": false,
+    "folder": true
+  },
+  {
+    "label": "Official: Map 02",
+    "url": "/bg/official/map_02.jpg",
+    "light": {
+      "x": 0.2329,
+      "y": 0.1097
+    },
+    "picker": false
+  },
+  {
+    "label": "Official: Map 03",
+    "url": "/bg/official/map_03.jpg",
+    "light": {
+      "x": 0.6678,
+      "y": 0.0827
+    },
+    "picker": false
+  },
+  {
+    "label": "Official: Map 04",
+    "url": "/bg/official/map_04.jpg",
+    "light": {
+      "x": 0.333,
+      "y": 0.0925
+    },
+    "picker": false
+  },
+  {
+    "label": "Official: Map 06",
+    "url": "/bg/official/map_06.jpg",
+    "picker": false
+  },
+  {
+    "label": "Official: Map idea 03",
+    "url": "/bg/official/map_idea_03.jpg",
+    "pool": false,
+    "picker": false
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "avatar_specular": 0.0,
+  "_note_avatar_specular": "render_avatar.py only (the sprites never read it). Her body material ships Specular IOR Level 1.0; the pale plates across her cheek and jaw and the white blob on her nostril are that glint on the mesh's facets - her unlit albedo is clean there. At 0 they go (cheek plate +20.9 -> +1.1 L against the skin around it, jaw +17.4 -> +1.6); 0.5 and 0.25 only dim them. Measured 2026-09-28. The cost is her hair's sheen, which is on the same material: hair relief 4.55 -> 2.33. The designer's pick.",
+  "avatar_skin_smooth": 5.0,
+  "avatar_skin_tone": {"brightness": 1.16, "warmth": 0.052},
+  "_note_avatar_skin": "render_avatar.py only (the sprites never read it). Her mesh is faceted: the unlit albedo at the avatar's pose is clean, the render lays hard-edged planes of light across her cheeks, forehead and nose. avatar_skin_smooth is the sigma (px) of the blur on the SHADING (render / albedo) over her skin only - the texture is kept, and nothing the mask does not call skin moves. avatar_skin_tone lifts the skin by the same weight: brightness 1.16 and warmth 0.052 is the gain [1.22, 1.16, 1.10] (R, G, B) of the V3 the designer picked on 2026-09-28, against the grey, dark cast her skin has beside the others. Measured (tools/blender/skin_smooth.py's count): see the AVATAR report's skin_smooth. Remove both keys, or --skin-smooth 0 --skin-tone 1,0, for the render without it.",
+  "base_blend": "render-sources/dagernaNew.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/dagerna_render_out",
+  "face_fix": 20.0,
+  "frame_fill": 0.8,
+  "jobs": [
+    {
+      "src": "mixamo.com",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "spell2",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "spell3",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "spell1",
+      "reuse": "spell3"
+    },
+    {
+      "src": "mixamo.com.004",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.005",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0",
+      "frame_start": 1,
+      "frame_end": 80,
+      "_note": "full take is 109 frames; a wrist-bone rotation drifts the dagger into her own chin/chest past ~frame 80 (confirmed visually at frame 95) \u2014 trimmed for the real pack. The untrimmed 1-109 render still exists in dagerna_render_out/ for reference."
+    }
+  ],
+  "mask_blend": "render-sources/dagernaNew_steps2.blend",
+  "mask_protect": [],
+  "mask_snap": [
+    "Meshy_Meshy_Model_mesh_node"
+  ],
+  "mask_snap_threshold": 72,
+  "_note_mask": "WHERE HER MASK LIVES - read this first. (1) PAINT in <addCharacter>/dagernaNew.blend, one layer per part. That file is never rendered and never pointed at. (2) FOLD it with tools/blender/merge_step_paint.py into <source>/dagernaNew_steps2.blend, the file mask_blend names: blender -b <copy of the paint file> -P tools/blender/merge_step_paint.py -- --into <copy of the current mask_blend> --out <new mask_blend> --skip step5_dyka,step5_dykav3. --into, because the paint file carries no `skin` on the dagger and the current mask_blend does (19106 vertices, the blade); only `elem_step` is written, so skin, objects and prop placement stay the rendered file's. --skip, because the dagger holds three painted versions and v2 is the one chosen (6629 vertices); folding all three gives 10528. (3) RENDER takes the mask from mask_blend: render_character.py opens it for the sheets' mask pass, render_avatar.py reads skin and elem_step out of it onto base_blend's scene. base_blend (<source>/dagernaNew.blend) carries the colour and NO elem_step. dagernaNew_steps.blend is the previous fold and is kept, not overwritten. THE 2026-09-28 FOLD (dagernaNew_steps2.blend, sha1 17fd5a9a8c4e) came from the paint file as saved 2026-09-28 15:37 (sha1 176c2e04809d), folded --into a copy of dagernaNew_steps.blend (sha1 e847a5c08262). Its body: step 1 74878 (was 72579 - +3167 hair vertices, -884), step 2 13, step 4 54, step 5 12509 (was 12463); the dagger unchanged at step 5 6629; skin identical on both meshes. The added hair is the strands framing the face that stayed brown on her head avatar. THE PACKED MASK SHEETS carry it since 2026-09-28: the mask pass was re-rendered from a copy of this file (render_character.py --mask, 1880 frames; the previous frames kept as dagerna_render_out/_mask_backup_steps1_2026-09-28) and packed with repack_sheets.py --pack-mask, silhouette max 2 px off on all twelve. The colour sheets were not touched - base_blend did not change. --- The mask pass renders from mask_blend, NOT from base_blend, because the step paint lives in the file the designer paints in. USING mask_blend AT ALL is the exception here, not the pattern - longbo and hanca both had to stop, because a bone-parented prop's placement is on the OBJECT and drifts between files while every mesh, pose and action still matches, and the mask then renders a silhouette the colour pack does not have (longbo's bow: 0.178 m apart, 118 px off). Checked rather than assumed for this one, and re-checked on 2026-09-21 against the newest paint save: body co_sha f799e67761122726 (154953 verts) and dagger co_sha 545a1e347fb55938 (25735 verts) are identical in both files, the dagger is at the same world location (-0.017, -0.25012, 1.49259) in both, and both carry the same 33 bones and the same six actions. The packer's silhouette check is the backstop and confirmed it again on the 2026-09-21 repack - max 2 px off on all twelve sheets - and has to keep confirming it on every repack. HISTORY. 'skin' was painted in <addCharacter>/dagernaNew.blend and COPIED into base_blend on 2026-09-15. On 2026-09-21 the designer painted the element STEPS in that same paint file, one attribute per part, and saved again the same evening after noticing one leg was missing. Those attributes are merged into a single 'elem_step' (black + the RAMP_LEVEL_PAINT greys) and saved as dagernaNew_steps.blend, which is what mask_blend pointed at until 2026-09-28. WHICH STEPS COUNT: 1 (hair, 70373 vertices) and 5 (trims, 11870). Steps 2 (eyes, 13 vertices) and 4 (54 vertices) ARE painted and are deliberately left as they are: a region that small has no interior left by the time the sheet is packed, so it survives only as the flank of its own gradient and is invisible in a battle. Only steps 1 and 5 carry a readable plateau on the packed sheet. Steps 2, 3 and 4 appear on the sheets as interpolation between the painted regions - step 3 has no attribute at all -. THE DAGGER. It was in mask_protect until 2026-09-22, which forced it to flat white - skin 1 and a step the gate never opens - because it carried neither attribute and would otherwise have been recoloured whole. It now carries both: elem_step #808080 on the ornaments the designer painted (version v2 of three he tried, 6629 of 25735 vertices, the hilt and the guard rather than the blade) and skin 1 everywhere else, so only the ornaments take the element. It is in mask_snap instead, because those ornaments are too fine to survive the pack on their own: measured on the three candidate versions, one of them reached the packed sheet as ZERO pixels of step 5 and this one as 17-19. The threshold 72 is the maximum green an UNPAINTED-but-unprotected dagger produced across both views (99th percentile 26-27), so nothing unpainted is promoted - tools/blender/README.md 2c has how to measure it for the next prop, and says not to copy this number. HER DAGGER IS PROTECTED BY SKIN, NOT BY THE LEVEL (measured 2026-09-23): of the 374 step-5 pixels on her front idle frame, 368 also carry skin 1, so the shader's `w *= 1 - skin` stops them before the step gate is ever consulted. That is why a level-6 variant of hers would NOT light the whole dagger up, while hanca's weapon and longbo's bow and quiver do - those left mask_protect for mask_snap and have no skin on them at all. The ornament is the 6 pixels that are not skinned, plus what mask_snap promotes.",
+  "_comment": "FRAME_FILL LOWERED 0.88 -> 0.80 on 2026-09-08, the only character on the roster that needed it for the cam_elev 22 -> 10 re-render. At 0.88 her feet sit 94% down the frame, leaving 6% below them, and spell3 (which spell1 reuses) drops into a crouch from frame 128 that ran off the BOTTOM - 9 frames per view, back view only. Not guessed: re-rendered that one take at a safe-low 0.45 with cam_ref_action pinned to the idle so the framing matched, then solve_fill.py reported 0.807 as the largest fill keeping every edge inside a 4% margin (worst edge |v-0.5| = 0.2563 at Back/spell3/f_0134). 0.80 is that with room. "
+}

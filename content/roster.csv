@@ -1,0 +1,169 @@
+﻿sep=,
+id,status,name,type,element,rarity,class_or_role,attack_kind,skill1_name,skill1_target,skill2_name,skill2_target,skill3_name,skill3_target,used_as_enemy_in,boss_in,summonable
+aurelbo,shares longbo's sprites (no art of its own),Aurelbo,hero,light,common,hunter,ranged,Longshot,enemy-single,Arrow Rain,all-enemies,Piercing Shot,enemy-single,,,yes
+bianca,shares hanca's sprites (no art of its own),Bianca,hero,earth,rare,hunter,ranged,Cannon Shot,enemy-single,Rally Cry,all-allies,Heavy Blast,enemy-single,,,yes
+bohan,"BLOCKED: mohan IS light, so an obtainable light row would be a second light hunter off one set of sheets - the same reason fanca and feekfire carry this; shares mohan's sprites (no art of its own)",Bohan,hero,light,mythical,hunter,melee,Moon Slash,enemy-single,Lunar Strike,enemy-single,Eclipse,all-enemies,,,no
+cyhan,shares mohan's sprites (no art of its own),Cyhan,hero,ice,mythical,hunter,melee,Moon Slash,enemy-single,Lunar Strike,enemy-single,Eclipse,all-enemies,,,yes
+dagerna,has a class but is not summonable,Dagerna,hero,wind,epic,hunter,melee,Twin Fangs,enemy-single,Elbow Smash,enemy-single,Shadow Rend,enemy-single,,,no
+dagernessa,shares dagerna's sprites (no art of its own),Dagernessa,hero,dark,epic,hunter,melee,Twin Fangs,enemy-single,Elbow Smash,enemy-single,Shadow Rend,enemy-single,,,yes
+darflen,shares flena's sprites (no art of its own),Darflen,hero,dark,common,hunter,ranged,Quick Shot,enemy-single,Charged Arrow,enemy-single,Split Arrow,all-enemies,,,yes
+darkis,shares memfis's sprites (no art of its own); no spell1 sheet,Darkis,hero,dark,common,warrior,melee,Blade Strike,enemy-single,Air Slash,all-enemies,Crushing Slash,enemy-single,,,yes
+darlyn,shares lena's sprites (no art of its own),Darlyn,hero,dark,rare,cleric,ranged,Smite,enemy-single,Healing Light,all-allies,Blessing,all-allies,,,yes
+darsna,shares mesna's sprites (no art of its own),Darsna,hero,dark,mythical,warrior,melee,Axe Swing,enemy-single,War Roar,self,Rending Cleave,enemy-single,,,yes
+daryet,shares grayet's sprites (no art of its own),Daryet,hero,dark,legendary,mage,ranged,Arcane Bolt,enemy-single,Bolt Barrage,all-enemies,Arcane Wave,all-enemies,,,yes
+darys,shares ryass's sprites (no art of its own),Darys,hero,dark,epic,mage,ranged,Frost Spark,enemy-single,Frost Lance,enemy-single,Glacial Burst,all-enemies,,,yes
+denca,shares hanca's sprites (no art of its own),Denca,hero,dark,rare,hunter,ranged,Cannon Shot,enemy-single,Rally Cry,all-allies,Heavy Blast,enemy-single,,,yes
+emberbo,shares longbo's sprites (no art of its own),Emberbo,hero,fire,common,hunter,ranged,Longshot,enemy-single,Arrow Rain,all-enemies,Piercing Shot,enemy-single,,,yes
+emberflen,shares flena's sprites (no art of its own),Fireflen,hero,fire,common,hunter,ranged,Quick Shot,enemy-single,Charged Arrow,enemy-single,Split Arrow,all-enemies,,,yes
+embergern,shares dagerna's sprites (no art of its own),Dagfira,hero,fire,epic,hunter,melee,Twin Fangs,enemy-single,Elbow Smash,enemy-single,Shadow Rend,enemy-single,,,yes
+emberhan,shares mohan's sprites (no art of its own),Fohan,hero,fire,mythical,hunter,melee,Moon Slash,enemy-single,Lunar Strike,enemy-single,Eclipse,all-enemies,,,yes
+emberlyn,shares lena's sprites (no art of its own),Firelyn,hero,fire,rare,cleric,ranged,Smite,enemy-single,Healing Light,all-allies,Blessing,all-allies,,,yes
+embermis,shares memfis's sprites (no art of its own); no spell1 sheet,Firem,hero,fire,common,warrior,melee,Blade Strike,enemy-single,Air Slash,all-enemies,Crushing Slash,enemy-single,,,yes
+embersna,shares mesna's sprites (no art of its own),Firesna,hero,fire,mythical,warrior,melee,Axe Swing,enemy-single,War Roar,self,Rending Cleave,enemy-single,,,yes
+embrayet,shares grayet's sprites (no art of its own),Firyet,hero,fire,legendary,mage,ranged,Arcane Bolt,enemy-single,Bolt Barrage,all-enemies,Arcane Wave,all-enemies,,,yes
+emryass,shares ryass's sprites (no art of its own),Firys,hero,fire,epic,mage,ranged,Frost Spark,enemy-single,Frost Lance,enemy-single,Glacial Burst,all-enemies,,,yes
+fanca,"BLOCKED: hanca IS fire, so an obtainable fire row would put two fire hunters in the pool drawn from one set of sheets, told apart by this row's `lift` alone - a few per cent of the recoloured pixels. The comment above this row has said so since the set was written; it is on the row now, because a reason a tool cannot read is a reason that gets deleted with the generic one; shares hanca's sprites (no art of its own)",Fanca,hero,fire,rare,hunter,ranged,Cannon Shot,enemy-single,Rally Cry,all-allies,Heavy Blast,enemy-single,,,no
+feekdark,shares feekin's sprites (no art of its own),Dakik,hero,dark,legendary,warrior,melee,Iron Fist,enemy-single,War Cry,all-allies,Fist Flurry,enemy-single,,,yes
+feekeart,shares feekin's sprites (no art of its own),Feekth,hero,earth,legendary,warrior,melee,Iron Fist,enemy-single,War Cry,all-allies,Fist Flurry,enemy-single,,,yes
+feekfire,"BLOCKED: feekin IS fire, so an obtainable fire row would be a second fire warrior off one set of sheets - the same reason fanca carries this; shares feekin's sprites (no art of its own)",Firekik,hero,fire,legendary,warrior,melee,Iron Fist,enemy-single,War Cry,all-allies,Fist Flurry,enemy-single,,,no
+feekicee,shares feekin's sprites (no art of its own),Solifist,hero,ice,legendary,warrior,melee,Iron Fist,enemy-single,War Cry,all-allies,Fist Flurry,enemy-single,,,yes
+feekin,has a class but is not summonable,Feekin,hero,fire,legendary,warrior,melee,Iron Fist,enemy-single,War Cry,all-allies,Fist Flurry,enemy-single,,,no
+feeklgtn,shares feekin's sprites (no art of its own),Thunkin,hero,lightning,legendary,warrior,melee,Iron Fist,enemy-single,War Cry,all-allies,Fist Flurry,enemy-single,,,yes
+feeklite,shares feekin's sprites (no art of its own),Sankik,hero,light,legendary,warrior,melee,Iron Fist,enemy-single,War Cry,all-allies,Fist Flurry,enemy-single,,,yes
+feekwatr,shares feekin's sprites (no art of its own),Wakikk,hero,water,legendary,warrior,melee,Iron Fist,enemy-single,War Cry,all-allies,Fist Flurry,enemy-single,,,yes
+feekwind,shares feekin's sprites (no art of its own),Winfist,hero,wind,legendary,warrior,melee,Iron Fist,enemy-single,War Cry,all-allies,Fist Flurry,enemy-single,,,yes
+flena,has a class but is not summonable,Flena,hero,lightning,common,hunter,ranged,Quick Shot,enemy-single,Charged Arrow,enemy-single,Split Arrow,all-enemies,,,no
+frostbo,"BLOCKED: longbo IS ice, so an obtainable ice row would be a second ice hunter off one set of sheets - the same reason the other ten own-element rows carry. `ice-hot` was built and measured for him BEFORE his own element turned out to be ice, which is why this row exists at all and why it is the one that cannot ship; shares longbo's sprites (no art of its own)",Frostbo,hero,ice,common,hunter,ranged,Longshot,enemy-single,Arrow Rain,all-enemies,Piercing Shot,enemy-single,,,no
+galebo,shares longbo's sprites (no art of its own),Galebo,hero,wind,common,hunter,ranged,Longshot,enemy-single,Arrow Rain,all-enemies,Piercing Shot,enemy-single,,,yes
+grayet,has a class but is not summonable,Grayet,hero,water,legendary,mage,ranged,Arcane Bolt,enemy-single,Bolt Barrage,all-enemies,Arcane Wave,all-enemies,,,no
+grestona,shares dagerna's sprites (no art of its own),Grestona,hero,earth,epic,hunter,melee,Twin Fangs,enemy-single,Elbow Smash,enemy-single,Shadow Rend,enemy-single,,,yes
+hanca,has a class but is not summonable,Hanca,hero,fire,rare,hunter,ranged,Cannon Shot,enemy-single,Rally Cry,all-allies,Heavy Blast,enemy-single,,,no
+iceflen,shares flena's sprites (no art of its own),Iceflen,hero,ice,common,hunter,ranged,Quick Shot,enemy-single,Charged Arrow,enemy-single,Split Arrow,all-enemies,,,yes
+icesna,shares mesna's sprites (no art of its own),Icesna,hero,ice,mythical,warrior,melee,Axe Swing,enemy-single,War Roar,self,Rending Cleave,enemy-single,,,yes
+icrys,"BLOCKED: ryass IS ice, so an obtainable ice row would be a second ice mage off one set of sheets - the same reason Bohan, Firekik, Solfis and Sanlyn carry in their own `blocked` strings, and frostbo and fanca in the comments above their rows. Stays blocked past the step that unblocks the other seven; shares ryass's sprites (no art of its own)",Icrys,hero,ice,epic,mage,ranged,Frost Spark,enemy-single,Frost Lance,enemy-single,Glacial Burst,all-enemies,,,no
+icyet,shares grayet's sprites (no art of its own),Icyet,hero,ice,legendary,mage,ranged,Arcane Bolt,enemy-single,Bolt Barrage,all-enemies,Arcane Wave,all-enemies,,,yes
+icyfis,shares memfis's sprites (no art of its own); no spell1 sheet,Icyfis,hero,ice,common,warrior,melee,Blade Strike,enemy-single,Air Slash,all-enemies,Crushing Slash,enemy-single,,,yes
+icygra,shares dagerna's sprites (no art of its own),Icygra,hero,ice,epic,hunter,melee,Twin Fangs,enemy-single,Elbow Smash,enemy-single,Shadow Rend,enemy-single,,,yes
+icylyn,shares lena's sprites (no art of its own),Icylyn,hero,ice,rare,cleric,ranged,Smite,enemy-single,Healing Light,all-allies,Blessing,all-allies,,,yes
+lena,has a class but is not summonable,Lena,hero,light,rare,cleric,ranged,Smite,enemy-single,Healing Light,all-allies,Blessing,all-allies,,,no
+lica,shares hanca's sprites (no art of its own),Lica,hero,water,rare,hunter,ranged,Cannon Shot,enemy-single,Rally Cry,all-allies,Heavy Blast,enemy-single,,,yes
+longbo,has a class but is not summonable,Longbo,hero,ice,common,hunter,ranged,Longshot,enemy-single,Arrow Rain,all-enemies,Piercing Shot,enemy-single,,,no
+memfis,has a class but is not summonable; no spell1 sheet,Memfis,hero,earth,common,warrior,melee,Blade Strike,enemy-single,Air Slash,all-enemies,Crushing Slash,enemy-single,,,no
+mesna,has a class but is not summonable,Mesna,hero,earth,mythical,warrior,melee,Axe Swing,enemy-single,War Roar,self,Rending Cleave,enemy-single,,,no
+mohan,has a class but is not summonable,Mohan,hero,light,mythical,hunter,melee,Moon Slash,enemy-single,Lunar Strike,enemy-single,Eclipse,all-enemies,,,no
+nightveil,shares mohan's sprites (no art of its own),Dohan,hero,dark,mythical,hunter,melee,Shadowthread,enemy-single,Waning Moon,enemy-single,Umbral Eclipse,all-enemies,,,yes
+ryass,has a class but is not summonable,Ryass,hero,ice,epic,mage,ranged,Frost Spark,enemy-single,Frost Lance,enemy-single,Glacial Burst,all-enemies,,,no
+sanca,shares hanca's sprites (no art of its own),Sanca,hero,light,rare,hunter,ranged,Cannon Shot,enemy-single,Rally Cry,all-allies,Heavy Blast,enemy-single,,,yes
+sanfis,shares memfis's sprites (no art of its own); no spell1 sheet,Sanfis,hero,light,common,warrior,melee,Blade Strike,enemy-single,Air Slash,all-enemies,Crushing Slash,enemy-single,,,yes
+sanflen,shares flena's sprites (no art of its own),Sanflen,hero,light,common,hunter,ranged,Quick Shot,enemy-single,Charged Arrow,enemy-single,Split Arrow,all-enemies,,,yes
+sanlyn,"BLOCKED: lena IS light, so an obtainable light row would be a second light cleric off one set of sheets - the same reason fanca, Bohan, Firekik and Solfis carry this. Stays blocked past the step that unblocks the other seven; shares lena's sprites (no art of its own)",Sanlyn,hero,light,rare,cleric,ranged,Smite,enemy-single,Healing Light,all-allies,Blessing,all-allies,,,no
+sanrys,shares ryass's sprites (no art of its own),Sanrys,hero,light,epic,mage,ranged,Frost Spark,enemy-single,Frost Lance,enemy-single,Glacial Burst,all-enemies,,,yes
+sansna,shares mesna's sprites (no art of its own),Sansna,hero,light,mythical,warrior,melee,Axe Swing,enemy-single,War Roar,self,Rending Cleave,enemy-single,,,yes
+sanyet,shares grayet's sprites (no art of its own),Sanyet,hero,light,legendary,mage,ranged,Arcane Bolt,enemy-single,Bolt Barrage,all-enemies,Arcane Wave,all-enemies,,,yes
+sohan,shares mohan's sprites (no art of its own),Sohan,hero,earth,mythical,hunter,melee,Moon Slash,enemy-single,Lunar Strike,enemy-single,Eclipse,all-enemies,,,yes
+solanca,shares hanca's sprites (no art of its own),Solanca,hero,ice,rare,hunter,ranged,Cannon Shot,enemy-single,Rally Cry,all-allies,Heavy Blast,enemy-single,,,yes
+solfis,"BLOCKED: memfis IS earth, so an obtainable earth row would be a second earth warrior off one set of sheets - the same reason fanca and Bohan carry this. Stays blocked past the step that unblocks the other seven; shares memfis's sprites (no art of its own); no spell1 sheet",Solfis,hero,earth,common,warrior,melee,Blade Strike,enemy-single,Air Slash,all-enemies,Crushing Slash,enemy-single,,,no
+solflen,shares flena's sprites (no art of its own),Solflen,hero,earth,common,hunter,ranged,Quick Shot,enemy-single,Charged Arrow,enemy-single,Split Arrow,all-enemies,,,yes
+solrys,shares ryass's sprites (no art of its own),Solrys,hero,earth,epic,mage,ranged,Frost Spark,enemy-single,Frost Lance,enemy-single,Glacial Burst,all-enemies,,,yes
+solsna,"BLOCKED: mesna IS earth, so an obtainable earth row would be a second earth warrior off one set of sheets - the same reason Bohan, Firekik, Solfis, Sanlyn, Icrys, Wayet and Thuflen carry in their own `blocked` strings. He is not in BASE_RAMPS, so nothing but this string stops it: the test that refuses an own-element variant only covers a base that opts into being recoloured; shares mesna's sprites (no art of its own)",Solsna,hero,earth,mythical,warrior,melee,Axe Swing,enemy-single,War Roar,self,Rending Cleave,enemy-single,,,no
+solyet,shares grayet's sprites (no art of its own),Solyet,hero,earth,legendary,mage,ranged,Arcane Bolt,enemy-single,Bolt Barrage,all-enemies,Arcane Wave,all-enemies,,,yes
+solyn,shares lena's sprites (no art of its own),Solyn,hero,earth,rare,cleric,ranged,Smite,enemy-single,Healing Light,all-allies,Blessing,all-allies,,,yes
+sugrena,shares dagerna's sprites (no art of its own),Sugrena,hero,light,epic,hunter,melee,Twin Fangs,enemy-single,Elbow Smash,enemy-single,Shadow Rend,enemy-single,,,yes
+swisgerna,"BLOCKED: dagerna IS wind, so an obtainable wind row would be a second wind hunter off one set of sheets - the same reason Bohan, Firekik, Solfis, Sanlyn, Icrys, Wayet, Thuflen and Solsna carry in their own `blocked` strings. Her set keeps `embergern` obtainable instead, because dagerna is WIND and a fire hunter beside a wind one reads as a different character; shares dagerna's sprites (no art of its own)",Swisgerna,hero,wind,epic,hunter,melee,Twin Fangs,enemy-single,Elbow Smash,enemy-single,Shadow Rend,enemy-single,,,no
+terrabo,shares longbo's sprites (no art of its own),Terrabo,hero,earth,common,hunter,ranged,Longshot,enemy-single,Arrow Rain,all-enemies,Piercing Shot,enemy-single,,,yes
+thianca,shares hanca's sprites (no art of its own),Thianca,hero,lightning,rare,hunter,ranged,Cannon Shot,enemy-single,Rally Cry,all-allies,Heavy Blast,enemy-single,,,yes
+thocan,shares mohan's sprites (no art of its own),Thocan,hero,lightning,mythical,hunter,melee,Moon Slash,enemy-single,Lunar Strike,enemy-single,Eclipse,all-enemies,,,yes
+thufis,shares memfis's sprites (no art of its own); no spell1 sheet,Thufis,hero,lightning,common,warrior,melee,Blade Strike,enemy-single,Air Slash,all-enemies,Crushing Slash,enemy-single,,,yes
+thuflen,"BLOCKED: flena IS lightning, so an obtainable lightning row would be a second lightning hunter off one set of sheets - the same reason Bohan, Firekik, Solfis, Sanlyn, Icrys and Wayet carry in their own `blocked` strings. She is not in BASE_RAMPS, so nothing but this string stops it: the test that refuses an own-element variant only covers a base that opts into being recoloured; shares flena's sprites (no art of its own)",Thuflen,hero,lightning,common,hunter,ranged,Quick Shot,enemy-single,Charged Arrow,enemy-single,Split Arrow,all-enemies,,,no
+thulyn,shares lena's sprites (no art of its own),Thulyn,hero,lightning,rare,cleric,ranged,Smite,enemy-single,Healing Light,all-allies,Blessing,all-allies,,,yes
+thungerna,shares dagerna's sprites (no art of its own),Thungerna,hero,lightning,epic,hunter,melee,Twin Fangs,enemy-single,Elbow Smash,enemy-single,Shadow Rend,enemy-single,,,yes
+thurys,shares ryass's sprites (no art of its own),Thurys,hero,lightning,epic,mage,ranged,Frost Spark,enemy-single,Frost Lance,enemy-single,Glacial Burst,all-enemies,,,yes
+thusna,shares mesna's sprites (no art of its own),Thusna,hero,lightning,mythical,warrior,melee,Axe Swing,enemy-single,War Roar,self,Rending Cleave,enemy-single,,,yes
+thuyet,shares grayet's sprites (no art of its own),Thuyet,hero,lightning,legendary,mage,ranged,Arcane Bolt,enemy-single,Bolt Barrage,all-enemies,Arcane Wave,all-enemies,,,yes
+tidebo,shares longbo's sprites (no art of its own),Tidebo,hero,water,common,hunter,ranged,Longshot,enemy-single,Arrow Rain,all-enemies,Piercing Shot,enemy-single,,,yes
+umbrabo,shares longbo's sprites (no art of its own),Umbrabo,hero,dark,common,hunter,ranged,Longshot,enemy-single,Arrow Rain,all-enemies,Piercing Shot,enemy-single,,,yes
+voltbo,shares longbo's sprites (no art of its own),Voltbo,hero,lightning,common,hunter,ranged,Longshot,enemy-single,Arrow Rain,all-enemies,Piercing Shot,enemy-single,,,yes
+wafis,shares memfis's sprites (no art of its own); no spell1 sheet,Wafis,hero,water,common,warrior,melee,Blade Strike,enemy-single,Air Slash,all-enemies,Crushing Slash,enemy-single,,,yes
+waflen,shares flena's sprites (no art of its own),Waflen,hero,water,common,hunter,ranged,Quick Shot,enemy-single,Charged Arrow,enemy-single,Split Arrow,all-enemies,,,yes
+walyn,shares lena's sprites (no art of its own),Walyn,hero,water,rare,cleric,ranged,Smite,enemy-single,Healing Light,all-allies,Blessing,all-allies,,,yes
+warys,shares ryass's sprites (no art of its own),Warys,hero,water,epic,mage,ranged,Frost Spark,enemy-single,Frost Lance,enemy-single,Glacial Burst,all-enemies,,,yes
+wasna,shares mesna's sprites (no art of its own),Wasna,hero,water,mythical,warrior,melee,Axe Swing,enemy-single,War Roar,self,Rending Cleave,enemy-single,,,yes
+watgrena,shares dagerna's sprites (no art of its own),Watgrena,hero,water,epic,hunter,melee,Twin Fangs,enemy-single,Elbow Smash,enemy-single,Shadow Rend,enemy-single,,,yes
+wayet,"BLOCKED: grayet IS water, so an obtainable water row would be a second water mage off one set of sheets - the same reason Bohan, Firekik, Solfis, Sanlyn and Icrys carry in their own `blocked` strings. He is not in BASE_RAMPS, so nothing but this string stops it: the test that refuses an own-element variant only covers a base that opts into being recoloured; shares grayet's sprites (no art of its own)",Wayet,hero,water,legendary,mage,ranged,Arcane Bolt,enemy-single,Bolt Barrage,all-enemies,Arcane Wave,all-enemies,,,no
+wianca,shares hanca's sprites (no art of its own),Wianca,hero,wind,rare,hunter,ranged,Cannon Shot,enemy-single,Rally Cry,all-allies,Heavy Blast,enemy-single,,,yes
+wiflen,shares flena's sprites (no art of its own),Wiflen,hero,wind,common,hunter,ranged,Quick Shot,enemy-single,Charged Arrow,enemy-single,Split Arrow,all-enemies,,,yes
+wihan,shares mohan's sprites (no art of its own),Wihan,hero,wind,mythical,hunter,melee,Moon Slash,enemy-single,Lunar Strike,enemy-single,Eclipse,all-enemies,,,yes
+wilyn,shares lena's sprites (no art of its own),Wilyn,hero,wind,rare,cleric,ranged,Smite,enemy-single,Healing Light,all-allies,Blessing,all-allies,,,yes
+wimem,shares memfis's sprites (no art of its own); no spell1 sheet,Wimem,hero,wind,common,warrior,melee,Blade Strike,enemy-single,Air Slash,all-enemies,Crushing Slash,enemy-single,,,yes
+wirys,shares ryass's sprites (no art of its own),Wirys,hero,wind,epic,mage,ranged,Frost Spark,enemy-single,Frost Lance,enemy-single,Glacial Burst,all-enemies,,,yes
+wisna,shares mesna's sprites (no art of its own),Wisna,hero,wind,mythical,warrior,melee,Axe Swing,enemy-single,War Roar,self,Rending Cleave,enemy-single,,,yes
+wiyet,shares grayet's sprites (no art of its own),Wiyet,hero,wind,legendary,mage,ranged,Arcane Bolt,enemy-single,Bolt Barrage,all-enemies,Arcane Wave,all-enemies,,,yes
+wohan,shares mohan's sprites (no art of its own),Wohan,hero,water,mythical,hunter,melee,Moon Slash,enemy-single,Lunar Strike,enemy-single,Eclipse,all-enemies,,,yes
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+banshee,,Banshee,monster,dark,rare,mage,ranged,Soul Shriek,enemy-single,Keening Wave,all-enemies,Death Veil,enemy-single,nelychbo-boss,,no
+bonegolem,,Bone Golem,monster,earth,epic,warrior,melee,Bone Maul,enemy-single,Ossuary Ward,all-allies,Grave Quake,enemy-single,verdanthia-1,,no
+deathknight,,Deathknight,monster,dark,epic,mage,melee,Death Strike,enemy-single,Doom Blade,enemy-single,Soul Harvest,all-enemies,nelychbo-2 nelychbo-boss verdanthia-1,,no
+gargoyle,,Gargoyle,monster,dark,rare,warrior,melee,Stone Fist,enemy-single,Stone Pummel,enemy-single,Twin Slam,enemy-single,hellvorge-1 nelychbo-1 nelychbo-2 windhaven-1,hellvorge-1 tower windhaven-1,no
+gravedigger,,Grave Digger,monster,dark,common,warrior,melee,Shovel Swing,enemy-single,Grave Strike,enemy-single,Grave Slam,enemy-single,,,no
+lich,,Lich,monster,dark,legendary,mage,ranged,Soul Bolt,enemy-single,Plague Nova,all-enemies,Raise the Fallen,self,nelychbo-2 nelychbo-boss verdanthia-1,nelychbo-2 nelychbo-boss verdanthia-1,no
+skeleton,,Skeleton,monster,dark,common,hunter,melee,Bone Fist,enemy-single,Bone Crush,enemy-single,Skull Bash,enemy-single,hellvorge-1 nelychbo-1 nelychbo-2 nelychbo-boss tower verdanthia-1 windhaven-1,,no
+witch,,Witch,monster,dark,rare,mage,ranged,Hex Bolt,all-enemies,Plague Wave,all-enemies,Dark Curse,all-enemies,hellvorge-1 nelychbo-2 nelychbo-boss tower verdanthia-1 windhaven-1,,no
+zombie,,Zombie,monster,dark,epic,warrior,melee,Rotten Claw,enemy-single,Rotting Bite,enemy-single,Feral Lunge,enemy-single,hellvorge-1 nelychbo-2 nelychbo-boss tower verdanthia-1 windhaven-1,,no
+
+
+# LEGEND - how to fill this in
+#
+# Overwrite a cell. That is the whole workflow.
+#   a value          change it to this
+#   empty cell       leave it as it is
+"#   a single -       clear the value (drop the class, take it out of the summon pool)"
+#   id               the key that finds the character. Never edit it.
+#
+# COLUMNS YOU CAN CHANGE
+"#   name, type, element, rarity, class_or_role, attack_kind,"
+"#   skill1_name, skill1_target, skill2_name, skill2_target, skill3_name, skill3_target"
+"#   rarity is ONE value and decides two things: how the character scales, and"
+#   which summon tier a scroll pulls them from. There is no separate tier column.
+#
+"# COLUMNS THAT ARE CONTEXT ONLY - shown to help you decide, ignored on import"
+#   status             what is incomplete about this character
+#   used_as_enemy_in   which dungeons field it as an enemy
+#   boss_in            where it is the boss
+#   summonable         yes/no - can a scroll return them at all. NOT a tier;
+"#                      the tier is rarity. Decided in config.ts (SUMMONABLE),"
+#                      where the reason is written down.
+"#   (these live in the dungeon/tower wave tables and the new-account roster,"
+#    where each entry also carries a LEVEL and a stage index that a flat sheet
+#    cannot express. Ask for a change there and it gets made properly.)
+#
+# WRITING A SKILL: put the kind after a dash in the NAME and the target fills itself
+#   Fireball                  single-target damage      -> enemy-single
+#   Fireball - aoe            hits every enemy          -> all-enemies
+#   Hex - debuff              weakens one enemy         -> enemy-single
+#   Hex - debuff aoe          weakens every enemy       -> all-enemies
+#   Warcry - buff             strengthens the caster    -> self
+#   Warcry - buff team        strengthens every ally    -> all-allies
+#   Mend - heal               heals one ally            -> ally-single
+#   Mend - heal team          heals every ally          -> all-allies
+#   The tag is stripped before the name is stored: 'Fireball - aoe' saves 'Fireball'.
+"#   A tag that disagrees with an explicit skillN_target is a STOP, not a guess."
+#   An unrecognised tag is a STOP too: '- nuke' does not quietly become 'aoe'.
+#
+# ALLOWED VALUES
+#   type            hero | monster
+#   element         dark | earth | fire | ice | light | lightning | water | wind
+#   rarity          common | epic | legendary | mythical | rare
+#   class_or_role   cleric | hunter | mage | warrior
+#   attack_kind     melee | ranged
+#   skillN_target   all-allies | all-enemies | enemy-single | self
+"#   Anything outside these lists is a STOP on import, never a silently accepted"
+"#   new value. A new element is a ring/pair relationship in the combat matrix, a"
+#   medallion and an ELEMENT_GLOW entry - not a word in a cell.
+#
+"# NO NUMBERS, ON PURPOSE"
+"#   Stats, damage, cooldowns, growth and drop rates are tuned by measuring against"
+#   the real engine. Typing them into a sheet is the thing that work replaces.
+#
+"# Heroes are the first block, monsters the second, with a gap between them."
+# Regenerate this file with: npx tsx scripts/roster-table.ts

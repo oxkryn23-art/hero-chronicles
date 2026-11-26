@@ -1,0 +1,64 @@
+{
+  "avatar_skin_smooth": 5.0,
+  "_note_avatar_skin": "render_avatar.py only (the sprites never read it). The light on the skin smoothed and the texture kept (tools/blender/skin_smooth.py): sigma 5 px, no tone. Turned on 2026-09-29 for every head avatar but dagerna's own V3, after measuring the faceting on all ten. Remove the key, or --skin-smooth 0, for the render without it.",
+ "_note": "Mohan - mythical HERO. Developer's mapping (addCharacter.txt): 15 actions in the file, 8 explicitly 'skip, uplnej ignor spatna animace' and NOT rendered; .012 was flagged as 'probably the same as 9' and is indeed the same 235 frames, so it is skipped too. hit is trimmed to 30-190: the designer asked to drop the lead-in and the tail once the pose returns to normal, and a pose-distance scan puts the impact peak at ~f91 and the return to baseline at ~f185, after which 90 frames are a motionless stand. That tail is not just wasted render time -- repack thins hit to 24 frames EVENLY, so a third of the kept frames would have been the same static pose. spell1_crit is the designer's own crit variant. Nothing plays a crit clip yet, but it is rendered now because adding it later would change the shared crop box and force a full repack of the whole character. NOTE on props: this rig carries two bone-parented meshes (hair on Head, a blade on RightHandRing2). A common assumption is that those are invisible to measure_fit -- that is NOT true for this attachment style: sprite_cam_v6's _meshes() takes any mesh whose PARENT is the rig, which a parent_type=BONE prop is, so the standard --measure already includes them (verified: _meshes returns all 3 meshes).",
+ "base_blend": "render-sources/mohan.blend",
+ "camera_script": "tools/blender/sprite_cam_v6.py",
+ "out_dir": "render-sources/render_out/mohan",
+ "face_fix": 20.0,
+ "frame_fill": 0.68,
+ "mask_snap": [
+  "Meshy_Meshy_Model_mesh_node.001"
+ ],
+ "mask_snap_threshold": 90,
+ "_note_mask": "The mask renders from base_blend, NOT from a mask_blend: merge_step_paint.py's own --base comparison against <source>/mohan.blend puts the hair 0.158 m and the staff 0.476 m from where that file has them, and render_character.py opens mask_blend INSTEAD OF the base, so a mask rendered there would protect the wrong pixels. The step paint was folded INTO this file on 2026-09-23 (backup mohan.bak-2026-09-23-preSteps.blend): body step 2 eyes 9 verts, step 4 ornaments 28977, step 5 trims 14308 (497 vertices painted into both 4 and 5, kept at the lower 4), and the hair object entirely at step 1, all 50404 of it. The 'skin' attribute is already here - the developer saved it into this file at 02:32 that night, 20318 white vertices with the same body co_sha as <source>/mohan.blend - so nothing had to be copied.",
+ "_note_mask_snap": "THE SWORD IS SNAPPED, NOT PROTECTED, since 2026-09-23. Its layer was called 'style_zbran' - no `step<N>` in the name, #000000 fill - so the fold refused to read a step from it and it sat in mask_protect for a day. Renamed to 'step5_zbran' in a COPY (the values were verified unchanged, sha 5a09d42e6a3f3181 over all 25475 of them before and after) and folded in: step 5 on 10889 of 25475 vertices. THE THRESHOLD IS MEASURED AND IS HIS OWN. README.md 2c: an idle-only mask pass over a copy whose sword carries NO elem_step - unpainted but not protected - so what lands in green on it is the interpolation and the downscale and nothing else. Over 60725 back and 64769 front marked pixels, cropped and scaled the way pack_masks does: deep inside the prop (blue 255) green is p99 1 and 3; over the whole marked set it reaches p99.9 70 and 82, which is the body bleeding through the half-covered pixels at its silhouette. The curve has a knee at 90 - it promotes 0.023% and 0.022% of the unpainted prop, while 100, 110 and 120 only reach 0.019%, 0.019% and 0.017% and cost faint real paint. Step 5's own byte is 128, so 90 leaves 38 bytes of headroom under real paint. NOT 72 AND NOT 13: dagerna's 72 would promote 0.45% of his unpainted sword and hanca's and longbo's 13 would promote 13.6%.",
+ "jobs": [
+  {
+   "src": "mixamo.com.003",
+   "out": "idle",
+   "freeze_legs": true,
+   "ref_mode": "median",
+   "frame_start": 16,
+   "frame_end": 145
+  },
+  {
+   "src": "mixamo.com.002",
+   "out": "hit",
+   "freeze_legs": false,
+   "ref_mode": "frame0",
+   "frame_start": 30,
+   "frame_end": 190
+  },
+  {
+   "src": "mixamo.com.009",
+   "out": "dead",
+   "freeze_legs": false,
+   "ref_mode": "frame0"
+  },
+  {
+   "src": "mixamo.com.004",
+   "out": "spell1",
+   "freeze_legs": false,
+   "ref_mode": "frame0"
+  },
+  {
+   "src": "mixamo.com.005",
+   "out": "spell1_crit",
+   "freeze_legs": false,
+   "ref_mode": "frame0"
+  },
+  {
+   "src": "mixamo.com.006",
+   "out": "spell2",
+   "freeze_legs": false,
+   "ref_mode": "frame0"
+  },
+  {
+   "src": "mixamo.com.013",
+   "out": "spell3",
+   "freeze_legs": false,
+   "ref_mode": "frame0"
+  }
+ ]
+}

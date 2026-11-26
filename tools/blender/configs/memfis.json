@@ -1,0 +1,51 @@
+{
+  "avatar_skin_smooth": 5.0,
+  "_note_avatar_skin": "render_avatar.py only (the sprites never read it). The light on the skin smoothed and the texture kept (tools/blender/skin_smooth.py): sigma 5 px, no tone. Turned on 2026-09-29 for every head avatar but dagerna's own V3, after measuring the faceting on all ten. Remove the key, or --skin-smooth 0, for the render without it.",
+  "base_blend": "render-sources/warrirorComplete.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/memfis_render_out",
+  "face_fix": 20.0,
+  "frame_fill": 0.35,
+  "jobs": [
+    {
+      "src": "mixamo.com",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median"
+    },
+    {
+      "src": "mixamo.com.001",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "spell2",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "spell3",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.004",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    }
+  ],
+  "mask_snap": [
+    "Meshy_Meshy_Model_mesh_node",
+    "Meshy_Meshy_Model_mesh_node.001"
+  ],
+  "mask_snap_threshold": 115,
+  "_note_mask": "The 'skin' attribute is painted in THIS file (2519 body vertices at full white, 2815 above black, of 153233: face and neck): memfis wears plate armour and gauntlets, so that is all the skin there is. The step paint was folded in on 2026-09-23 from <source>/Memfis.blend (backups warrirorComplete.bak-2026-09-23-preSteps.blend and .bak-2026-09-23-preShieldFill.blend): body 52122 of 153233 - step 1 hair 16483, step 2 eyes 16, step 4 ornaments 15, step 5 trims 35608, with 17 vertices in both 1 and 5 kept at the lower 1 - plus the sword's 1153 of 2124 at step 5 and the SHIELD ENTIRELY AT STEP 1, all 2105 of it. The two files agree vertex for vertex on all three meshes AND on both props' object transforms (delta 0.0000 m), which is not automatic: longbo's bow sits 0.178 m apart between his own two files. The save dropped 102.1 MB of orphans - four duplicate copies of one 25.5 MB texture with no users - taking the file from 191.8 MB to 89.7 MB. out_dir's folder was memfisFinal_render_out until 2026-09-15, renamed to match this config.",
+  "_note_shield": "THE SHIELD IS ONE PART AT STEP 1, not an ornament, since 2026-09-23, by the designer's decision after seeing the first strip: his hand paint does not come out on its polygons. Step 1 is what makes it colour ENTIRELY at level 5 while the plate - unpainted, therefore step 6 - stays steel; at step 5 it would still have been all-or-nothing at the same level, but step 1 also means it is coloured from level 1 up, which is what a shield that is 'the elemental thing he carries' should do. EDITED in a copy: 'step5_shield' renamed to 'step1_shield' and filled white on all 2105 vertices, up from the 1085 the developer had painted. The developer has to make it in his own <source>/Memfis.blend himself. The sword was NOT touched - its step 5 ornament works and still measures 1153 of 2124.",
+  "_note_mask_snap": "BOTH PROPS ARE SNAPPED, NOT PROTECTED, since 2026-09-23. They sat in mask_protect because neither carries 'skin' and an unprotected prop is recoloured whole; now each carries step paint, so protecting them would throw that paint away. Their layers were called 'step_zbran' and 'step_shield', no `step<N>` in either name and #000000 fill, so the fold refused to read a step from them; renamed in a COPY (values verified unchanged, sha d08b8a50841a980d over the sword's 2124 and c71ea089255caeb2 over the shield's 2105, before and after). THE THRESHOLD IS MEASURED AND IS HIS OWN. README.md 2c: two idle-only mask passes over a copy whose props carry NO elem_step - unpainted but not protected - one per prop, because a protected prop renders flat WHITE and its blue 255 would land in the measured set. The other prop was left plain in each pass, blue 0, which the gate excludes. Deep inside each prop (blue 255) green is p99 1-3 and reaches only 7-8: memfis does not resize at all (_meta_memfis.resize False, scale 1.0), so nothing between the render and the packer mixes the channel. What the threshold has to clear is the body bleeding through half-covered pixels at each prop's silhouette, which reaches 112 on the sword (back; 108 front) and 115 on the shield (back; 112 front). 115 is the maximum over both props and both views, so nothing unpainted is promoted; 114 already promotes 8 px of the shield's back. NOT 90, 72 OR 13: mohan's 90 would promote 0.91% of the unpainted sword and 2.97% of the shield, dagerna's 72 2.06% and 7.21%, hanca's and longbo's 13 5.57% and 23.80%. THE COST, stated because it is real: step 5's own byte is 128, so 115 leaves 13 bytes of headroom and only a pixel more than ~90% covered by the prop carries enough paint to clear it - the ornament comes out about a tenth of a pixel narrower than it would at a lower threshold. That is the trade README.md 2c names, taken in the direction that never invents an ornament.",
+  "mask_snap_partial": "drop",
+  "_note_mask_snap_partial": "ON FOR HIM AND NOBODY ELSE, 2026-09-24. His own step-5 trim shows through a gap in the shield filigree at about a quarter coverage, and a quarter of step 5 reads as step 1 - a 4x4 dot of hair colour on the shield face. Proven by blanking one paint layer at a time: not step1_shield, not step5_zbran, gone with the body step5_lemy. The cost is his SWORD BLADE, which is thin enough to be almost all partial coverage and loses the element along its edge; 7921 pixels move across his sixteen renders. The designer chose that over the dot."
+}

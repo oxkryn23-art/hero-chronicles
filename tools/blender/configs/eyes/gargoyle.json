@@ -1,0 +1,66 @@
+{
+  "_note": "Glowing eyes (2026-10-09): his own painted red eyes made emissive (texture_glow), plus two small red spheres skinned like the face (attach 'skin': his face is weighted to the NECK, not the head - a head-bound eye drifted 13 raw px off its socket). Colours are EYE_GLOWS.red. His idle hangs the head, so the eyes show on 11 of its 72 frames. Render: tools/blender/configs/gargoyle.json with base_blend pointed at the copy, in its own job order. See tools/pack_monster_eyes.py.",
+  "render_config": "tools/blender/configs/gargoyle.json",
+  "bone": "mixamorig:Head",
+  "attach": "skin",
+  "eyes": [
+    [
+      -0.0455,
+      -0.6025,
+      0.5487
+    ],
+    [
+      0.0514,
+      -0.6025,
+      0.5476
+    ]
+  ],
+  "radius": 0.008,
+  "core": [
+    255,
+    205,
+    170
+  ],
+  "color": [
+    255,
+    36,
+    18
+  ],
+  "rim": [
+    120,
+    10,
+    6
+  ],
+  "strength": 1.0,
+  "texture_glow": {
+    "hue": [
+      340,
+      20
+    ],
+    "sat": 0.5,
+    "val": 0.3,
+    "soft": 0.08,
+    "color": [
+      255,
+      36,
+      18
+    ],
+    "strength": 1.0
+  },
+  "gate": {
+    "hue": [
+      340,
+      20
+    ],
+    "sat": 0.5,
+    "val": 0.4
+  },
+  "alpha_before": {
+    "gargoyle_front_idle": "d4eda98925dc5c34",
+    "gargoyle_front_hit": "bcda147721cb04d7",
+    "gargoyle_front_dead": "94c6a7cdf636b9e8",
+    "gargoyle_front_spell1": "f70b2b4335233776",
+    "gargoyle_front_spell2": "f70b2b4335233776",
+    "gargoyle_front_spell3": "5a5ddcf4a3af422e"
+  }
+}

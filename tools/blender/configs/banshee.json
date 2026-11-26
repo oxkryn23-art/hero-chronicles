@@ -1,0 +1,19 @@
+{
+  "_note_avatar": "HEAD AVATAR (re-made 2026-10-08, the designer's pick 'C'): head level and the mouth closed, eyes left white. Three steps, all on a COPY of base_blend (Banshee_front.blend), never the original: (1) blender -b <copy> -P tools/blender/banshee_avatar_lips.py -- <lips.blend> - a mouth_closed shape key (no jaw bone, no shape keys of her own: the open mouth is sculpted); (2) render_avatar.py from a config copy pointing at <lips.blend>, with --center-face --cam-yaw 0 --hdri courtyard --zoom 1.20 --flat-light 0.8 --auto-head-roll (her head leant +3.5 degrees); (3) python tools/blender/banshee_avatar_retouch.py <render.png> web/public/heroes/avatars/banshee.png - the lips finished in the image (a pale crescent painted into her lip's texture). No --mask, no MONSTER_EYES row.",
+  "_note": "Banshee - MONSTER, front view only (like witch / gravedigger). The designer's own single-file export is <source>/Banshee.blend (2026-10-08 20:00, one 65-bone Mixamo rig, one body mesh, no prop, five actions). His mapping: mixamo.com = idle, mixamo.com.001 = spell3, mixamo.com.002 = spell1 AND spell2, mixamo.com.003 = dead, mixamo.com.004 = hit trimmed. FACING: test stills at yaw 0/90/180/270 on the idle - yaw 0 shows the face, 180 the back, so front=0 and face_fix=0. HIT TRIM: measured, not guessed - the largest frame-to-frame move of Hips/Spine2/Head/hands is <= 0.33 cm up to frame 34, then 0.57 (35), 0.94 (36), 2.8 cm (44): the reaction starts at 35; the designer chose 33..210 (two frames of lead-in, the still tail after ~200 dropped). SPELLS: both takes are played turned ~55 degrees to screen-left and .001 swings another ~150 degrees during the cast; the designer asked for them straightened to face the camera like the idle. base_blend is therefore NOT his file but a copy made by straighten_facing.py, which adds mixamo.com.001.front / mixamo.com.002.front (root bone turned per frame about world Z, smoothed; off-front after +-6 degrees, against -143 before; a constant turn left +-86 and was rejected). Rebuild it with: blender -b --python tools/blender/straighten_facing.py -- <source>/Banshee.blend <source>/Banshee_front.blend mixamo.com mixamo.com.001:perframe mixamo.com.002:perframe",
+  "base_blend": "render-sources/Banshee_front.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/banshee_render_out",
+  "face_fix": 0.0,
+  "views": { "front": 0 },
+  "frame_fill": 0.70,
+  "cam_ref_action": "mixamo.com",
+  "jobs": [
+    { "src": "mixamo.com", "out": "idle", "freeze_legs": true, "ref_mode": "median" },
+    { "src": "mixamo.com.004", "out": "hit", "freeze_legs": false, "ref_mode": "frame0", "frame_start": 33, "frame_end": 210 },
+    { "src": "mixamo.com.003", "out": "dead", "freeze_legs": false, "ref_mode": "frame0" },
+    { "src": "mixamo.com.002.front", "out": "spell1", "freeze_legs": false, "ref_mode": "frame0" },
+    { "src": "mixamo.com.002.front", "out": "spell2", "reuse": "spell1" },
+    { "src": "mixamo.com.001.front", "out": "spell3", "freeze_legs": false, "ref_mode": "frame0" }
+  ]
+}

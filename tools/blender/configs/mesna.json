@@ -1,0 +1,68 @@
+{
+  "avatar_skin_smooth": 5.0,
+  "_note_avatar_skin": "render_avatar.py only (the sprites never read it). The light on the skin smoothed and the texture kept (tools/blender/skin_smooth.py): sigma 5 px, no tone. Turned on 2026-09-29 for every head avatar but dagerna's own V3, after measuring the faceting on all ten. Remove the key, or --skin-smooth 0, for the render without it.",
+  "avatar_specular": 0.25,
+  "_note_avatar_specular": "render_avatar.py only (the sprites never read it). His body material ships Specular IOR Level 1.0, and his dark skin and hair lean on it for their highlights: at 0 his face went from p95 L* 57 to 37 and his hair relief from 5.13 to 0.99, so he gets 0.25, which keeps both (5.15). Measured 2026-09-28; the designer's pick.",
+  "_note": "Mesna - mythical HERO. idle's source take is 676 frames; the designer asked to cut it to roughly 300 at a pose that loops cleanly, since a seam mid-motion is visible on a looping clip. The cut is set from a pose-distance scan, not from the round number - see the frame_end on the idle job. spell1_crit/spell3_crit are the designer's own crit variants; nothing plays a crit clip yet, but they are rendered now because adding them later would change the shared crop box and force a full repack. Prop on RightHandRing3, parented to the armature object, so _meshes() already includes it.",
+  "base_blend": "render-sources/Mesna.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/render_out/mesna",
+  "face_fix": 20.0,
+  "frame_fill": 0.4,
+  "jobs": [
+    {
+      "src": "mixamo.com",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median",
+      "frame_end": 368,
+      "_note": "source take is 676 frames; cut at 368. A pose-distance scan against frame 0 says the ONLY genuinely clean loop point is the take's own end (f676, d=0.0011) - inside the developer's requested ~300 window the best is f368 (d=0.383, the bottom of a smooth 363-372 basin). That seam is never shown, because idle plays yoyo (ping-pong), so the real gain from cutting is sampling density: the packer thins idle to 72 frames either way, and from 368 that is one kept frame per 5.1 source frames instead of one per 9.4."
+    },
+    {
+      "src": "mixamo.com.005",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.001",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.004",
+      "out": "spell1",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "spell1_crit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.007",
+      "out": "spell2",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.006",
+      "out": "spell3",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "spell3_crit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    }
+  ],
+  "mask_protect": [
+    "Meshy_Meshy_Model_mesh_node"
+  ],
+  "_note_mask": "The 'skin' attribute is painted in THIS file (<addCharacter>/Mesna.blend, 29398 of 155115 body vertices); <source>/Mesna.blend is an unpainted copy with the same body (co_sha eabd3d236fe0c40f) and the same prop transform. One file renders every animation, so nothing is copied. mask_protect is the weapon, bone-parented to RightHandRing3: it has no 'skin' attribute, so the mask material reads 0 on it and it would otherwise be recoloured."
+}

@@ -1,0 +1,360 @@
+{
+ "chars": {
+  "banshee": {
+   "front": {
+    "body": {
+     "left": 0.1557,
+     "right": 0.1475
+    }
+   }
+  },
+  "bonegolem": {
+   "front": {
+    "body": {
+     "left": 0.5148,
+     "right": 0.4706
+    },
+    "faces": "left",
+    "reach": {
+     "spell1": 0.8632,
+     "spell2": 0.7052,
+     "spell3": 0.8148
+    }
+   }
+  },
+  "dagerna": {
+   "back": {
+    "body": {
+     "left": 0.1218,
+     "right": 0.0879
+    },
+    "faces": "right",
+    "reach": {
+     "spell1": 0.4298,
+     "spell2": 0.2363,
+     "spell3": 0.4298
+    }
+   },
+   "front": {
+    "body": {
+     "left": 0.1116,
+     "right": 0.1045
+    },
+    "faces": "left",
+    "reach": {
+     "spell1": 0.4536,
+     "spell2": 0.2633,
+     "spell3": 0.4536
+    }
+   }
+  },
+  "deathknight": {
+   "front": {
+    "body": {
+     "left": 0.1211,
+     "right": 0.1031
+    },
+    "faces": "left",
+    "reach": {
+     "spell1": 0.5743,
+     "spell2": 0.5678,
+     "spell3": 0.2323
+    }
+   }
+  },
+  "feekin": {
+   "back": {
+    "body": {
+     "left": 0.1501,
+     "right": 0.0741
+    },
+    "faces": "right",
+    "reach": {
+     "spell1": 0.2177,
+     "spell1_crit": 0.2854,
+     "spell2": 0.3048,
+     "spell3": 0.2048,
+     "spell3_crit": 0.2435
+    }
+   },
+   "front": {
+    "body": {
+     "left": 0.0881,
+     "right": 0.1426
+    },
+    "faces": "left",
+    "reach": {
+     "spell1": 0.2284,
+     "spell1_crit": 0.2993,
+     "spell2": 0.3058,
+     "spell3": 0.2155,
+     "spell3_crit": 0.2606
+    }
+   }
+  },
+  "flena": {
+   "ne": {
+    "body": {
+     "left": 0.0751,
+     "right": 0.0668
+    }
+   },
+   "nw": {
+    "body": {
+     "left": 0.2213,
+     "right": 0.1046
+    }
+   },
+   "se": {
+    "body": {
+     "left": 0.0685,
+     "right": 0.0734
+    }
+   },
+   "sw": {
+    "body": {
+     "left": 0.1213,
+     "right": 0.2061
+    }
+   }
+  },
+  "gargoyle": {
+   "front": {
+    "body": {
+     "left": 0.4739,
+     "right": 0.4681
+    },
+    "faces": "left",
+    "reach": {
+     "spell1": 0.5029,
+     "spell2": 0.5029,
+     "spell3": 0.5352
+    }
+   }
+  },
+  "gravedigger": {
+   "front": {
+    "body": {
+     "left": 0.1907,
+     "right": 0.19
+    },
+    "faces": "left",
+    "reach": {
+     "spell1": 0.581,
+     "spell2": 0.581,
+     "spell3": 0.5939
+    }
+   }
+  },
+  "grayet": {
+   "back": {
+    "body": {
+     "left": 0.0805,
+     "right": 0.0937
+    }
+   },
+   "front": {
+    "body": {
+     "left": 0.1022,
+     "right": 0.0817
+    }
+   }
+  },
+  "hanca": {
+   "back": {
+    "body": {
+     "left": 0.1053,
+     "right": 0.1205
+    }
+   },
+   "front": {
+    "body": {
+     "left": 0.1359,
+     "right": 0.1851
+    }
+   }
+  },
+  "lena": {
+   "back": {
+    "body": {
+     "left": 0.1174,
+     "right": 0.0665
+    }
+   },
+   "front": {
+    "body": {
+     "left": 0.0695,
+     "right": 0.1144
+    }
+   }
+  },
+  "lich": {
+   "front": {
+    "body": {
+     "left": 0.1185,
+     "right": 0.0944
+    }
+   }
+  },
+  "longbo": {
+   "back": {
+    "body": {
+     "left": 0.151,
+     "right": 0.1797
+    }
+   },
+   "front": {
+    "body": {
+     "left": 0.1826,
+     "right": 0.1464
+    }
+   }
+  },
+  "memfis": {
+   "back": {
+    "body": {
+     "left": 0.1523,
+     "right": 0.1558
+    },
+    "faces": "right",
+    "reach": {
+     "spell2": 0.4848,
+     "spell3": 0.5687
+    }
+   },
+   "front": {
+    "body": {
+     "left": 0.1716,
+     "right": 0.1429
+    },
+    "faces": "left",
+    "reach": {
+     "spell2": 0.5006,
+     "spell3": 0.5619
+    }
+   }
+  },
+  "mesna": {
+   "back": {
+    "body": {
+     "left": 0.2113,
+     "right": 0.2694
+    },
+    "faces": "right",
+    "reach": {
+     "spell1": 0.4371,
+     "spell1_crit": 0.5984,
+     "spell2": 0.5952,
+     "spell3": 0.5177,
+     "spell3_crit": 0.6242
+    }
+   },
+   "front": {
+    "body": {
+     "left": 0.3078,
+     "right": 0.1729
+    },
+    "faces": "left",
+    "reach": {
+     "spell1": 0.4723,
+     "spell1_crit": 0.6303,
+     "spell2": 0.6303,
+     "spell3": 0.5529,
+     "spell3_crit": 0.6594
+    }
+   }
+  },
+  "mohan": {
+   "back": {
+    "body": {
+     "left": 0.2147,
+     "right": 0.245
+    },
+    "faces": "right",
+    "reach": {
+     "spell1": 0.5805,
+     "spell1_crit": 0.6482,
+     "spell2": 0.7353,
+     "spell3": 0.374
+    }
+   },
+   "front": {
+    "body": {
+     "left": 0.2602,
+     "right": 0.2302
+    },
+    "faces": "left",
+    "reach": {
+     "spell1": 0.5844,
+     "spell1_crit": 0.6521,
+     "spell2": 0.7392,
+     "spell3": 0.3779
+    }
+   }
+  },
+  "ryass": {
+   "back": {
+    "body": {
+     "left": 0.1477,
+     "right": 0.0588
+    }
+   },
+   "front": {
+    "body": {
+     "left": 0.0408,
+     "right": 0.1479
+    }
+   }
+  },
+  "skeleton": {
+   "front": {
+    "body": {
+     "left": 0.142,
+     "right": 0.1257
+    },
+    "faces": "left",
+    "reach": {
+     "spell1": 0.2227,
+     "spell2": 0.2227,
+     "spell3": 0.284
+    }
+   }
+  },
+  "witch": {
+   "front": {
+    "body": {
+     "left": 0.2299,
+     "right": 0.0991
+    }
+   }
+  },
+  "zombie": {
+   "front": {
+    "body": {
+     "left": 0.1395,
+     "right": 0.1541
+    },
+    "faces": "left",
+    "reach": {
+     "spell1": 0.2588,
+     "spell2": 0.2588,
+     "spell3": 0.4298
+    }
+   }
+  }
+ },
+ "generatedBy": "tools/melee_reach/measure.py",
+ "melee": [
+  "bonegolem",
+  "dagerna",
+  "deathknight",
+  "feekin",
+  "gargoyle",
+  "gravedigger",
+  "memfis",
+  "mesna",
+  "mohan",
+  "skeleton",
+  "zombie"
+ ]
+}

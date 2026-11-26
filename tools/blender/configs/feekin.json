@@ -1,0 +1,61 @@
+{
+  "avatar_skin_smooth": 5.0,
+  "_note_avatar_skin": "render_avatar.py only (the sprites never read it). The light on the skin smoothed and the texture kept (tools/blender/skin_smooth.py): sigma 5 px, no tone. Turned on 2026-09-29 for every head avatar but dagerna's own V3, after measuring the faceting on all ten. Remove the key, or --skin-smooth 0, for the render without it.",
+  "_note": "Feekin - mythical HERO. The only character in this batch with NO bone-parented prop: one mesh, armature-modified, 33 bones. spell1_crit/spell3_crit are the designer's own crit variants, rendered now so the shared crop box does not have to change later (nothing plays them yet).",
+  "base_blend": "render-sources/Feekin.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/render_out/feekin",
+  "face_fix": 20.0,
+  "frame_fill": 0.46,
+  "jobs": [
+    {
+      "src": "mixamo.com",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.001",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.006",
+      "out": "spell1",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.005",
+      "out": "spell1_crit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.007",
+      "out": "spell2",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.004",
+      "out": "spell3",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "spell3_crit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    }
+  ],
+  "_note_mask": "The 'skin' attribute was painted in <source>/Feekin.blend and COPIED into this file with tools/blender/copy_mask_attribute.py on 2026-09-15 (66822 of 152640 vertices, co_sha da7a7e7249fe66dd on both). The two files carry the same eight actions, rest pose and single mesh. No mask_protect: there is no prop."
+}

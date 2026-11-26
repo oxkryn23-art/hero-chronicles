@@ -1,0 +1,23 @@
+{
+  "_note": "No re-render: his blue eyes are already in his render (as on his avatar, where monster_glow_mask.py keeps them); the battle ramp turned them white. Only the masks are made, with --mask-only. The gate was checked on every frame of all six sheets to find nothing but the helmet's eyes - the sword's runes are cyan (hue ~188) and stay out. See tools/pack_monster_eyes.py.",
+  "render_config": null,
+  "source_folders": {
+    "idle": "idle_real"
+  },
+  "gate": {
+    "hue": [
+      195,
+      235
+    ],
+    "sat": 0.45,
+    "val": 0.4
+  },
+  "alpha_before": {
+    "deathknight_front_idle": "e4bc406df2430632",
+    "deathknight_front_hit": "8fba6f894821673a",
+    "deathknight_front_dead": "2192e6af122e1a02",
+    "deathknight_front_spell1": "2fd4626a2b776aba",
+    "deathknight_front_spell2": "2e130d82d126aba9",
+    "deathknight_front_spell3": "c8cb927706dcfec0"
+  }
+}

@@ -1,0 +1,22 @@
+web/public/sprites/packed/**/*.png filter=lfs diff=lfs merge=lfs -text
+web/public/sprites/packed/**/*.webp filter=lfs diff=lfs merge=lfs -text
+web/public/heroes/fronts/*.png filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+web/public/heroes/baked/**/*.png filter=lfs diff=lfs merge=lfs -text
+web/public/bg/official-half/*.webp filter=lfs diff=lfs merge=lfs -text
+web/public/heroes/baked/**/*.webp filter=lfs diff=lfs merge=lfs -text
+web/src/assets/vfx/painted/*.png filter=lfs diff=lfs merge=lfs -text
+web/public/buildings/upgrade*.png filter=lfs diff=lfs merge=lfs -text
+web/public/buildings/sacrifice*.png filter=lfs diff=lfs merge=lfs -text
+tools/vfx/parked/**/*.png filter=lfs diff=lfs merge=lfs -text
+web/public/skills/**/*.png filter=lfs diff=lfs merge=lfs -text
+# The landing page's key art and its cloud layer (2026-10-11).
+web/public/landing/** filter=lfs diff=lfs merge=lfs -text
+# Shell scripts and the Dockerfile run on Linux: LF always.
+*.sh text eol=lf
+Dockerfile text eol=lf
+web/public/social/**/*.png filter=lfs diff=lfs merge=lfs -text
+# The world map, served copies (tools/world_map/make_map_variants.py, 2026-10-12).
+web/public/world/map/** filter=lfs diff=lfs merge=lfs -text
+# Battle maps.
+web/public/bg/official/*.jpg filter=lfs diff=lfs merge=lfs -text

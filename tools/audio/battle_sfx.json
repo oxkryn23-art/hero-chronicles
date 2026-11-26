@@ -1,0 +1,3683 @@
+{
+  "note": "One entry per file in web/public/audio. layers: src (relative to the designer's Zvuk_hra folder), start/dur in seconds, optional offset and gain_db. target: loudest 400 ms, LUFS. why: the reason, for the report and the preview. Chosen 2026-10-05 from names, folders, lengths and measured shape (the sounds were not listened to).",
+  "files": [
+    {
+      "file": "sfx_spell_axe_swing.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/sword_swing/MeleeSwingsPack_96khz_Stereo_LowSwings31.wav",
+          "start": 0,
+          "dur": 0.75
+        }
+      ],
+      "why": "Mesna's axe: the pack's LOW swing (heavy, 2.8 kHz centroid, 0.23 s to its peak) reads as a big weapon, not a sword."
+    },
+    {
+      "file": "sfx_spell_axe_hit.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/sword_swing/u_xjrmmgxfru-axe-hit-flesh-02-266299.mp3",
+          "start": 0,
+          "dur": 0.62
+        }
+      ],
+      "why": "Named axe-hit-flesh; 0.6 s, sharp attack (60 ms). Mesna's axe swing, one per hit (two on a crit)."
+    },
+    {
+      "file": "sfx_spell_axe_hit_heavy.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/warrior_impact/Battle Axe Impacts on Flesh.wav",
+          "start": 0.03,
+          "dur": 0.5
+        }
+      ],
+      "why": "Battle Axe Impacts on Flesh, its first and loudest blow (onset 0.05 s, -10.5 dB): Mesna's heavy bleeding cleave, per hit (two, three on a crit)."
+    },
+    {
+      "file": "sfx_spell_cry_male_a.ogg",
+      "role": "cry",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/male_battlecry_option/freesound_community-battlecry-85568.mp3",
+          "start": 0.45,
+          "dur": 1.6
+        }
+      ],
+      "why": "A man's battle cry from the folder the designer marked as an option; Mesna's war roar (he is male). Cut from its onset at 0.52 s."
+    },
+    {
+      "file": "sfx_spell_cry_male_b.ogg",
+      "role": "cry",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/battlecry/Male Warrior 2 Scream, Battle, War, Cry, Fight, Shout 3.wav",
+          "start": 0.03,
+          "dur": 1.15
+        }
+      ],
+      "why": "The txt: Feekin's battle cry is a man. 'Male Warrior ... Battle Cry' from heroes/battlecry - a different voice from Mesna's."
+    },
+    {
+      "file": "sfx_spell_cry_male_c.ogg",
+      "role": "cry",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/Hand-to-Hand Combat - Vocal Excursion - Male - Powering Up 14.wav",
+          "start": 0.55,
+          "dur": 1.22
+        }
+      ],
+      "fade_in": 0.03,
+      "fade_out": 0.15,
+      "why": "2026-10-08, the designer's pick from the fourth round's preview ('from 0.55 s (trimmed more)'); FINITO with it - locked in voiceCues.test.ts. Powering Up 14 from 0.55 s: it opens mid-rise and peaks 0.4 s in. 'Hand-to-Hand Combat - Vocal Excursion - Male - Powering Up 14', a man winding himself up, as recorded - no pitch, no processing; a 30 ms fade in. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"cry\", \"target\": -16, \"layers\": [{\"src\": \"heroes/Fist_sounds/Fist_impacts/Hand-to-Hand Combat - Vocal Excursion - Male - Powering Up 14.wav\", \"start\": 0.4, \"dur\": 1.37}], \"fade_in\": 0.03, \"fade_out\": 0.15}"
+    },
+    {
+      "file": "sfx_spell_cry_female.ogg",
+      "role": "cry",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/battlecry/Female Warrior 3 Scream, Battle, War, Cry, Fight, Shout 3.wav",
+          "start": 0.0,
+          "dur": 0.49
+        }
+      ],
+      "why": "The txt: 'klasicky battlecry woman' for Hanca. The only woman's battle cry in heroes/battlecry; it is short (0.5 s), so it is levelled up from -22."
+    },
+    {
+      "file": "sfx_spell_cannon_shot.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/gun/Steampunk Weapons - Shotgun 2 - Shot - 03.wav",
+          "start": 0.06,
+          "dur": 0.95
+        }
+      ],
+      "why": "Hanca's hand cannon (a flintlock duellist): a steampunk shot - black-powder bark rather than a modern rifle. One sound, at the moment the shot lands."
+    },
+    {
+      "file": "sfx_spell_cannon_blast.ogg",
+      "role": "impact",
+      "target": -14,
+      "layers": [
+        {
+          "src": "heroes/gun/GS broadside 001.wav",
+          "start": 0.0,
+          "dur": 1.5
+        }
+      ],
+      "why": "The txt: spell 3 is the same weapon, louder and harder. A ship's broadside - a real cannon, low and long - cut to 1.5 s and set 1 LU over the other impacts."
+    },
+    {
+      "file": "sfx_spell_bow_draw.ogg",
+      "role": "cast",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/archer_sounds/PullBow/0009_combat_bow_pull_b.wav",
+          "start": 0.0,
+          "dur": 1.0
+        }
+      ],
+      "why": "The txt: the bow is drawn, then loosed (Longbo and Flena). A bow pull, played as the draw-and-loose take starts."
+    },
+    {
+      "file": "sfx_spell_arrow_hit.ogg",
+      "role": "impact",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/BOW Arrow Hit 05.wav",
+          "start": 0.1,
+          "dur": 0.6
+        }
+      ],
+      "why": "Named BOW Arrow Hit: an arrow striking, for a single arrow (Longbo 1, Flena 1 and 2)."
+    },
+    {
+      "file": "sfx_spell_arrow_pierce.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/Arrow Impacts on Flesh.wav",
+          "start": 2.45,
+          "dur": 0.55
+        }
+      ],
+      "why": "Longbo's big piercing shot: the loudest arrow-in-flesh blow of 'Arrow Impacts on Flesh' (onset 2.48 s)."
+    },
+    {
+      "file": "sfx_spell_arrow_rain.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/Arrow Impacts on Leather Armour.wav",
+          "start": 4.84,
+          "dur": 0.75
+        }
+      ],
+      "why": "The txt: Longbo 2 is a shower of arrows. The part of 'Arrow Impacts on Leather Armour' where three arrows land 0.2 s apart (4.88, 5.09, 5.26 s) - one sound for the whole AoE."
+    },
+    {
+      "file": "sfx_spell_arrow_rain_fall.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 12.5,
+          "dur": 0.27,
+          "offset": 0.0,
+          "pitch": -0.5,
+          "gain_db": -1.3
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 14.085,
+          "dur": 0.185,
+          "offset": 0.03,
+          "pitch": 1.7,
+          "gain_db": -1.8
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 14.68,
+          "dur": 0.155,
+          "offset": 0.07,
+          "pitch": -0.2,
+          "gain_db": -1.7
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 15.21,
+          "dur": 0.225,
+          "offset": 0.1,
+          "pitch": -1.7,
+          "gain_db": -2.1
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 15.69,
+          "dur": 0.23,
+          "offset": 0.14,
+          "pitch": 0.3,
+          "gain_db": -1.5
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 18.125,
+          "dur": 0.155,
+          "offset": 0.18,
+          "pitch": -2.1,
+          "gain_db": -3.2
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 20.005,
+          "dur": 0.25,
+          "offset": 0.22,
+          "pitch": -2.1,
+          "gain_db": -1.9
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 20.225,
+          "dur": 0.25,
+          "offset": 0.27,
+          "pitch": 0.6,
+          "gain_db": -4.5
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 20.67,
+          "dur": 0.16,
+          "offset": 0.32,
+          "pitch": 1.9,
+          "gain_db": -2.0
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 22.775,
+          "dur": 0.225,
+          "offset": 0.38,
+          "pitch": 0.4,
+          "gain_db": -3.4
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 23.31,
+          "dur": 0.17,
+          "offset": 0.45,
+          "pitch": -1.8,
+          "gain_db": -5.7
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/PM_BBI_Bullet_Passby_Whizzby_Airy_5.wav",
+          "start": 24.565,
+          "dur": 0.315,
+          "offset": 0.52,
+          "pitch": -0.1,
+          "gain_db": -5.9
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/Arrow Impacts on Leather Armour.wav",
+          "start": 0.15,
+          "dur": 0.22,
+          "offset": 0.2,
+          "pitch": -0.9,
+          "gain_db": -9.0
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/Arrow Impacts on Leather Armour.wav",
+          "start": 0.97,
+          "dur": 0.22,
+          "offset": 0.34,
+          "pitch": -0.8,
+          "gain_db": -9.0
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/Arrow Impacts on Leather Armour.wav",
+          "start": 1.77,
+          "dur": 0.22,
+          "offset": 0.47,
+          "pitch": -1.4,
+          "gain_db": -9.0
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/Arrow Impacts on Leather Armour.wav",
+          "start": 3.66,
+          "dur": 0.22,
+          "offset": 0.6,
+          "pitch": -0.1,
+          "gain_db": -9.0
+        }
+      ],
+      "fade_out": 0.12,
+      "why": "2026-10-11, the designer: Longbo 2's arrow rain wants the sound of arrows raining down, not only the hit. Twelve whizz-bys cut from the passby collection (the strongest single passes between 12.5 and 24.8 s), pitched -2.5..+2 semitones so no two are the same arrow, laid over 0.55 s dense first and thinning, under four quiet leather strikes as arrows land - played as the shower starts falling (Battle.svelte, RAIN_UP_FRAC of RAIN_TOTAL_MS after the shot); the hit's own sound still comes with the numbers."
+    },
+    {
+      "file": "sfx_spell_arrow_split.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/archer_sounds/PullBow/Nocked,archery,firing,loose,crossbow1,carbonbolt,atbow,snap,buzz,airy,bright,alt.wav",
+          "start": 0.08,
+          "dur": 0.4
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/Arrow Impacts on Leather Armour.wav",
+          "start": 4.84,
+          "dur": 0.75,
+          "offset": 0.12,
+          "gain_db": -2
+        }
+      ],
+      "why": "The txt: Flena's spell 3 fires one arrow that splits. A loose with an airy buzz (the split), then the three-arrow landing - two layers in one file."
+    },
+    {
+      "file": "sfx_spell_sword_swing.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/sword_swing/0009_combat_sword_swing_c.wav",
+          "start": 0.0,
+          "dur": 0.54
+        }
+      ],
+      "why": "A clean sword swing for the blade heroes (Memfis, Mohan) - short (0.5 s), so it does not run into the hit."
+    },
+    {
+      "file": "sfx_spell_sword_hit.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/warrior_impact/0009_combat_sword_hit_flesh_b.wav",
+          "start": 0.0,
+          "dur": 0.5
+        }
+      ],
+      "why": "sword_hit_flesh from the same pack as the swing: the blade's hit for Memfis 1 and Mohan 1."
+    },
+    {
+      "file": "sfx_spell_sword_strike.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/sword_swing/mixkit-swift-sword-strike-2166.wav",
+          "start": 0.04,
+          "dur": 0.7
+        }
+      ],
+      "why": "The txt: Mohan's spell 2 is a swing too, but a different one from spell 1. A swift sword strike (swing and hit in one)."
+    },
+    {
+      "file": "sfx_spell_kick.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/PM_LB_DESIGNED_PUNCH_SIMPLE_CLEAN_DEEP_48.wav",
+          "start": 0.09,
+          "dur": 0.45
+        }
+      ],
+      "why": "The txt: Mohan's spell 1 crit is a kick. A clean deep body hit - a foot rather than a blade."
+    },
+    {
+      "file": "sfx_spell_air_whistle.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_CastShort_Air_Whistling04.wav",
+          "start": 0.05,
+          "dur": 1.0
+        }
+      ],
+      "why": "The txt: Memfis 2 slashes and sends an AIR slash at everyone. An air-magic whistle for the slash taking off."
+    },
+    {
+      "file": "sfx_spell_air_impact.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_Impact_Air24.wav",
+          "start": 0.0,
+          "dur": 0.9
+        }
+      ],
+      "why": "The same magic pack's AIR impact, for the slash landing on the whole enemy line (one sound for the AoE)."
+    },
+    {
+      "file": "sfx_spell_sword_shield.ogg",
+      "role": "impact",
+      "target": -14,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/sword_swing/daviddumaisaudio-sword-slash-with-a-designed-impact-185434.mp3",
+          "start": 0.05,
+          "dur": 0.9
+        },
+        {
+          "src": "heroes/universal_hit/SWORD Hit Metal 02.wav",
+          "start": 0.1,
+          "dur": 0.6,
+          "offset": 0.05,
+          "gain_db": -4
+        }
+      ],
+      "why": "The txt: Memfis 3 is a sword slash 'and maybe a shield slash with it'. A designed slash-with-impact under a metal clang."
+    },
+    {
+      "file": "sfx_spell_water_cast.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_CastShort_Water_General07.wav",
+          "start": 0.04,
+          "dur": 1.0
+        }
+      ],
+      "why": "Grayet is water; the txt: magic sounds by element. A short water cast for his bolts."
+    },
+    {
+      "file": "sfx_spell_water_bolt.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/water_blast_projectile_spell_03.wav",
+          "start": 0.0,
+          "dur": 0.8
+        }
+      ],
+      "why": "A water blast projectile: Grayet's single bolt landing."
+    },
+    {
+      "file": "sfx_spell_water_splash.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/MAGElem_Water Spell Splash Attack Medium 2_RogueWaves_DruidMagic.wav",
+          "start": 1.504,
+          "dur": 0.376
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "Grayet 2 sends bolts at everyone at once: a water splash attack (cut from its onset at 0.92 s), one sound for the AoE. Cut 2026-10-05 so the peak opens it (it came 0.68 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.88s +1.00s -> 1.50s +0.38s."
+    },
+    {
+      "file": "sfx_spell_water_wave_cast.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_CastLong_Water_General05.wav",
+          "start": 0.425,
+          "dur": 1.025
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "Grayet 3 is a magic wave (and he slides on that take): a LONG water cast for the build-up. Cut 2026-10-05 so the peak opens it (it came 0.43 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.05s +1.40s -> 0.42s +1.02s."
+    },
+    {
+      "file": "sfx_spell_water_wave.ogg",
+      "role": "impact",
+      "target": -14,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_Impact_Water_Low23.wav",
+          "start": 0.0,
+          "dur": 1.1
+        }
+      ],
+      "why": "A LOW water impact for the wave breaking over the enemy line - heavier than his bolts."
+    },
+    {
+      "file": "sfx_spell_ice_cast.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "heroes/spells/mixkit-thin-icicles-spell-882.wav",
+          "start": 0.25,
+          "dur": 1.0
+        }
+      ],
+      "why": "Ryass is ice. Thin icicles for his small frost spark."
+    },
+    {
+      "file": "sfx_spell_ice_hit.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_Impact_Ice13.wav",
+          "start": 0.262,
+          "dur": 0.588
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "An ICE impact from the magic pack: Ryass 1 and 2 landing. Cut 2026-10-05 so the peak opens it (it came 0.32 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.00s +0.85s -> 0.26s +0.59s."
+    },
+    {
+      "file": "sfx_spell_ice_lance_cast.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_CastShort_Ice_General24.wav",
+          "start": 0.05,
+          "dur": 1.0
+        }
+      ],
+      "why": "Ryass 2, the big single-target spell: a fuller ice cast than spell 1's icicles."
+    },
+    {
+      "file": "sfx_spell_ice_charge.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_CastLong_Frost03.wav",
+          "start": 0.0,
+          "dur": 1.4
+        }
+      ],
+      "why": "The txt: Ryass 3 is first prepared and then goes 'bum'. A long frost cast for the preparing."
+    },
+    {
+      "file": "sfx_spell_ice_burst.ogg",
+      "role": "impact",
+      "target": -14,
+      "layers": [
+        {
+          "src": "heroes/spells/freeze.wav",
+          "start": 0.926,
+          "dur": 0.454
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "...and the 'bum': a freeze burst (onset 0.22 s), for the AoE landing on everyone. Different in kind from Grayet's water wave, as the txt asks. Cut 2026-10-05 so the peak opens it (it came 0.81 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.18s +1.20s -> 0.93s +0.45s."
+    },
+    {
+      "file": "sfx_spell_dark_charge.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_CastLong_Combo_Dark02.wav",
+          "start": 0.04,
+          "dur": 1.5
+        }
+      ],
+      "why": "The txt: Mohan 3 is 'some darker spell sound'. A long dark cast combo."
+    },
+    {
+      "file": "sfx_spell_dark_burst.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Explosion_Short19.wav",
+          "start": 0.0,
+          "dur": 0.9
+        }
+      ],
+      "why": "A short magic explosion for Mohan's eclipse landing on all enemies."
+    },
+    {
+      "file": "sfx_spell_dagger_swing.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "heroes/dagger/dagger_swing/0009_combat_dagger_swing_c.wav",
+          "start": 0.0,
+          "dur": 0.46
+        }
+      ],
+      "why": "From the designer's dagger folder: a quick dagger swing for Dagerna's two fast cuts."
+    },
+    {
+      "file": "sfx_spell_dagger_cut.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/dagger/dagger_swing/freesound_community-slashkut-108175.mp3",
+          "start": 0.04,
+          "dur": 0.5
+        }
+      ],
+      "why": "A short slash cut (dagger folder) - one per cut, so two on twin fangs."
+    },
+    {
+      "file": "sfx_spell_dagger_rend.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/sword_swing/universfield-sword-blade-slicing-flesh-352708.mp3",
+          "start": 0.12,
+          "dur": 0.6
+        }
+      ],
+      "why": "Dagerna 3, the big bleeding cuts: a blade slicing flesh, wetter than spell 1's cut. One per cut."
+    },
+    {
+      "file": "sfx_spell_punch_swing.ogg",
+      "role": "cast",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/dagger/dagger_swing/0009_combat_punch_swing_d.wav",
+          "start": 0.0,
+          "dur": 0.28
+        }
+      ],
+      "why": "A punch swing (the dagger folder's own punch_swing): the arm going back before a fist or an elbow."
+    },
+    {
+      "file": "sfx_spell_elbow.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/PUNCH_PERCUSSIVE_HEAVY_06.wav",
+          "start": 0.0,
+          "dur": 0.18
+        }
+      ],
+      "why": "The txt: Dagerna 2 is 'fist/elbow'. A heavy percussive punch, 0.18 s."
+    },
+    {
+      "file": "sfx_spell_fist.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/Hit_01.wav",
+          "start": 0.0,
+          "dur": 0.33
+        }
+      ],
+      "why": "Feekin's fists (txt). Hit_01 from universal_hit: a full body hit, 0.33 s. (The hand-to-hand 'Deep Punch' was the first pick; it is all transient and came out 5 LU under the others even after the limiter.)"
+    },
+    {
+      "file": "sfx_spell_fist_light.ogg",
+      "role": "impact",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/PUNCH_DESIGNED_LIGHT_78.wav",
+          "start": 0.0,
+          "dur": 0.18
+        }
+      ],
+      "why": "The txt: Feekin 3 is a salvo of about four quick punches. A light, 0.18 s punch - one per hit, they land 0.12-0.2 s apart."
+    },
+    {
+      "file": "sfx_spell_kick_heavy.ogg",
+      "role": "impact",
+      "target": -14,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/punch_heavy_huge_distorted_01.wav",
+          "start": 0.0,
+          "dur": 0.45
+        }
+      ],
+      "why": "The txt: Feekin 3's crit is a kick. The biggest blow in the fist folder (punch_heavy_huge)."
+    },
+    {
+      "file": "sfx_spell_light_cast.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "heroes/spells/magic1.wav",
+          "start": 0.02,
+          "dur": 0.45
+        }
+      ],
+      "why": "Lena 1 (Smite), replaced after listening (2026-10-05): a SHORT, simple bright blip - magic1.wav, 0.45 s, the brightest short generic magic sound in heroes/spells (1.5 kHz centroid, 80 ms attack) - so it does not blur into Healing Light, which took the old cast.",
+      "fade_out": 0.12
+    },
+    {
+      "file": "sfx_spell_smite.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic Smite.wav",
+          "start": 0.858,
+          "dur": 0.692
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "Named Magic Smite - Lena's spell is called Smite. Cut from its onset at 0.6 s. Cut 2026-10-05 so the peak opens it (it came 0.37 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.55s +1.00s -> 0.86s +0.69s."
+    },
+    {
+      "file": "sfx_spell_heal_cast.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "heroes/spells/spell1_0.wav",
+          "start": 0.03,
+          "dur": 0.9,
+          "pitch": 2
+        }
+      ],
+      "why": "Lena 2 (Healing Light), after listening (2026-10-05): the designer moved Lena 1's old light cast here (spell1_0.wav) and asked it to fit a heal - a soft 120 ms swell instead of its attack, 2 semitones higher, and a 1.1 s tail so it rings out. (The 'medium healing spell' that was here is dropped.)",
+      "fade_in": 0.12,
+      "fade_in_curve": 2,
+      "tail_s": 1.1,
+      "tail_mix": 0.35,
+      "fade_out": 0.5
+    },
+    {
+      "file": "sfx_spell_blessing.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/blessing2.ogg",
+          "start": 0.0,
+          "dur": 1.6
+        }
+      ],
+      "why": "Lena 3 blesses her side and weakens the other: named blessing."
+    },
+    {
+      "file": "sfx_spell_bone_fist.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/punch_general_body_impact_03.wav",
+          "start": 0.0,
+          "dur": 0.45
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.0,
+          "dur": 0.15,
+          "pitch": 3,
+          "offset": 0.02,
+          "gain_db": -9
+        },
+        {
+          "src": "UI/back_001.ogg",
+          "start": 0.0,
+          "dur": 0.05,
+          "pitch": 2,
+          "offset": 0.055,
+          "gain_db": -12
+        }
+      ],
+      "why": "2026-10-11, the designer: 'Spell 1: add a soft sound of bones'. The punch as before, and two light bone knocks after it - the hollow wood thunk (0009_combat_bow_impact_d) three semitones up and a dry click - quiet, from the skeleton's own knock set (his voice's). From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -15, \"layers\": [{\"src\": \"heroes/Fist_sounds/Fist_impacts/punch_general_body_impact_03.wav\", \"start\": 0.0, \"dur\": 0.45}]}"
+    },
+    {
+      "file": "sfx_spell_bone_crush.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/Skull Crush Body Falls.wav",
+          "start": 0.09,
+          "dur": 0.55
+        }
+      ],
+      "why": "Skeleton 2, the same punch harder: the crunch from 'Skull Crush' - bone on bone."
+    },
+    {
+      "file": "sfx_spell_skull_bash.ogg",
+      "role": "impact",
+      "target": -14,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/MELEE - DESIGNED - HEADBUTT Crack.wav",
+          "start": 1.82,
+          "dur": 0.6
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.0,
+          "dur": 0.15,
+          "pitch": -1,
+          "offset": 0.01,
+          "gain_db": -4
+        },
+        {
+          "src": "Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav",
+          "start": 0.2,
+          "dur": 0.08,
+          "offset": 0.03,
+          "gain_db": -9
+        }
+      ],
+      "why": "2026-10-11, the designer: 'Spell 3: a bone sound on the impact'. The headbutt's crack as before, with a bone knock (the wood thunk a semitone down) and a short quiet bone crack (Breaking Bones, YouTube JeRaKBQrxmg, licence not verified). From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -14, \"layers\": [{\"src\": \"heroes/universal_hit/MELEE - DESIGNED - HEADBUTT Crack.wav\", \"start\": 1.82, \"dur\": 0.6}]}"
+    },
+    {
+      "file": "sfx_spell_monster_swing.ogg",
+      "role": "cast",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/dagger/dagger_swing/0009_combat_punch_swing_e.wav",
+          "start": 0.0,
+          "dur": 0.24
+        }
+      ],
+      "why": "The skeleton has no voice in the folder: a plain punch swing before its fists."
+    },
+    {
+      "file": "sfx_spell_stone_growl.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "monsters/gargoyle/0014_monster_troll_vocal_a.wav",
+          "start": 0.0,
+          "dur": 0.52
+        }
+      ],
+      "why": "From the designer's gargoyle folder: a troll's short growl as it winds up."
+    },
+    {
+      "file": "sfx_spell_stone_roar.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "monsters/gargoyle/0014_monster_minotaur_vocal_a.wav",
+          "start": 0.0,
+          "dur": 0.77
+        }
+      ],
+      "why": "The gargoyle folder's minotaur vocal - a bigger voice for its two heavier spells."
+    },
+    {
+      "file": "sfx_spell_stone_fist.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/IMPACT_LOW_THUD_10.wav",
+          "start": 0.0,
+          "dur": 0.2
+        },
+        {
+          "src": "heroes/spells/Earthquake 3 - Big.wav",
+          "start": 4.42,
+          "dur": 0.3,
+          "gain_db": -3,
+          "fade_out": 0.08
+        }
+      ],
+      "why": "2026-10-11, the designer: 'the spells' impacts of stone'. The blow as before, with breaking rock under it: onsets of Earthquake 3 - Big (3.42 / 4.43 / 5.30 / 5.96 s) and a falling stone of MagicPack2_Earth_MeteorShower003 (14.46 s), found by measuring their sharpest rises. Fist: the low thud and the 4.43 s rock break. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -15, \"layers\": [{\"src\": \"heroes/Fist_sounds/Fist_impacts/IMPACT_LOW_THUD_10.wav\", \"start\": 0.0, \"dur\": 0.2}]}"
+    },
+    {
+      "file": "sfx_spell_stone_pummel.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "monsters/gargoyle/0014_monster_minotaur_punch.wav",
+          "start": 0.0,
+          "dur": 0.5
+        },
+        {
+          "src": "heroes/spells/Earthquake 3 - Big.wav",
+          "start": 5.29,
+          "dur": 0.35,
+          "pitch": -1,
+          "gain_db": -3,
+          "fade_out": 0.1
+        }
+      ],
+      "why": "2026-10-11, the designer: 'the spells' impacts of stone'. The blow as before, with breaking rock under it: onsets of Earthquake 3 - Big (3.42 / 4.43 / 5.30 / 5.96 s) and a falling stone of MagicPack2_Earth_MeteorShower003 (14.46 s), found by measuring their sharpest rises. Pummel: the minotaur's punch and the 5.30 s break a semitone down. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -15, \"layers\": [{\"src\": \"monsters/gargoyle/0014_monster_minotaur_punch.wav\", \"start\": 0.0, \"dur\": 0.5}]}"
+    },
+    {
+      "file": "sfx_spell_stone_slam.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/Hand-to-Hand Combat - Body Hits - Body Slam Floor 08.wav",
+          "start": 0.0,
+          "dur": 0.42
+        },
+        {
+          "src": "heroes/spells/MagicPack2_Earth_MeteorShower003.wav",
+          "start": 14.45,
+          "dur": 0.4,
+          "gain_db": -2,
+          "fade_out": 0.12
+        },
+        {
+          "src": "heroes/spells/Earthquake 3 - Big.wav",
+          "start": 5.95,
+          "dur": 0.3,
+          "gain_db": -6,
+          "fade_out": 0.08
+        }
+      ],
+      "why": "2026-10-11, the designer: 'the spells' impacts of stone'. The blow as before, with breaking rock under it: onsets of Earthquake 3 - Big (3.42 / 4.43 / 5.30 / 5.96 s) and a falling stone of MagicPack2_Earth_MeteorShower003 (14.46 s), found by measuring their sharpest rises. Slam: the body slam, the meteor's falling stone and the 5.96 s break. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -15, \"layers\": [{\"src\": \"heroes/Fist_sounds/Fist_impacts/Hand-to-Hand Combat - Body Hits - Body Slam Floor 08.wav\", \"start\": 0.0, \"dur\": 0.42}]}"
+    },
+    {
+      "file": "sfx_spell_hex_cast.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav",
+          "start": 0.0,
+          "dur": 1.0
+        }
+      ],
+      "why": "The txt: the witch gets 'some dark magic sound' on her spells. 'Dark Spell Dark Energy Attack' for her bolt."
+    },
+    {
+      "file": "sfx_spell_hex_hit.ogg",
+      "role": "impact",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/spells/curse.ogg",
+          "start": 0.573,
+          "dur": 0.627
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "Named curse, low (0.8 kHz centroid): the witch's bolt landing on the whole team. Quiet in the source (-24.7), levelled up. Cut 2026-10-05 so the peak opens it (it came 0.63 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.00s +1.20s -> 0.57s +0.63s."
+    },
+    {
+      "file": "sfx_spell_plague_cast.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/dark_portal_wind_effect_04.wav",
+          "start": 0.625,
+          "dur": 0.875
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "The witch's plague wave: a dark portal wind for the wave rising. Cut 2026-10-05 so the peak opens it (it came 0.69 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.00s +1.50s -> 0.62s +0.88s."
+    },
+    {
+      "file": "sfx_spell_plague_hit.ogg",
+      "role": "impact",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/spells/Elemental - Acid Cast_2.wav",
+          "start": 0.74,
+          "dur": 0.56
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "An acid cast - the wave is poison - for it washing over the team. Cut 2026-10-05 so the peak opens it (it came 0.50 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.30s +1.00s -> 0.74s +0.56s."
+    },
+    {
+      "file": "sfx_spell_curse_cast.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Ambience_Spells_Menacing05.wav",
+          "start": 1.707,
+          "dur": 0.243
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "The witch's dark curse, her strongest: a menacing spell ambience for the build-up. Cut 2026-10-05 so the peak opens it (it came 1.42 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.35s +1.60s -> 1.71s +0.24s."
+    },
+    {
+      "file": "sfx_spell_curse_hit.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/disenchant.ogg",
+          "start": 0.807,
+          "dur": 0.453
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "Named disenchant, low (0.9 kHz centroid): poison, defense and speed taken from everyone at once. Cut 2026-10-05 so the peak opens it (it came 0.81 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.06s +1.20s -> 0.81s +0.45s."
+    },
+    {
+      "file": "sfx_spell_banshee_shriek.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "monsters/attack/0014_monster_ghost_attack_a.wav",
+          "start": 0.0,
+          "dur": 0.6
+        }
+      ],
+      "fade_out": 0.12,
+      "why": "2026-10-08, Banshee 1 (Soul Shriek): '0014_monster_ghost_attack_a', a breathy spectral shriek, as she casts. Unused by anyone."
+    },
+    {
+      "file": "sfx_spell_banshee_wail.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "monsters/attack/0014_monster_ghost_attack_b.wav",
+          "start": 0.0,
+          "dur": 0.65
+        }
+      ],
+      "fade_out": 0.15,
+      "why": "2026-10-08, Banshee 2 (Keening Wave): '0014_monster_ghost_attack_b', the second ghost shriek, as the wave goes out."
+    },
+    {
+      "file": "sfx_spell_greatsword_swing.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/warrior_impact/Sword Scrapes Against Metal Shield.wav",
+          "start": 2.8,
+          "dur": 0.45,
+          "pitch": -3,
+          "fade_in": 0.05,
+          "fade_out": 0.12
+        },
+        {
+          "src": "heroes/warrior_sounds/sword_swing/Socapex - Swordsmall_1.wav",
+          "start": 0.0,
+          "dur": 0.28,
+          "pitch": -4,
+          "offset": 0.3,
+          "gain_db": -3
+        },
+        {
+          "src": "heroes/universal_hit/SWSH_Swing 3 Large 03_DDUMAIS_NONE.wav",
+          "start": 0.05,
+          "dur": 0.5,
+          "pitch": -5,
+          "offset": 0.5,
+          "lowpass_hz": 2200,
+          "fade_out": 0.12
+        }
+      ],
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Swing spell 1 and 2 OK, but add a classic dark swoosh'. The night's draw kept as it was, and after it a large swing's swoosh (SWSH_Swing 3 Large, its rush 0.1-0.45 s) deep and dark: five semitones down at 0.50 s, under 2.2 kHz. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"cast\", \"target\": -17, \"layers\": [{\"src\": \"heroes/warrior_sounds/sword_swing/MeleeSwingsPack_96khz_Mono_DesignedSwings12.wav\", \"start\": 0.0, \"dur\": 0.9}]}"
+    },
+    {
+      "file": "sfx_spell_greatsword_hit.ogg",
+      "role": "impact",
+      "target": -14,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/Melee_Sword_Attack_04.wav",
+          "start": 0.254,
+          "dur": 0.576
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "A melee sword attack for the death knight's strike - 1 LU over a hero's hit, he is the boss. Cut 2026-10-05 so the peak opens it (it came 0.28 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.03s +0.80s -> 0.25s +0.58s."
+    },
+    {
+      "file": "sfx_spell_doom_swing.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/warrior_impact/Sword Scrapes Against Metal Shield.wav",
+          "start": 2.8,
+          "dur": 0.55,
+          "pitch": -4,
+          "fade_in": 0.05,
+          "fade_out": 0.12
+        },
+        {
+          "src": "heroes/warrior_sounds/sword_swing/Socapex - Swordsmall_2.wav",
+          "start": 0.0,
+          "dur": 0.3,
+          "pitch": -5,
+          "offset": 0.38,
+          "gain_db": -3
+        },
+        {
+          "src": "heroes/universal_hit/SWSH_Swing 3 Large 03_DDUMAIS_NONE.wav",
+          "start": 0.05,
+          "dur": 0.55,
+          "pitch": -7,
+          "offset": 0.62,
+          "lowpass_hz": 1800,
+          "fade_out": 0.12
+        },
+        {
+          "src": "heroes/warrior_sounds/sword_swing/WHOOSH PASS SF LOW.wav",
+          "start": 0.7,
+          "dur": 0.5,
+          "pitch": -3,
+          "offset": 0.62,
+          "gain_db": -8,
+          "fade_out": 0.15
+        }
+      ],
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Swing spell 1 and 2 OK, but add a classic dark swoosh'. The night's draw kept as it was, and after it a large swing's swoosh (SWSH_Swing 3 Large, its rush 0.1-0.45 s) deep and dark: his mega blow's: seven semitones down at 0.62 s with the low pass's rush under it, under 1.8 kHz. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"cast\", \"target\": -17, \"layers\": [{\"src\": \"heroes/universal_hit/Action Swirl Whoosh_HW 04.wav\", \"start\": 0.08, \"dur\": 0.9}]}"
+    },
+    {
+      "file": "sfx_spell_doom_hit.ogg",
+      "role": "impact",
+      "target": -13,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/IMPACT DARK Epic Punch_01.wav",
+          "start": 0.55,
+          "dur": 0.89
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "Named IMPACT DARK Epic: the biggest dark blow in the folder (0.6 kHz centroid), 2 LU over a normal hit. Cut 2026-10-05 so the peak opens it (it came 0.47 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.14s +1.30s -> 0.55s +0.89s."
+    },
+    {
+      "file": "sfx_spell_soul_cast.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "monsters/universal/Demon_23.wav",
+          "start": 0.0,
+          "dur": 1.1
+        }
+      ],
+      "why": "Soul harvest: a demon's roar from monsters/universal as he calls it."
+    },
+    {
+      "file": "sfx_spell_soul_drain.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/Dark_Spell_Life_Tap_03.wav",
+          "start": 0.0,
+          "dur": 1.3
+        }
+      ],
+      "why": "Named Dark Spell Life Tap - the spell drains the HP it removes: one sound for the AoE."
+    },
+    {
+      "file": "sfx_spell_shovel_swing.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/sword_swing/MeleeSwingsPack_96khz_Stereo_NormalSwings39.wav",
+          "start": 0.0,
+          "dur": 0.6
+        }
+      ],
+      "why": "The grave digger's shovel being swung (no shovel swing in the folder; a normal melee swing)."
+    },
+    {
+      "file": "sfx_spell_shovel_hit.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/IMPACT METAL Scratchy Short Punch_03.wav",
+          "start": 0.12,
+          "dur": 0.6
+        }
+      ],
+      "why": "The txt: the grave digger's swing is a shovel 'or metal'. No shovel in the folder: a scratchy metal hit."
+    },
+    {
+      "file": "sfx_spell_shovel_slam.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/IMPACT METAL Short Slam_03.wav",
+          "start": 0.11,
+          "dur": 0.6
+        }
+      ],
+      "why": "Grave strike, harder: a metal slam."
+    },
+    {
+      "file": "sfx_spell_shovel_bonk.ogg",
+      "role": "impact",
+      "target": -14,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/MELEE - DESIGNED - BASEBALL BAT Aluminum Hit Head.wav",
+          "start": 0.2,
+          "dur": 0.6
+        }
+      ],
+      "why": "Grave slam stuns: a metal bat on a head (its first hit, onset 0.23 s) - the flat of a shovel."
+    },
+    {
+      "file": "sfx_spell_zombie_growl.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "monsters/attack/ZOMBIE Idle 04.wav",
+          "start": 0.25,
+          "dur": 0.7,
+          "pitch": -3,
+          "fade_out": 0.2
+        }
+      ],
+      "why": "2026-10-11, round 4 (the designer's picks from round 3's preview): 'Zombie spell 2 cast: take the same swish out of the cast and move it into the impact'. Spell 2's cast had no swish layer of its own - the rush in it was the hiss under the snarl (Subject B Hiss, 0.25-0.5 s, centroid up to 4.6 kHz); taken out, the snarl alone. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_zombie_hiss.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "monsters/attack/ZOMBIE Idle 04.wav",
+          "start": 0.1,
+          "dur": 0.8,
+          "pitch": -2,
+          "fade_out": 0.2
+        },
+        {
+          "src": "monsters/zombie_hit/Zombie Subject B Hiss (1).wav",
+          "start": 0.4,
+          "dur": 0.6,
+          "pitch": -3,
+          "gain_db": -8,
+          "fade_out": 0.2
+        }
+      ],
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Zombie: add a sound of claws and the claws' impact, redo all his spell sounds'. Spell 3's cast: his idle snarl two down, the old hiss quieter and lower under it. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_claw.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "monsters/attack/0014_monster_demon_claw.wav",
+          "start": 0.0,
+          "dur": 0.45,
+          "fade_out": 0.12
+        },
+        {
+          "src": "monsters/gargoyle/0014_monster_troll_claw.wav",
+          "start": 0.05,
+          "dur": 0.3,
+          "pitch": -2,
+          "offset": 0.06,
+          "gain_db": -6,
+          "fade_out": 0.1
+        },
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/Hand-to-Hand Combat - Body Hits - Deep Punch 02.wav",
+          "start": 0.0,
+          "dur": 0.2,
+          "gain_db": -6
+        }
+      ],
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Zombie impacts of spells 1, 2, 3: claws and fists - no cannon, no stones, nothing mechanical'. Only claw rakes and punches on a body: Spell 1: a claw rake and a second one 60 ms after it, a deep punch for the weight. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -15, \"layers\": [{\"src\": \"monsters/gargoyle/0014_monster_troll_claw.wav\", \"start\": 0.0, \"dur\": 0.6}]}"
+    },
+    {
+      "file": "sfx_spell_bite.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/Fast Action Swish_HW 05.wav",
+          "start": 0.1,
+          "dur": 0.26,
+          "pitch": -4,
+          "fade_out": 0.08
+        },
+        {
+          "src": "hits_universal/2.ogg",
+          "start": 0.02,
+          "dur": 0.28,
+          "pitch": -2,
+          "offset": 0.12,
+          "gain_db": -3,
+          "lowpass_hz": 6000,
+          "fade_out": 0.1
+        }
+      ],
+      "why": "2026-10-11, round 4 (the designer's picks from round 3's preview): 'Spell 2 impact: the swish just before a new impact made from my sound file (hits_universal/2.ogg) - shorten it, fine-tune it so it fits the zombie, and the swish heard over the impact too'. The swish (Fast Action Swish from its onset, four semitones down - spell 1's old one) peaks at 0.15 s; his file from 0.02 s, 0.28 s of it, two semitones down and its top above 6 kHz rolled off - heavier, fleshier - lands at 0.12 s, 3 dB under the swish so the swish carries through it. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -15, \"layers\": [{\"src\": \"heroes/universal_hit/Smash_Gore_Juicy_Smash_07.wav\", \"start\": 0.0, \"dur\": 0.7}]}"
+    },
+    {
+      "file": "sfx_spell_lunge_hit.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/punch_general_body_impact_03.wav",
+          "start": 0.0,
+          "dur": 0.45,
+          "fade_out": 0.12
+        },
+        {
+          "src": "monsters/gargoyle/0014_monster_troll_claw.wav",
+          "start": 0.0,
+          "dur": 0.4,
+          "pitch": -2,
+          "offset": 0.02,
+          "gain_db": -3,
+          "fade_out": 0.1
+        },
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/Hand-to-Hand Combat - Body Hits - Deep Punch 02.wav",
+          "start": 0.0,
+          "dur": 0.2,
+          "pitch": -2,
+          "offset": 0.04,
+          "gain_db": -4
+        }
+      ],
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Zombie impacts of spells 1, 2, 3: claws and fists - no cannon, no stones, nothing mechanical'. Only claw rakes and punches on a body: Spell 3 (the lunge): a body punch, claws with it and a deep punch two down - the body slamming on the floor (the 'stones') gone. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -15, \"layers\": [{\"src\": \"heroes/Fist_sounds/Fist_impacts/punch_grit_wet_impact_05.wav\", \"start\": 0.0, \"dur\": 0.5}]}"
+    },
+    {
+      "file": "sfx_spell_tick_burn.ogg",
+      "role": "tick",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/spells/LEGIT_FIR_Fire_Staff 6-Audio.wav",
+          "start": 0.0,
+          "dur": 0.55
+        }
+      ],
+      "why": "A burn tick: the start of a fire-staff sound (40 ms attack, short tail) - a flare of flame, with the tick's number."
+    },
+    {
+      "file": "sfx_spell_tick_poison.ogg",
+      "role": "tick",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/spells/Elemental - Water Bubbles Big_4.wav",
+          "start": 0.388,
+          "dur": 0.212
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "A poison tick: bubbling - read as something toxic boiling, with the tick's number. Cut 2026-10-05 so the peak opens it (it came 0.40 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.05s +0.55s -> 0.39s +0.21s."
+    },
+    {
+      "file": "sfx_spell_tick_bleed.ogg",
+      "role": "tick",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/Melee_Deep_Wound_05.wav",
+          "start": 0.0,
+          "dur": 0.5
+        }
+      ],
+      "why": "A bleed tick: named Deep Wound - a wet wound, with the tick's number."
+    },
+    {
+      "file": "sfx_spell_stun.ogg",
+      "role": "effect",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/spells/confusion.ogg",
+          "start": 0.0,
+          "dur": 0.75
+        }
+      ],
+      "fade_out": 0.25,
+      "why": "2026-10-11, the designer: 'Spell 3: the coin sound (the stun sound) replaced'. It was enchant.ogg - a bright shimmer (centroid 14.7 kHz) that read as a coin. confusion.ogg's first 0.75 s instead: low (centroid 280 Hz), dazed. Every stun in the game plays it (spellCues.ts effectSoundOf). From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"effect\", \"target\": -19, \"layers\": [{\"src\": \"heroes/spells/enchant.ogg\", \"start\": 0.0, \"dur\": 0.7}]}"
+    },
+    {
+      "file": "sfx_spell_buff.ogg",
+      "role": "effect",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/Ice_Spell_Ice_Spell_Buff_Positive_02.wav",
+          "start": 0.0,
+          "dur": 0.9
+        }
+      ],
+      "why": "A buff landing: named Buff Positive - rising but not a fanfare."
+    },
+    {
+      "file": "sfx_spell_debuff.ogg",
+      "role": "effect",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/spells/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav",
+          "start": 1.1,
+          "dur": 0.7,
+          "pitch": -1,
+          "stretch": 1.25
+        },
+        {
+          "src": "heroes/spells/curse5.ogg",
+          "start": 0.0,
+          "dur": 0.28,
+          "pitch": -3,
+          "gain_db": -8
+        }
+      ],
+      "lowpass_hz": 2500,
+      "tail_s": 0.8,
+      "tail_mix": 0.4,
+      "fade_out": 0.4,
+      "why": "2026-10-08, the designer's pick from the fourth round's preview ('Deep'); FINITO with it - locked in voiceCues.test.ts. the designer: of 'second half +2 with curse5' 'three variants, each darker or slower in another way (a pitch shift, a time-stretch, a filter, a reverb...)'. Last round's: MAGEvil 1.10 s on two semitones up, curse5's start 10 dB under, rolled off above 6 kHz. Deep: all of it - a semitone down (three under last round's), stretched 1.25 times, curse5 three down and a little louder, rolled off above 2.5 kHz, a long tail: the darkest and slowest of the three. from the designer's sound folder, which came with no licence or readme: licence not verified. Within the battle sounds' limits as it was - its peak 0.06 s in (they must reach it within 0.25 s) - so nothing of it changed. Before: {\"role\": \"effect\", \"target\": -19, \"layers\": [{\"src\": \"heroes/spells/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav\", \"start\": 1.0, \"dur\": 0.18, \"reverse\": true, \"pitch\": -1}, {\"src\": \"heroes/spells/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav\", \"start\": 1.15, \"dur\": 0.62, \"pitch\": -1, \"offset\": 0.17}], \"lowpass_hz\": 4000, \"fade_in\": 0.02, \"fade_out\": 0.3}"
+    },
+    {
+      "file": "sfx_spell_heal.ogg",
+      "role": "effect",
+      "target": -18,
+      "layers": [
+        {
+          "src": "heroes/spells/heal.ogg",
+          "start": 0.239,
+          "dur": 0.561
+        }
+      ],
+      "fade_in": 0.005,
+      "why": "A heal landing (Lena 2's numbers, the death knight's drain): named heal, bright. Cut 2026-10-05 so the peak opens it (it came 0.30 s in, the run-up before it gone, a 5 ms fade-in against a click, the tail shortened): 0.00s +0.80s -> 0.24s +0.56s."
+    },
+    {
+      "file": "sfx_spell_debuff_cand_a.ogg",
+      "role": "effect",
+      "target": -19,
+      "preview_only": true,
+      "layers": [
+        {
+          "src": "heroes/spells/debuff_but_diff_tonev.wav",
+          "start": 0.0,
+          "dur": 1.0,
+          "pitch": -4
+        }
+      ],
+      "lowpass_hz": 1500,
+      "fade_in": 0.08,
+      "fade_in_curve": 2,
+      "fade_out": 0.3,
+      "why": "Candidate A: the same debuff file, 4 semitones down, everything above 1.5 kHz filtered off (4th order), an 80 ms soft swell instead of its zap."
+    },
+    {
+      "file": "sfx_spell_debuff_cand_b.ogg",
+      "role": "effect",
+      "target": -19,
+      "preview_only": true,
+      "layers": [
+        {
+          "src": "heroes/spells/curse3.ogg",
+          "start": 0.0,
+          "dur": 0.9
+        }
+      ],
+      "lowpass_hz": 3000,
+      "fade_in": 0.06,
+      "fade_in_curve": 2,
+      "fade_out": 0.3,
+      "why": "Candidate B: another source - curse3.ogg, dark (550 Hz centroid), 0.9 s, highs above 3 kHz off, a 60 ms swell."
+    },
+    {
+      "file": "sfx_spell_debuff_cand_c.ogg",
+      "role": "effect",
+      "target": -19,
+      "preview_only": true,
+      "layers": [
+        {
+          "src": "heroes/spells/enchant2.ogg",
+          "start": 0.05,
+          "dur": 1.0,
+          "pitch": 3
+        }
+      ],
+      "lowpass_hz": 4000,
+      "fade_in": 0.05,
+      "fade_out": 0.3,
+      "why": "Candidate C: enchant2.ogg, a dark slow swell (200 Hz centroid, 470 ms attack) - 3 semitones up so it is still heard on small speakers, highs above 4 kHz off."
+    },
+    {
+      "file": "sfx_spell_debuff_old.ogg",
+      "role": "effect",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/spells/debuff_but_diff_tonev.wav",
+          "start": 0.0,
+          "dur": 1.0
+        }
+      ],
+      "why": "The debuff as it was (too sharp, 'a laser pistol' - the designer, 2026-10-05), kept only for the preview.",
+      "preview_only": true
+    },
+    {
+      "file": "sfx_voice_mesna_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/3grunt1.wav",
+          "start": 0.55,
+          "dur": 0.24
+        }
+      ],
+      "why": "Mesna's own speaker: the '3' set (3grunt/3yell), the deepest male voice in the folder (2.0-2.5 kHz) - the big axe warrior. 3grunt1 from its onset."
+    },
+    {
+      "file": "sfx_voice_mesna_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/3yell4.wav",
+          "start": 0.24,
+          "dur": 0.3
+        }
+      ],
+      "why": "The same speaker, 3yell4: a harder grunt."
+    },
+    {
+      "file": "sfx_voice_mesna_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/male_hit/3yell10.wav",
+          "start": 0.55,
+          "dur": 0.8
+        }
+      ],
+      "why": "The same speaker's long yell, 3yell10, from just before its peak: a heavy man going down."
+    },
+    {
+      "file": "sfx_voice_feekin_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/2yell1.wav",
+          "start": 0.47,
+          "dur": 0.26
+        }
+      ],
+      "why": "Feekin's own speaker: the '2yell' set, a brawler's bark (2.0-2.6 kHz). 2yell1 from its onset."
+    },
+    {
+      "file": "sfx_voice_feekin_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/2yell10.wav",
+          "start": 0.15,
+          "dur": 0.3
+        }
+      ],
+      "why": "The same speaker, 2yell10."
+    },
+    {
+      "file": "sfx_voice_feekin_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/2yell2.wav",
+          "start": 0.55,
+          "dur": 0.3
+        }
+      ],
+      "why": "The same speaker, 2yell2, cut at its peak."
+    },
+    {
+      "file": "sfx_voice_feekin_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/male_hit/2yell7.wav",
+          "start": 0.7,
+          "dur": 0.72
+        }
+      ],
+      "why": "The same speaker's 2yell7 from its peak (0.83 s): a short, harsh last cry."
+    },
+    {
+      "file": "sfx_voice_mohan_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/1yell8.wav",
+          "start": 0.25,
+          "dur": 0.28
+        }
+      ],
+      "why": "The same speaker, 1yell8."
+    },
+    {
+      "file": "sfx_voice_mohan_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/1yell14.wav",
+          "start": 0.13,
+          "dur": 0.28,
+          "pitch": -3
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Mohan's hit c 'less feminine - lower, darker'. The same 1yell14 cut three semitones down (about 300 -> 250 Hz, its formants with it) and everything above 3 kHz rolled off. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"heroes/male_hit/1yell14.wav\", \"start\": 0.13, \"dur\": 0.3}]}",
+      "lowpass_hz": 3000
+    },
+    {
+      "file": "sfx_voice_mohan_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/male_hit/1yell3.wav",
+          "start": 0.85,
+          "dur": 0.72
+        }
+      ],
+      "why": "The same speaker's 1yell3 from its peak: a sharp last cry."
+    },
+    {
+      "file": "sfx_voice_longbo_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/16._damage_grunt_male.wav",
+          "start": 0.08,
+          "dur": 0.2
+        }
+      ],
+      "why": "Longbo's own speaker: the numbered 'damage grunt male' set, a clipped, controlled grunt - the elf archer. 16. from its onset."
+    },
+    {
+      "file": "sfx_voice_longbo_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/18._damage_grunt_male.wav",
+          "start": 0.1,
+          "dur": 0.3
+        }
+      ],
+      "why": "The same speaker, 18."
+    },
+    {
+      "file": "sfx_voice_longbo_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/03._damage_grunt_male.wav",
+          "start": 0.12,
+          "dur": 0.3
+        }
+      ],
+      "why": "The same speaker, 03."
+    },
+    {
+      "file": "sfx_voice_longbo_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/male_hit/19._damage_grunt_male.wav",
+          "start": 0.18,
+          "dur": 0.3,
+          "pitch": -2
+        },
+        {
+          "src": "heroes/male_hit/01._damage_grunt_male.wav",
+          "start": 0.1,
+          "dur": 0.32,
+          "pitch": -4,
+          "offset": 0.36,
+          "gain_db": -8
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Longbo's death 'sounds like a hit'. From his own speaker (the *_damage_grunt_male takes), measured (not listened to): 19._damage_grunt_male is the one that falls all the way, 479 -> 120 Hz - a groan going down (from 0.18 s, where it is loud enough that the peak opens the file); two semitones lower, then a weaker, lower last breath (01._damage_grunt_male, falling 496 -> 132 Hz, four down, 8 dB under) and a tail, so it ends rather than stops. Before: {\"role\": \"voice-death\", \"target\": -16, \"layers\": [{\"src\": \"heroes/male_hit/22._damage_grunt_male.wav\", \"start\": 0.3, \"dur\": 0.68}]}",
+      "tail_s": 0.3,
+      "tail_mix": 0.25
+    },
+    {
+      "file": "sfx_voice_ryass_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/Little Fighter Guy - Vocalizations - Crash Bump Fall_01.wav",
+          "start": 0.0,
+          "dur": 0.2
+        }
+      ],
+      "why": "Ryass's own speaker: 'Little Fighter Guy - Vocalizations', a light, young male voice (2-2.7 kHz, 0.2 s takes) - the bookish ice mage. Crash Bump Fall 01."
+    },
+    {
+      "file": "sfx_voice_ryass_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/Little Fighter Guy - Vocalizations - Crash Bump Fall_10.wav",
+          "start": 0.0,
+          "dur": 0.2
+        }
+      ],
+      "why": "The same speaker, Crash Bump Fall 10."
+    },
+    {
+      "file": "sfx_voice_ryass_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/Little Fighter Guy - Vocalizations - Jump Lift Push_09.wav",
+          "start": 0.03,
+          "dur": 0.2
+        }
+      ],
+      "why": "The same speaker, Jump Lift Push 09."
+    },
+    {
+      "file": "sfx_voice_ryass_hit_d.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/Little Fighter Guy - Vocalizations - Punch Kick Chop_19.wav",
+          "start": 0.01,
+          "dur": 0.2
+        }
+      ],
+      "why": "The same speaker, Punch Kick Chop 19."
+    },
+    {
+      "file": "sfx_voice_ryass_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/male_hit/Human_DyingBreath_01.wav",
+          "start": 1.75,
+          "dur": 0.96
+        }
+      ],
+      "why": "'Human_DyingBreath' from just before its peak (1.95 s): a last breath. A different actor - the Little Fighter Guy set has no death."
+    },
+    {
+      "file": "sfx_voice_grayet_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/yell12.wav",
+          "start": 0.25,
+          "dur": 0.3,
+          "pitch": -1
+        }
+      ],
+      "why": "Grayet's own speaker: the plain 'yell' set, a full, older-sounding voice (1.4-2.0 kHz), one semitone lower - the old water mage. yell12."
+    },
+    {
+      "file": "sfx_voice_grayet_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/yell13.wav",
+          "start": 0.45,
+          "dur": 0.29,
+          "pitch": -1
+        }
+      ],
+      "why": "The same speaker, yell13, a semitone lower."
+    },
+    {
+      "file": "sfx_voice_grayet_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/male_hit/yell7.wav",
+          "start": 0.22,
+          "dur": 0.3,
+          "pitch": -1
+        }
+      ],
+      "why": "The same speaker, yell7, a semitone lower."
+    },
+    {
+      "file": "sfx_voice_grayet_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/male_hit/yell4.wav",
+          "start": 0.6,
+          "dur": 0.8,
+          "pitch": -1
+        }
+      ],
+      "why": "The same speaker's yell4 from its peak, a semitone lower: an old man's last cry."
+    },
+    {
+      "file": "sfx_voice_memfis_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -21,
+      "layers": [
+        {
+          "src": "heroes/male_hit/hit1.ogg",
+          "start": 0.02,
+          "dur": 0.27
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Memfis's voice 'a little softer' (all of them). His takes are rough (voiced only 0.4-0.6 of the time): the rasp above 2.6 kHz rolled off, a 12 ms swell instead of a hard start, and 2 dB quieter. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"heroes/male_hit/hit1.ogg\", \"start\": 0.02, \"dur\": 0.27}]}",
+      "lowpass_hz": 2600,
+      "fade_in": 0.012
+    },
+    {
+      "file": "sfx_voice_memfis_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -21,
+      "layers": [
+        {
+          "src": "heroes/male_hit/hit3.ogg",
+          "start": 0.05,
+          "dur": 0.3
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Memfis's voice 'a little softer' (all of them). His takes are rough (voiced only 0.4-0.6 of the time): the rasp above 2.6 kHz rolled off, a 12 ms swell instead of a hard start, and 2 dB quieter. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"heroes/male_hit/hit3.ogg\", \"start\": 0.05, \"dur\": 0.3}]}",
+      "lowpass_hz": 2600,
+      "fade_in": 0.012
+    },
+    {
+      "file": "sfx_voice_memfis_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -21,
+      "layers": [
+        {
+          "src": "heroes/male_hit/hit5.ogg",
+          "start": 0.08,
+          "dur": 0.26
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Memfis's voice 'a little softer' (all of them). His takes are rough (voiced only 0.4-0.6 of the time): the rasp above 2.6 kHz rolled off, a 12 ms swell instead of a hard start, and 2 dB quieter. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"heroes/male_hit/hit5.ogg\", \"start\": 0.08, \"dur\": 0.26}]}",
+      "lowpass_hz": 2600,
+      "fade_in": 0.012
+    },
+    {
+      "file": "sfx_voice_memfis_death.ogg",
+      "role": "voice-death",
+      "target": -18,
+      "layers": [
+        {
+          "src": "heroes/male_hit/die1.ogg",
+          "start": 0.02,
+          "dur": 0.48
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Memfis's voice 'a little softer' (all of them). His takes are rough (voiced only 0.4-0.6 of the time): the rasp above 2.6 kHz rolled off, a 12 ms swell instead of a hard start, and 2 dB quieter. Before: {\"role\": \"voice-death\", \"target\": -16, \"layers\": [{\"src\": \"heroes/male_hit/die1.ogg\", \"start\": 0.02, \"dur\": 0.48}]}",
+      "lowpass_hz": 2600,
+      "fade_in": 0.012
+    },
+    {
+      "file": "sfx_voice_dagerna_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/VO_001_Female_Pain_20.wav",
+          "start": 0.12,
+          "dur": 0.32
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Dagerna takes Lena's hit voices and Lena Dagerna's (the designer's swap). Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"heroes/female_hit/female_hurt_grunts_groans_1.ogg\", \"start\": 2.11, \"dur\": 0.32}]}"
+    },
+    {
+      "file": "sfx_voice_dagerna_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/VO_001_Female_Choking_Strangled_03.wav",
+          "start": 2.55,
+          "dur": 0.3
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Dagerna takes Lena's hit voices and Lena Dagerna's (the designer's swap). Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"heroes/female_hit/female_hurt_grunts_groans_1.ogg\", \"start\": 3.72, \"dur\": 0.3}]}"
+    },
+    {
+      "file": "sfx_voice_dagerna_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/VO_001_Female_Choking_Strangled_03.wav",
+          "start": 3.43,
+          "dur": 0.3
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Dagerna takes Lena's hit voices and Lena Dagerna's (the designer's swap). Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"heroes/female_hit/female_hurt_grunts_groans_1.ogg\", \"start\": 7.42, \"dur\": 0.32}]}"
+    },
+    {
+      "file": "sfx_voice_dagerna_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/female_hit/female_hurt_grunts_groans_1.ogg",
+          "start": 11.7,
+          "dur": 0.66
+        }
+      ],
+      "why": "The take's last and longest groan (11.70 s): a rogue going down."
+    },
+    {
+      "file": "sfx_voice_lena_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/female_hurt_grunts_groans_1.ogg",
+          "start": 2.11,
+          "dur": 0.32
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Lena takes Dagerna's hit voices (they are more feminine) and Dagerna Lena's. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"heroes/female_hit/VO_001_Female_Pain_20.wav\", \"start\": 0.12, \"dur\": 0.32}]}"
+    },
+    {
+      "file": "sfx_voice_lena_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/female_hurt_grunts_groans_1.ogg",
+          "start": 3.72,
+          "dur": 0.3
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Lena takes Dagerna's hit voices (they are more feminine) and Dagerna Lena's. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"heroes/female_hit/VO_001_Female_Choking_Strangled_03.wav\", \"start\": 2.55, \"dur\": 0.3}]}"
+    },
+    {
+      "file": "sfx_voice_lena_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/female_hurt_grunts_groans_1.ogg",
+          "start": 7.42,
+          "dur": 0.32
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Lena takes Dagerna's hit voices (they are more feminine) and Dagerna Lena's. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"heroes/female_hit/VO_001_Female_Choking_Strangled_03.wav\", \"start\": 3.43, \"dur\": 0.3}]}"
+    },
+    {
+      "file": "sfx_voice_lena_death.ogg",
+      "role": "voice-death",
+      "target": -18,
+      "layers": [
+        {
+          "src": "heroes/female_hit/VO_001_Female_Scream_High_03.wav",
+          "start": 0.3,
+          "dur": 0.8,
+          "pitch": -1
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: Lena's death 'a little shorter': the same scream cut 0.16 s earlier (0.96 -> 0.80 s of the source, about 0.85 s once a semitone down). Before: {\"role\": \"voice-death\", \"target\": -18, \"layers\": [{\"src\": \"heroes/female_hit/VO_001_Female_Scream_High_03.wav\", \"start\": 0.3, \"dur\": 0.96, \"pitch\": -1}], \"lowpass_hz\": 3200}",
+      "lowpass_hz": 3200
+    },
+    {
+      "file": "sfx_voice_hanca_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/weirdwarriornosieslol.mp3",
+          "start": 0.55,
+          "dur": 0.3
+        }
+      ],
+      "why": "Hanca's own speaker: 'weirdwarriornosieslol', a fierce warrior woman's take (loud, 4.9 kHz) - the duellist. Its first shout at its peak."
+    },
+    {
+      "file": "sfx_voice_hanca_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/weirdwarriornosieslol.mp3",
+          "start": 3.4,
+          "dur": 0.2
+        }
+      ],
+      "why": "The take's fourth shout, cut to its first 0.20 s - the exhale only: after listening (2026-10-07) a word could be heard after it."
+    },
+    {
+      "file": "sfx_voice_hanca_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/weirdwarriornosieslol.mp3",
+          "start": 2.08,
+          "dur": 0.2
+        }
+      ],
+      "why": "The take's second shout, cut to its first 0.20 s - the exhale only, no word."
+    },
+    {
+      "file": "sfx_voice_hanca_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/female_hit/VO_001_Female_Choking_Strangled_03.wav",
+          "start": 0.25,
+          "dur": 0.64,
+          "pitch": -1
+        }
+      ],
+      "why": "REPLACED (2026-10-07: the old one said 'yes'). Every woman in the folder already has a role, so this is a strangled groan of the VO_001 actress (Lena's) from a moment Lena does not use, a semitone lower - wordless. Best available; see the report for what to look for."
+    },
+    {
+      "file": "sfx_voice_flena_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/female_hurt_grunts_groans_1.ogg",
+          "start": 0.7,
+          "dur": 0.32,
+          "pitch": 2
+        }
+      ],
+      "why": "CHANGED, not her own recording: the folder has four women and Flena is the fifth. Grunts of Dagerna's take she does not use (0.70 s), two semitones higher - a younger elf."
+    },
+    {
+      "file": "sfx_voice_flena_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/female_hurt_grunts_groans_1.ogg",
+          "start": 9.39,
+          "dur": 0.32,
+          "pitch": 2
+        }
+      ],
+      "why": "The same, the take's sixth grunt (9.39 s), two semitones higher."
+    },
+    {
+      "file": "sfx_voice_flena_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/female_hit/female_hurt_grunts_groans_1.ogg",
+          "start": 5.65,
+          "dur": 0.32,
+          "pitch": 2
+        }
+      ],
+      "why": "The same, its fourth (5.65 s), two semitones higher."
+    },
+    {
+      "file": "sfx_voice_flena_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/female_hit/VOXScrm_Female Scream in Pain, Agony, Wounded 2_344 Audio_Screaming.wav",
+          "start": 0.02,
+          "dur": 0.77
+        }
+      ],
+      "why": "Her own: 344 Audio's 'Female Scream in Pain, Agony, Wounded' - a woman nobody else voices."
+    },
+    {
+      "file": "sfx_voice_skeleton_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.0,
+          "dur": 0.14,
+          "pitch": 2
+        },
+        {
+          "src": "UI/back_001.ogg",
+          "start": 0.0,
+          "dur": 0.05,
+          "offset": 0.005,
+          "gain_db": -4
+        },
+        {
+          "src": "Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav",
+          "start": 0.24,
+          "dur": 0.07,
+          "offset": 0.04,
+          "gain_db": -8
+        }
+      ],
+      "why": "2026-10-08, third listening round: the designer: the skeleton's hits 'more an impact, a blow on bone (a blunt, dry tok/klap of bones) than a whole crack; the crack only a short addition'. the knocks found in the sound folder by measuring every file for a short (under 0.25 s), dry (unvoiced), mid-bright (1-6.5 kHz) hit: 0009_combat_bow_impact_d (an arrow into wood - a hollow thunk), UI/back_001 and back_002 (two dry clicks), punch_blocked_02 (a hard knock), hits_universal impact.4 and impact.8 (dull thuds); from the designer's sound folder, which came with no licence or readme: licence not verified. The crack is Breaking Bones (YouTube JeRaKBQrxmg, licence not verified), cut to 60-80 ms and 8-10 dB under. Hit a (the one he liked): the wood's thunk a little higher, a click on it, the first crack's snap after. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav\", \"start\": 0.2, \"dur\": 0.3}], \"drive_db\": 18}"
+    },
+    {
+      "file": "sfx_voice_skeleton_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "hits_universal/impact.4.ogg",
+          "start": 0.51,
+          "dur": 0.1,
+          "pitch": 3
+        },
+        {
+          "src": "UI/back_002.ogg",
+          "start": 0.0,
+          "dur": 0.05,
+          "offset": 0.01,
+          "gain_db": -3
+        },
+        {
+          "src": "Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav",
+          "start": 2.12,
+          "dur": 0.06,
+          "offset": 0.05,
+          "gain_db": -9
+        }
+      ],
+      "why": "2026-10-08, third listening round: the designer: the skeleton's hits 'more an impact, a blow on bone (a blunt, dry tok/klap of bones) than a whole crack; the crack only a short addition'. the knocks found in the sound folder by measuring every file for a short (under 0.25 s), dry (unvoiced), mid-bright (1-6.5 kHz) hit: 0009_combat_bow_impact_d (an arrow into wood - a hollow thunk), UI/back_001 and back_002 (two dry clicks), punch_blocked_02 (a hard knock), hits_universal impact.4 and impact.8 (dull thuds); from the designer's sound folder, which came with no licence or readme: licence not verified. The crack is Breaking Bones (YouTube JeRaKBQrxmg, licence not verified), cut to 60-80 ms and 8-10 dB under. Hit b: a dull thud up three semitones, the second click on it, the third crack's snap after. A light saturation (6 dB) so the short knock reaches the hits' level. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav\", \"start\": 2.09, \"dur\": 0.22}, {\"src\": \"Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav\", \"start\": 4.41, \"dur\": 0.12, \"offset\": 0.1, \"gain_db\": -6}], \"drive_db\": 12}",
+      "drive_db": 6
+    },
+    {
+      "file": "sfx_voice_skeleton_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "hits_universal/impact.8.ogg",
+          "start": 0.16,
+          "dur": 0.14,
+          "pitch": -4
+        },
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/IMPACT_LOW_THUD_10.wav",
+          "start": 0.03,
+          "dur": 0.12,
+          "pitch": -2,
+          "gain_db": -4
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.0,
+          "dur": 0.15,
+          "pitch": -1,
+          "offset": 0.006,
+          "gain_db": -3
+        },
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/punch_blocked_02.wav",
+          "start": 0.01,
+          "dur": 0.08,
+          "pitch": -3,
+          "offset": 0.012,
+          "gain_db": -6
+        },
+        {
+          "src": "Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav",
+          "start": 1.21,
+          "dur": 0.08,
+          "offset": 0.02,
+          "gain_db": -10
+        },
+        {
+          "src": "hits_universal/impact.4.ogg",
+          "start": 0.514,
+          "dur": 0.061,
+          "pitch": 0.01,
+          "offset": 0.034,
+          "gain_db": -10.2
+        },
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/punch_blocked_02.wav",
+          "start": 0.01,
+          "dur": 0.069,
+          "pitch": 8.17,
+          "offset": 0.039,
+          "gain_db": -9.9,
+          "lowpass_hz": 3213
+        },
+        {
+          "src": "hits_universal/impact.8.ogg",
+          "start": 0.161,
+          "dur": 0.077,
+          "pitch": 1.1,
+          "offset": 0.047,
+          "gain_db": -13.6,
+          "lowpass_hz": 3966
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.002,
+          "dur": 0.111,
+          "pitch": -0.0,
+          "offset": 0.071,
+          "gain_db": -5.2
+        },
+        {
+          "src": "Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav",
+          "start": 2.121,
+          "dur": 0.056,
+          "offset": 0.075,
+          "gain_db": -10.7
+        },
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/punch_blocked_02.wav",
+          "start": 0.013,
+          "dur": 0.061,
+          "pitch": 7.11,
+          "offset": 0.107,
+          "gain_db": -17.6,
+          "lowpass_hz": 3236
+        },
+        {
+          "src": "hits_universal/impact.8.ogg",
+          "start": 0.162,
+          "dur": 0.074,
+          "pitch": 7.11,
+          "offset": 0.11,
+          "gain_db": -12.1,
+          "lowpass_hz": 3923
+        },
+        {
+          "src": "Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav",
+          "start": 2.751,
+          "dur": 0.042,
+          "offset": 0.115,
+          "gain_db": -19.2
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.002,
+          "dur": 0.111,
+          "pitch": 8.45,
+          "offset": 0.121,
+          "gain_db": -5.7
+        },
+        {
+          "src": "hits_universal/impact.4.ogg",
+          "start": 0.511,
+          "dur": 0.073,
+          "pitch": -0.27,
+          "offset": 0.122,
+          "gain_db": -16.9
+        },
+        {
+          "src": "hits_universal/impact.8.ogg",
+          "start": 0.16,
+          "dur": 0.077,
+          "pitch": 0.72,
+          "offset": 0.126,
+          "gain_db": -20.1,
+          "lowpass_hz": 3882
+        },
+        {
+          "src": "Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav",
+          "start": 0.247,
+          "dur": 0.048,
+          "offset": 0.128,
+          "gain_db": -12.2
+        },
+        {
+          "src": "Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav",
+          "start": 0.244,
+          "dur": 0.038,
+          "offset": 0.129,
+          "gain_db": -22.7
+        },
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/punch_blocked_02.wav",
+          "start": 0.011,
+          "dur": 0.076,
+          "pitch": 7.04,
+          "offset": 0.142,
+          "gain_db": -22.4,
+          "lowpass_hz": 3706
+        },
+        {
+          "src": "hits_universal/impact.4.ogg",
+          "start": 0.511,
+          "dur": 0.058,
+          "pitch": -0.67,
+          "offset": 0.161,
+          "gain_db": -21.6
+        },
+        {
+          "src": "UI/back_002.ogg",
+          "start": 0.004,
+          "dur": 0.047,
+          "pitch": 0.69,
+          "offset": 0.177,
+          "gain_db": -13.6,
+          "lowpass_hz": 3190
+        },
+        {
+          "src": "hits_universal/impact.4.ogg",
+          "start": 0.511,
+          "dur": 0.078,
+          "pitch": -0.09,
+          "offset": 0.183,
+          "gain_db": -6.4,
+          "lowpass_hz": 5040
+        },
+        {
+          "src": "hits_universal/impact.8.ogg",
+          "start": 0.161,
+          "dur": 0.095,
+          "pitch": 0.63,
+          "offset": 0.185,
+          "gain_db": -24.8,
+          "lowpass_hz": 3498
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.001,
+          "dur": 0.099,
+          "pitch": -0.82,
+          "offset": 0.209,
+          "gain_db": -9.7
+        },
+        {
+          "src": "hits_universal/impact.8.ogg",
+          "start": 0.162,
+          "dur": 0.071,
+          "pitch": 6.78,
+          "offset": 0.222,
+          "gain_db": -19.6,
+          "lowpass_hz": 3198
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.001,
+          "dur": 0.128,
+          "pitch": 8.2,
+          "offset": 0.227,
+          "gain_db": -11.1
+        },
+        {
+          "src": "hits_universal/impact.4.ogg",
+          "start": 0.511,
+          "dur": 0.069,
+          "pitch": -0.26,
+          "offset": 0.246,
+          "gain_db": -12.8,
+          "lowpass_hz": 5676
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.001,
+          "dur": 0.114,
+          "pitch": -0.09,
+          "offset": 0.27,
+          "gain_db": -16.8
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.001,
+          "dur": 0.11,
+          "pitch": 8.29,
+          "offset": 0.289,
+          "gain_db": -15.9
+        },
+        {
+          "src": "hits_universal/impact.4.ogg",
+          "start": 0.513,
+          "dur": 0.059,
+          "pitch": -0.36,
+          "offset": 0.292,
+          "gain_db": -17.7,
+          "lowpass_hz": 5044
+        },
+        {
+          "src": "UI/back_001.ogg",
+          "start": 0.003,
+          "dur": 0.044,
+          "pitch": -1.42,
+          "offset": 0.294,
+          "gain_db": -12.3,
+          "lowpass_hz": 7408
+        },
+        {
+          "src": "UI/back_002.ogg",
+          "start": 0.004,
+          "dur": 0.049,
+          "pitch": 0.99,
+          "offset": 0.309,
+          "gain_db": -17.7,
+          "lowpass_hz": 3564
+        },
+        {
+          "src": "Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav",
+          "start": 0.243,
+          "dur": 0.043,
+          "offset": 0.315,
+          "gain_db": -25.3
+        },
+        {
+          "src": "hits_universal/impact.4.ogg",
+          "start": 0.512,
+          "dur": 0.06,
+          "pitch": -0.06,
+          "offset": 0.316,
+          "gain_db": -24.2,
+          "lowpass_hz": 4518
+        },
+        {
+          "src": "UI/back_001.ogg",
+          "start": 0.003,
+          "dur": 0.042,
+          "pitch": -1.21,
+          "offset": 0.342,
+          "gain_db": -15.9,
+          "lowpass_hz": 7980
+        },
+        {
+          "src": "UI/back_001.ogg",
+          "start": 0.003,
+          "dur": 0.043,
+          "pitch": -1.9,
+          "offset": 0.375,
+          "gain_db": -20.3,
+          "lowpass_hz": 8885
+        },
+        {
+          "src": "UI/back_002.ogg",
+          "start": 0.002,
+          "dur": 0.042,
+          "pitch": 1.39,
+          "offset": 0.387,
+          "gain_db": -22.2,
+          "lowpass_hz": 3127
+        },
+        {
+          "src": "UI/back_002.ogg",
+          "start": 0.004,
+          "dur": 0.048,
+          "pitch": 0.47,
+          "offset": 0.431,
+          "gain_db": -25.5,
+          "lowpass_hz": 3837
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.004,
+          "dur": 0.04,
+          "pitch": 5.35,
+          "offset": 0.452,
+          "gain_db": -17.1,
+          "lowpass_hz": 3945
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.001,
+          "dur": 0.04,
+          "pitch": 6.84,
+          "offset": 0.506,
+          "gain_db": -18.1,
+          "lowpass_hz": 3450
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.002,
+          "dur": 0.04,
+          "pitch": 5.75,
+          "offset": 0.546,
+          "gain_db": -20.3,
+          "lowpass_hz": 3841
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.002,
+          "dur": 0.04,
+          "pitch": 4.58,
+          "offset": 0.587,
+          "gain_db": -21.1,
+          "lowpass_hz": 3032
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.002,
+          "dur": 0.04,
+          "pitch": 6.27,
+          "offset": 0.644,
+          "gain_db": -22.3,
+          "lowpass_hz": 3055
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.003,
+          "dur": 0.04,
+          "pitch": 5.54,
+          "offset": 0.671,
+          "gain_db": -22.6,
+          "lowpass_hz": 3740
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.005,
+          "dur": 0.04,
+          "pitch": 5.86,
+          "offset": 0.707,
+          "gain_db": -24.4,
+          "lowpass_hz": 3668
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.001,
+          "dur": 0.04,
+          "pitch": 6.24,
+          "offset": 0.736,
+          "gain_db": -25.8,
+          "lowpass_hz": 3953
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.003,
+          "dur": 0.04,
+          "pitch": 6.76,
+          "offset": 0.796,
+          "gain_db": -26.9,
+          "lowpass_hz": 3338
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.001,
+          "dur": 0.04,
+          "pitch": 6.1,
+          "offset": 0.821,
+          "gain_db": -27.3,
+          "lowpass_hz": 3208
+        },
+        {
+          "src": "heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav",
+          "start": 0.002,
+          "dur": 0.04,
+          "pitch": 7.8,
+          "offset": 0.851,
+          "gain_db": -28.2,
+          "lowpass_hz": 3927
+        }
+      ],
+      "tail_s": 0.35,
+      "tail_mix": 0.15,
+      "fade_out": 0.12,
+      "why": "2026-10-08, the designer's pick from the fourth round's preview ('C - scattered'); FINITO with it - locked in voiceCues.test.ts. The fourth listening round: the designer: the death's idea (bones thrown on the floor) 'is good, but sounds too funky, arcade-like. Make it more natural and realistic: irregular timing, no rhythm and no repeat of one same knock, a varied loudness and colour of the bones, a heavier first blow, then a rattle dying away. Less clean, more like real bones on the floor'. Last round's was one heap and 15 bounces on one curve (each sooner and softer by the same step) - a beat. Now the first blow is the heaviest (a bone's thud four semitones down over a dull floor thud, IMPACT_LOW_THUD_10) and after it each bone is its own piece - its own knock, pitch and colour (a gentle lowpass of its own) - landing at its own moment and bouncing by its own measure, each bounce's time, pitch, cut and loudness a little off; the pieces overlap, so nothing keeps a beat and no knock is heard twice alike; a light room tail so it is not dry-clean. Laid out by a seeded generator, written out here layer by layer. Knocks: 0009_combat_bow_impact_d, UI/back_001-002, punch_blocked_02, hits_universal impact.4/.8; from the designer's sound folder, which came with no licence or readme: licence not verified. Cracks: Breaking Bones (YouTube JeRaKBQrxmg, licence not verified), 35-80 ms, 9 dB or more under. C, scattered: nine pieces, small and large (high and low), more cracks, a longer clatter and the skull rattling to rest, more room. Before: {\"role\": \"voice-death\", \"target\": -16, \"layers\": [{\"src\": \"hits_universal/impact.8.ogg\", \"start\": 0.16, \"dur\": 0.14, \"pitch\": -4}, {\"src\": \"heroes/Fist_sounds/Fist_impacts/IMPACT_LOW_THUD_10.wav\", \"start\": 0.03, \"dur\": 0.12, \"pitch\": -2, \"gain_db\": -3}, {\"src\": \"heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav\", \"start\": 0.0, \"dur\": 0.15, \"pitch\": -1, \"offset\": 0.006, \"gain_db\": -3}, {\"src\": \"heroes/Fist_sounds/Fist_impacts/punch_blocked_02.wav\", \"start\": 0.01, \"dur\": 0.08, \"pitch\": -3, \"offset\": 0.012, \"gain_db\": -6}, {\"src\": \"Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav\", \"start\": 1.21, \"dur\": 0.08, \"offset\": 0.02, \"gain_db\": -10}, {\"src\": \"heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav\", \"start\": 0.004, \"dur\": 0.11, \"pitch\": 1.53, \"offset\": 0.043, \"gain_db\": -9.1, \"lowpass_hz\": 8491}, {\"src\": \"UI/back_001.ogg\", \"start\": 0.002, \"dur\": 0.037, \"pitch\": -0.06, \"offset\": 0.046, \"gain_db\": -10.7, \"lowpass_hz\": 5124}, {\"src\": \"Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav\", \"start\": 0.245, \"dur\": 0.053, \"offset\": 0.047, \"gain_db\": -17.1}, {\"src\": \"hits_universal/impact.8.ogg\", \"start\": 0.164, \"dur\": 0.076, \"pitch\": 5.65, \"offset\": 0.098, \"gain_db\": -13.9, \"lowpass_hz\": 3540}, {\"src\": \"heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav\", \"start\": 0.004, \"dur\": 0.12, \"pitch\": 1.94, \"offset\": 0.145, \"gain_db\": -15.8, \"lowpass_hz\": 9791}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.004, \"dur\": 0.045, \"pitch\": 4.87, \"offset\": 0.166, \"gain_db\": -5.7, \"lowpass_hz\": 2373}, {\"src\": \"UI/back_001.ogg\", \"start\": 0.002, \"dur\": 0.039, \"pitch\": 0.1, \"offset\": 0.178, \"gain_db\": -17.8, \"lowpass_hz\": 4797}, {\"src\": \"Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav\", \"start\": 1.215, \"dur\": 0.051, \"offset\": 0.185, \"gain_db\": -23.0}, {\"src\": \"heroes/archer_sounds/Shoot_sounsd/0009_combat_bow_impact_d.wav\", \"start\": 0.003, \"dur\": 0.107, \"pitch\": 2.05, \"offset\": 0.202, \"gain_db\": -23.1, \"lowpass_hz\": 9981}, {\"src\": \"hits_universal/impact.8.ogg\", \"start\": 0.161, \"dur\": 0.093, \"pitch\": 5.57, \"offset\": 0.213, \"gain_db\": -17.7, \"lowpass_hz\": 3004}, {\"src\": \"Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav\", \"start\": 0.242, \"dur\": 0.051, \"offset\": 0.215, \"gain_db\": -23.8}, {\"src\": \"UI/back_001.ogg\", \"start\": 0.0, \"dur\": 0.041, \"pitch\": 0.19, \"offset\": 0.23, \"gain_db\": -24.6, \"lowpass_hz\": 3887}, {\"src\": \"heroes/Fist_sounds/Fist_impacts/punch_blocked_02.wav\", \"start\": 0.013, \"dur\": 0.073, \"pitch\": 0.47, \"offset\": 0.242, \"gain_db\": -9.3, \"lowpass_hz\": 10301}, {\"src\": \"hits_universal/impact.8.ogg\", \"start\": 0.163, \"dur\": 0.074, \"pitch\": 5.64, \"offset\": 0.281, \"gain_db\": -22.9, \"lowpass_hz\": 3322}, {\"src\": \"heroes/Fist_sounds/Fist_impacts/punch_blocked_02.wav\", \"start\": 0.01, \"dur\": 0.069, \"pitch\": 0.49, \"offset\": 0.317, \"gain_db\": -12.2, \"lowpass_hz\": 8163}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.0, \"dur\": 0.035, \"pitch\": 5.47, \"offset\": 0.32, \"gain_db\": -10.0, \"lowpass_hz\": 2121}, {\"src\": \"hits_universal/impact.4.ogg\", \"start\": 0.512, \"dur\": 0.059, \"pitch\": -1.4, \"offset\": 0.328, \"gain_db\": -12.6, \"lowpass_hz\": 5623}, {\"src\": \"Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav\", \"start\": 0.248, \"dur\": 0.035, \"offset\": 0.332, \"gain_db\": -20.3}, {\"src\": \"heroes/Fist_sounds/Fist_impacts/punch_blocked_02.wav\", \"start\": 0.013, \"dur\": 0.068, \"pitch\": 1.19, \"offset\": 0.348, \"gain_db\": -16.2, \"lowpass_hz\": 8999}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.001, \"dur\": 0.037, \"pitch\": 5.05, \"offset\": 0.409, \"gain_db\": -16.5, \"lowpass_hz\": 2413}, {\"src\": \"hits_universal/impact.4.ogg\", \"start\": 0.51, \"dur\": 0.071, \"pitch\": -0.6, \"offset\": 0.41, \"gain_db\": -16.2, \"lowpass_hz\": 5585}, {\"src\": \"Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav\", \"start\": 2.12, \"dur\": 0.045, \"offset\": 0.42, \"gain_db\": -21.6}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.001, \"dur\": 0.04, \"pitch\": 6.48, \"offset\": 0.449, \"gain_db\": -18.8, \"lowpass_hz\": 3971}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.001, \"dur\": 0.041, \"pitch\": 4.62, \"offset\": 0.451, \"gain_db\": -21.5, \"lowpass_hz\": 2496}, {\"src\": \"hits_universal/impact.4.ogg\", \"start\": 0.512, \"dur\": 0.072, \"pitch\": -1.31, \"offset\": 0.468, \"gain_db\": -20.2, \"lowpass_hz\": 6015}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.005, \"dur\": 0.04, \"pitch\": 5.38, \"offset\": 0.507, \"gain_db\": -20.5, \"lowpass_hz\": 3036}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.001, \"dur\": 0.04, \"pitch\": 6.07, \"offset\": 0.548, \"gain_db\": -21.3, \"lowpass_hz\": 3676}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.004, \"dur\": 0.04, \"pitch\": 8.91, \"offset\": 0.592, \"gain_db\": -22.2, \"lowpass_hz\": 3433}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.004, \"dur\": 0.04, \"pitch\": 4.21, \"offset\": 0.617, \"gain_db\": -22.6, \"lowpass_hz\": 3792}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.004, \"dur\": 0.04, \"pitch\": 4.1, \"offset\": 0.663, \"gain_db\": -23.5, \"lowpass_hz\": 2990}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.004, \"dur\": 0.04, \"pitch\": 5.19, \"offset\": 0.705, \"gain_db\": -23.8, \"lowpass_hz\": 2997}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.002, \"dur\": 0.04, \"pitch\": 7.15, \"offset\": 0.729, \"gain_db\": -25.3, \"lowpass_hz\": 3717}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.003, \"dur\": 0.04, \"pitch\": 5.0, \"offset\": 0.786, \"gain_db\": -27.4, \"lowpass_hz\": 3465}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.002, \"dur\": 0.04, \"pitch\": 7.57, \"offset\": 0.815, \"gain_db\": -27.7, \"lowpass_hz\": 3050}, {\"src\": \"UI/back_002.ogg\", \"start\": 0.003, \"dur\": 0.04, \"pitch\": 6.6, \"offset\": 0.849, \"gain_db\": -28.7, \"lowpass_hz\": 3660}], \"tail_s\": 0.25, \"tail_mix\": 0.12, \"fade_out\": 0.12}"
+    },
+    {
+      "file": "sfx_voice_zombie_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/zombie_hit/zombie-24.wav",
+          "start": 0.01,
+          "dur": 0.24
+        }
+      ],
+      "why": "zombie-24, the shortest of the numbered zombie set: a choked grunt."
+    },
+    {
+      "file": "sfx_voice_zombie_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/zombie_hit/zombie-11.wav",
+          "start": 0.02,
+          "dur": 0.32
+        }
+      ],
+      "why": "zombie-11: a rasp."
+    },
+    {
+      "file": "sfx_voice_zombie_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/zombie_hit/zombie-5.wav",
+          "start": 0.04,
+          "dur": 0.3
+        }
+      ],
+      "why": "zombie-5: a gurgle."
+    },
+    {
+      "file": "sfx_voice_zombie_hit_d.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/zombie_hit/zombie-13.wav",
+          "start": 0.04,
+          "dur": 0.32
+        }
+      ],
+      "why": "zombie-13: darker."
+    },
+    {
+      "file": "sfx_voice_zombie_death.ogg",
+      "role": "voice-death",
+      "target": -20,
+      "layers": [
+        {
+          "src": "monsters/zombie_hit/Zombie Groan Pitched Down (6).wav",
+          "start": 0.0,
+          "dur": 0.8
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: the zombie's death 'quieter and less emphatic': 4 dB quieter, a 40 ms swell instead of its hard start, the edge above 2.5 kHz rolled off and 0.2 s shorter. Before: {\"role\": \"voice-death\", \"target\": -16, \"layers\": [{\"src\": \"monsters/zombie_hit/Zombie Groan Pitched Down (6).wav\", \"start\": 0.0, \"dur\": 0.99}]}",
+      "lowpass_hz": 2500,
+      "fade_in": 0.04
+    },
+    {
+      "file": "sfx_voice_gargoyle_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/death_sound/Enemy_Walker_Rock_Grunts_01.wav",
+          "start": 0.06,
+          "dur": 0.32
+        }
+      ],
+      "why": "'Enemy_Walker_Rock_Grunts': a rock creature's grunt - stone and voice in one."
+    },
+    {
+      "file": "sfx_voice_gargoyle_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/death_sound/Enemy_Walker_Rock_Grunts_02.wav",
+          "start": 0.0,
+          "dur": 0.32
+        }
+      ],
+      "why": "The second rock grunt."
+    },
+    {
+      "file": "sfx_voice_gargoyle_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/death_sound/0014_monster_elemental_earth_vocal_b.wav",
+          "start": 0.1,
+          "dur": 0.32
+        }
+      ],
+      "why": "An earth elemental's vocal from the 0014 'monster' pack."
+    },
+    {
+      "file": "sfx_voice_gargoyle_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "monsters/death_sound/RLK_029_ShatterskinGargoyle_Death.wav",
+          "start": 0.06,
+          "dur": 1.12
+        }
+      ],
+      "why": "Named 'Shatterskin Gargoyle Death' - the stone cracking."
+    },
+    {
+      "file": "sfx_voice_witch_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/death_sound/witch.wav",
+          "start": 0.01,
+          "dur": 0.3
+        }
+      ],
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Witch hit: the new hit_b and the old hit_a and hit_b, taking turns' - approved, locked. Her hit a before the night, restored: witch.wav 0.01 s +0.30. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/witch.wav\", \"start\": 0.01, \"dur\": 0.3}]}"
+    },
+    {
+      "file": "sfx_voice_witch_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/death_sound/witch.wav",
+          "start": 0.01,
+          "dur": 0.26,
+          "pitch": 2
+        }
+      ],
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): approved, locked. Her hit b before the night, restored: witch.wav 0.01 s +0.26, two semitones up. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/witch.wav\", \"start\": 0.01, \"dur\": 0.26, \"pitch\": 2}]}"
+    },
+    {
+      "file": "sfx_voice_witch_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/witch/death.wav",
+          "start": 0.4,
+          "dur": 0.28,
+          "pitch": 1,
+          "fade_out": 0.06
+        }
+      ],
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): approved, locked: the night's new hit b, now her third. 2026-10-11, the designer: 'from the delivered death a new death and a new hit (variants)'. NovejsiZvuk/monstrum/witch/death.wav measured: a breath 0-0.19 s, her scream from 0.19 s (peak 0.24), a brighter wail 0.55-1.45 s (centroid 3.5-4.3 kHz), dying away by 1.9 s. Hit b: 0.40 s +0.28, +1 semitone. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/witch.wav\", \"start\": 0.06, \"dur\": 0.3, \"pitch\": -2}]}"
+    },
+    {
+      "file": "sfx_voice_witch_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/witch/death.wav",
+          "start": 0.17,
+          "dur": 1.45,
+          "pitch": -2
+        }
+      ],
+      "tail_s": 0.35,
+      "tail_mix": 0.2,
+      "fade_out": 0.3,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Witch: death (the low version)' - approved, locked. 2026-10-11, the designer: 'from the delivered death a new death and a new hit (variants)'. NovejsiZvuk/monstrum/witch/death.wav measured: a breath 0-0.19 s, her scream from 0.19 s (peak 0.24), a brighter wail 0.55-1.45 s (centroid 3.5-4.3 kHz), dying away by 1.9 s. Lower: two semitones down with a little room. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-death\", \"target\": -16, \"layers\": [{\"src\": \"monsters/death_sound/witch.wav\", \"start\": 0.01, \"dur\": 1.2}]}"
+    },
+    {
+      "file": "sfx_voice_banshee_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/banshee/VO_RLK_957_Female_Banshee_Death_01.wav",
+          "start": 0.24,
+          "dur": 0.3,
+          "pitch": -2,
+          "fade_out": 0.06
+        }
+      ],
+      "lowpass_hz": 6000,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Banshee: the new death is good, but a little darker; the hit the same'. Hit a: 0.24 s +0.30, -2 semitones (two deeper than the night's), above 6 kHz rolled off. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/basnheee/MR - Banshee Damage VO 07.wav\", \"start\": 0.08, \"dur\": 0.32}]}"
+    },
+    {
+      "file": "sfx_voice_banshee_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/banshee/VO_RLK_957_Female_Banshee_Death_01.wav",
+          "start": 0.62,
+          "dur": 0.28,
+          "pitch": -1,
+          "fade_out": 0.06
+        }
+      ],
+      "lowpass_hz": 6000,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Banshee: the new death is good, but a little darker; the hit the same'. Hit b: 0.62 s +0.28, -1 semitones (two deeper than the night's), above 6 kHz rolled off. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/basnheee/MR - Banshee Damage VO 07.wav\", \"start\": 0.45, \"dur\": 0.3, \"pitch\": -2}]}"
+    },
+    {
+      "file": "sfx_voice_banshee_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/banshee/VO_RLK_957_Female_Banshee_Death_01.wav",
+          "start": 1.3,
+          "dur": 0.27,
+          "pitch": -3,
+          "fade_out": 0.06
+        }
+      ],
+      "lowpass_hz": 6000,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Banshee: the new death is good, but a little darker; the hit the same'. Hit c: 1.30 s +0.27, -3 semitones (two deeper than the night's), above 6 kHz rolled off. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/banshee.wav\", \"start\": 0.38, \"dur\": 0.3}]}"
+    },
+    {
+      "file": "sfx_voice_banshee_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/banshee/VO_RLK_957_Female_Banshee_Death_01.wav",
+          "start": 0.22,
+          "dur": 0.65,
+          "pitch": -2,
+          "fade_out": 0.25
+        }
+      ],
+      "tail_s": 0.25,
+      "tail_mix": 0.25,
+      "lowpass_hz": 6000,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Banshee: death a good direction - a little shorter and fine-tuned'. Round 2's wail two down, 0.65 s of it (was 0.85) faded out a little earlier, the same room - the voice unchanged, so her approved hits still match it. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-death\", \"target\": -16, \"layers\": [{\"src\": \"monsters/death_sound/banshee.wav\", \"start\": 0.03, \"dur\": 1.2}]}"
+    },
+    {
+      "file": "sfx_spell_golem_swing.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "monsters/attack/0014_monster_giant_attack_a.wav",
+          "start": 0.0,
+          "dur": 0.6
+        }
+      ],
+      "fade_out": 0.12,
+      "why": "2026-10-08, Bone Golem, chosen by measurement (not listened to - the designer picks by ear; candidates in the preview). Bone Golem 1 (Bone Maul), as he swings: '0014_monster_giant_attack_a', a giant's heavy attack - a low swoosh with a grunt (peak 0.14 s, its body round 70 Hz). Unused by anyone; from the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_golem_maul.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/Punch Thud 7.wav",
+          "start": 0.26,
+          "dur": 0.5
+        },
+        {
+          "src": "heroes/spells/Earthquake 3 - Big.wav",
+          "start": 3.4,
+          "dur": 0.35,
+          "pitch": -2,
+          "gain_db": -3,
+          "fade_out": 0.1
+        },
+        {
+          "src": "heroes/spells/MagicPack2_Earth_MeteorShower003.wav",
+          "start": 19.56,
+          "dur": 0.3,
+          "gain_db": -8,
+          "fade_out": 0.1
+        },
+        {
+          "src": "monsters/death_sound/Bovine_Skeleton_Death.wav",
+          "start": 0.1,
+          "dur": 0.3,
+          "offset": 0.01,
+          "gain_db": -9
+        }
+      ],
+      "why": "2026-10-11, the designer: 'Spell 1: a stone sound on the impact (keep the wind-up and the impact effect)'. The fist's thud as before, a breaking-rock transient of Earthquake 3 - Big (3.40 s, measured as an onset of +11 dB) two semitones down and a falling stone of MagicPack2_Earth_MeteorShower003 (19.56 s) under it, the bone crack quieter. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -15, \"layers\": [{\"src\": \"heroes/Fist_sounds/Fist_impacts/Punch Thud 7.wav\", \"start\": 0.26, \"dur\": 0.5}, {\"src\": \"monsters/death_sound/Bovine_Skeleton_Death.wav\", \"start\": 0.1, \"dur\": 0.3, \"offset\": 0.01, \"gain_db\": -7}], \"fade_out\": 0.1}"
+    },
+    {
+      "file": "sfx_spell_golem_roar.ogg",
+      "role": "cry",
+      "target": -16,
+      "layers": [
+        {
+          "src": "monsters/universal/mixkit-giant-monster-roar-1972.wav",
+          "start": 0.41,
+          "dur": 1.17
+        }
+      ],
+      "fade_in": 0.03,
+      "why": "2026-10-11, the designer: 'Spell 2: move the sound about 0.33 s earlier (the breath before the roar)'. The take starts the sound, so it starts 0.33 s further into the file: the roar from 0.41 s (was 0.08), the breath before it mostly cut, a 30 ms fade in. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"cry\", \"target\": -16, \"layers\": [{\"src\": \"monsters/universal/mixkit-giant-monster-roar-1972.wav\", \"start\": 0.08, \"dur\": 1.5}], \"fade_in\": 0.03, \"fade_out\": 0.25}"
+    },
+    {
+      "file": "sfx_spell_golem_charge.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/rumble.flac",
+          "start": 0.0,
+          "dur": 0.85
+        }
+      ],
+      "fade_out": 0.2,
+      "why": "2026-10-08, Bone Golem, chosen by measurement (not listened to - the designer picks by ear; candidates in the preview). Bone Golem 3 (Grave Quake), as he crouches and gathers: 'rumble.flac', a low rumble (63 Hz, peak 0.2 s) - the earth answering. Unused by anyone; from the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_golem_quake.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/thunder_mountainous_big_crack_02.wav",
+          "start": 0.05,
+          "dur": 0.75
+        },
+        {
+          "src": "monsters/death_sound/Bovine_Skeleton_Death.wav",
+          "start": 0.1,
+          "dur": 0.35,
+          "offset": 0.02,
+          "gain_db": -9
+        }
+      ],
+      "why": "2026-10-11, the designer: 'Spell 3: the pistol / cannon sound away, keep only the second impact sound and the effect'. The first layer was GS cannonball impact 005 - out; the thunder's big crack (the second) and the bone crack stay. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -15, \"layers\": [{\"src\": \"heroes/gun/GS cannonball impact 005.wav\", \"start\": 0.0, \"dur\": 0.75}, {\"src\": \"heroes/spells/thunder_mountainous_big_crack_02.wav\", \"start\": 0.05, \"dur\": 0.75, \"gain_db\": -5, \"lowpass_hz\": 2500}, {\"src\": \"monsters/death_sound/Bovine_Skeleton_Death.wav\", \"start\": 0.1, \"dur\": 0.35, \"offset\": 0.02, \"gain_db\": -9}], \"fade_out\": 0.25}"
+    },
+    {
+      "file": "sfx_voice_bonegolem_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/deathgolem/death.wav",
+          "start": 1.475,
+          "dur": 0.27,
+          "pitch": -3,
+          "fade_out": 0.08
+        },
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/Punch Thud 7.wav",
+          "start": 0.26,
+          "dur": 0.2,
+          "pitch": -2,
+          "gain_db": -6
+        }
+      ],
+      "why": "2026-10-11, the designer: 'the hit from the stone part of the death, edited so it is not recognisable'. The stone tail of NovejsiZvuk/monstrum/deathgolem/death.wav (1.40-2.6 s, crackling, high crest) - each hit a different window of it at another pitch, over a low thud so it lands as a blow. a: 1.475 s +0.27, three semitones down. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/giant1.wav\", \"start\": 0.04, \"dur\": 0.27, \"pitch\": -3}, {\"src\": \"monsters/death_sound/Bovine_Skeleton_Death.wav\", \"start\": 0.12, \"dur\": 0.16, \"offset\": 0.02, \"gain_db\": -8}], \"lowpass_hz\": 4000}"
+    },
+    {
+      "file": "sfx_voice_bonegolem_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/deathgolem/death.wav",
+          "start": 1.775,
+          "dur": 0.25,
+          "pitch": -5,
+          "fade_out": 0.08
+        },
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/Punch Thud 6.wav",
+          "start": 0.0,
+          "dur": 0.2,
+          "pitch": -1,
+          "gain_db": -7
+        }
+      ],
+      "why": "2026-10-11, the designer: 'the hit from the stone part of the death, edited so it is not recognisable'. The stone tail of NovejsiZvuk/monstrum/deathgolem/death.wav (1.40-2.6 s, crackling, high crest) - each hit a different window of it at another pitch, over a low thud so it lands as a blow. b: 1.775 s +0.25, five semitones down. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/giant2.wav\", \"start\": 0.0, \"dur\": 0.27, \"pitch\": -3}, {\"src\": \"monsters/death_sound/Bovine_Skeleton_Death.wav\", \"start\": 0.3, \"dur\": 0.16, \"offset\": 0.03, \"gain_db\": -8}], \"lowpass_hz\": 4000}"
+    },
+    {
+      "file": "sfx_voice_bonegolem_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/deathgolem/death.wav",
+          "start": 1.9,
+          "dur": 0.3,
+          "pitch": -1,
+          "fade_out": 0.08
+        },
+        {
+          "src": "heroes/Fist_sounds/Fist_impacts/Punch Thud 7.wav",
+          "start": 0.26,
+          "dur": 0.2,
+          "pitch": -4,
+          "gain_db": -7
+        }
+      ],
+      "drive_db": 6,
+      "why": "2026-10-11, the designer: 'the hit from the stone part of the death, edited so it is not recognisable'. The stone tail of NovejsiZvuk/monstrum/deathgolem/death.wav (1.40-2.6 s, crackling, high crest) - each hit a different window of it at another pitch, over a low thud so it lands as a blow. c: 1.90 s +0.30, a semitone down, lightly saturated. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/giant3.wav\", \"start\": 0.02, \"dur\": 0.24, \"pitch\": -5}, {\"src\": \"monsters/death_sound/Bovine_Skeleton_Death.wav\", \"start\": 0.48, \"dur\": 0.16, \"offset\": 0.02, \"gain_db\": -8}], \"lowpass_hz\": 4000}"
+    },
+    {
+      "file": "sfx_voice_bonegolem_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/deathgolem/death.wav",
+          "start": 0.04,
+          "dur": 0.7,
+          "pitch": -3,
+          "fade_out": 0.15
+        },
+        {
+          "src": "NovejsiZvuk/monstrum/deathgolem/death.wav",
+          "start": 1.45,
+          "dur": 0.95,
+          "pitch": -2,
+          "offset": 0.68,
+          "fade_in": 0.04
+        },
+        {
+          "src": "heroes/spells/rumble.flac",
+          "start": 0.0,
+          "dur": 0.85,
+          "offset": 0.55,
+          "gain_db": -9
+        }
+      ],
+      "fade_out": 0.25,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Bone golem: death B' - approved, locked. 2026-10-11, the designer: 'death from the delivered file, edited - not 1:1, shorter if you like, its ending with the stone kept'. NovejsiZvuk/monstrum/deathgolem/death.wav measured (never listened to): a grinding roar 0.05-1.40 s (centroid 1.1-1.9 kHz), then 1.40-2.6 s a crackling tail of high crest - stones crumbling - at a higher centroid (2-2.7 kHz). B: shorter and deeper - the roar's first 0.7 s three semitones down, the stones two down, the earth's rumble under them. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-death\", \"target\": -16, \"layers\": [{\"src\": \"monsters/death_sound/Bovine_Skeleton_Death.wav\", \"start\": 0.04, \"dur\": 1.2}, {\"src\": \"monsters/death_sound/giant2.wav\", \"start\": 0.0, \"dur\": 0.55, \"pitch\": -5, \"gain_db\": -4}, {\"src\": \"heroes/spells/rumble.flac\", \"start\": 0.0, \"dur\": 0.85, \"offset\": 0.3, \"gain_db\": -6}], \"fade_out\": 0.3}"
+    },
+    {
+      "file": "sfx_voice_gravedigger_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/death_sound/gravediggerv2.wav",
+          "start": 0.02,
+          "dur": 0.7,
+          "pitch": 0
+        }
+      ],
+      "fade_out": 0.22,
+      "why": "2026-10-11, the designer: 'the hit longer (the animation is longer)'. His hit take is 1.3 s; the hits were 0.24-0.28 s of gravediggerv2.wav, whose voice runs on to about 1.0 s (-22 dB at 0.75). Now 0.6-0.7 s of it, faded out. Hit a: +0.70 s. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/gravediggerv2.wav\", \"start\": 0.02, \"dur\": 0.28}]}"
+    },
+    {
+      "file": "sfx_voice_gravedigger_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/death_sound/gravediggerv2.wav",
+          "start": 0.02,
+          "dur": 0.62,
+          "pitch": -2
+        }
+      ],
+      "fade_out": 0.22,
+      "why": "2026-10-11, the designer: 'the hit longer (the animation is longer)'. His hit take is 1.3 s; the hits were 0.24-0.28 s of gravediggerv2.wav, whose voice runs on to about 1.0 s (-22 dB at 0.75). Now 0.6-0.7 s of it, faded out. Hit b: +0.62 s, -2 semitones. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/gravediggerv2.wav\", \"start\": 0.02, \"dur\": 0.28, \"pitch\": -2}]}"
+    },
+    {
+      "file": "sfx_voice_gravedigger_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "monsters/death_sound/gravediggerv2.wav",
+          "start": 0.02,
+          "dur": 0.66,
+          "pitch": 1
+        }
+      ],
+      "fade_out": 0.22,
+      "why": "2026-10-11, the designer: 'the hit longer (the animation is longer)'. His hit take is 1.3 s; the hits were 0.24-0.28 s of gravediggerv2.wav, whose voice runs on to about 1.0 s (-22 dB at 0.75). Now 0.6-0.7 s of it, faded out. Hit c: +0.66 s, +1 semitones. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/gravediggerv2.wav\", \"start\": 0.02, \"dur\": 0.24, \"pitch\": 1}]}"
+    },
+    {
+      "file": "sfx_voice_gravedigger_death.ogg",
+      "role": "voice-death",
+      "target": -16,
+      "layers": [
+        {
+          "src": "monsters/death_sound/gravediggerv2.wav",
+          "start": 0.02,
+          "dur": 0.85,
+          "pitch": -3
+        }
+      ],
+      "why": "2026-10-08, after the designer listened: the grave digger's death in the voice of his hits: the gravediggerv2 take's first 0.85 s (a and b use its first 0.28 s; it goes on falling to about 220 Hz) three semitones down, slower, with a tail. Before: {\"role\": \"voice-death\", \"target\": -16, \"layers\": [{\"src\": \"monsters/death_sound/gravedigger.wav\", \"start\": 0.5, \"dur\": 0.64}]}",
+      "tail_s": 0.2,
+      "tail_mix": 0.25
+    },
+    {
+      "file": "sfx_voice_deathknight_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/deathknight/VO_ETC_523_Male_HumanUndead_Death_01.wav",
+          "start": 0.9,
+          "dur": 0.22,
+          "pitch": -4,
+          "fade_out": 0.06
+        }
+      ],
+      "tail_s": 0.12,
+      "tail_mix": 0.18,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Death knight: death and the other hits like hit_c (less human)'. Hit c is the end of his new file's cry (0.84 s on), three down - its breath dying away, not the shout. Hit a: the same dying end from 0.90 s, four down. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/universal/Demon_27.wav\", \"start\": 0.04, \"dur\": 0.4}, {\"src\": \"monsters/death_sound/giant5.wav\", \"start\": 0.03, \"dur\": 0.36, \"pitch\": -2, \"gain_db\": -4}, {\"src\": \"monsters/death_sound/Monster1_Breathing3.wav\", \"start\": 0.1, \"dur\": 0.18, \"offset\": 0.26, \"gain_db\": -10}], \"lowpass_hz\": 3200}"
+    },
+    {
+      "file": "sfx_voice_deathknight_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/deathknight/VO_ETC_523_Male_HumanUndead_Death_01.wav",
+          "start": 0.79,
+          "dur": 0.24,
+          "pitch": -3,
+          "fade_out": 0.06
+        }
+      ],
+      "tail_s": 0.12,
+      "tail_mix": 0.18,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Death knight: death and the other hits like hit_c (less human)'. Hit c is the end of his new file's cry (0.84 s on), three down - its breath dying away, not the shout. Hit b: from 0.79 s, just before hit c's, three down (no filter - 'less muffled', round 1). From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/universal/Demon_24.wav\", \"start\": 0.1, \"dur\": 0.36}, {\"src\": \"monsters/death_sound/giant4.wav\", \"start\": 0.04, \"dur\": 0.34, \"pitch\": -2, \"gain_db\": -5}, {\"src\": \"monsters/death_sound/Monster1_Breathing3.wav\", \"start\": 0.3, \"dur\": 0.16, \"offset\": 0.28, \"gain_db\": -10}], \"lowpass_hz\": 3200}"
+    },
+    {
+      "file": "sfx_voice_deathknight_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/deathknight/VO_ETC_523_Male_HumanUndead_Death_01.wav",
+          "start": 0.84,
+          "dur": 0.24,
+          "pitch": -3,
+          "fade_out": 0.06
+        }
+      ],
+      "tail_s": 0.12,
+      "tail_mix": 0.18,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Death knight: hit and death in the deep version (the alternative)'. Hit c: 0.84 s +0.24, -3 semitones (two deeper than the night's), a little of the death's room. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/universal/Demon_13.wav\", \"start\": 0.04, \"dur\": 0.4}, {\"src\": \"monsters/death_sound/Monster9_Death10.wav\", \"start\": 0.05, \"dur\": 0.4, \"pitch\": -2, \"gain_db\": -4}], \"lowpass_hz\": 3200}"
+    },
+    {
+      "file": "sfx_voice_deathknight_death.ogg",
+      "role": "voice-death",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/deathknight/VO_ETC_523_Male_HumanUndead_Death_01.wav",
+          "start": 0.78,
+          "dur": 0.32,
+          "pitch": -3,
+          "stretch": 1.6,
+          "fade_out": 0.15
+        }
+      ],
+      "tail_s": 0.4,
+      "tail_mix": 0.2,
+      "fade_out": 0.3,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Death knight: death and the other hits like hit_c (less human)'. Hit c is the end of his new file's cry (0.84 s on), three down - its breath dying away, not the shout. Death: that end from 0.78 s, three down and drawn out 1.6x at the same pitch - a groan, not a cry - room behind; his new file alone (round 1's ruling). At his hits' level. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. Before: {\"role\": \"voice-death\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/deathKnight.wav\", \"start\": 1.35, \"dur\": 1.28, \"pitch\": 7}, {\"src\": \"monsters/death_sound/Monster9_Death10.wav\", \"start\": 0.05, \"dur\": 0.9, \"pitch\": 4, \"offset\": 0.1, \"gain_db\": -9}, {\"src\": \"monsters/death_sound/Monster1_Breathing3.wav\", \"start\": 0.1, \"dur\": 0.6, \"pitch\": 5, \"offset\": 0.85, \"gain_db\": -8}], \"lowpass_hz\": 3200, \"highpass_hz\": 300, \"tail_s\": 0.6, \"tail_mix\": 0.3}"
+    },
+    {
+      "file": "sfx_spell_lich_bolt.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_CastShort_Push14.wav",
+          "start": 0.1,
+          "dur": 0.7,
+          "pitch": -6
+        },
+        {
+          "src": "monsters/universal/Demon_05.wav",
+          "start": 0.0,
+          "dur": 0.6,
+          "pitch": -4,
+          "gain_db": -10
+        }
+      ],
+      "lowpass_hz": 4000,
+      "why": "2026-10-11, the designer: 'Spell 1: darker sounds (proposals)'. Chosen (A): the push six semitones down (was three), a demon's breath deep under it, rolled off above 4 kHz. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"cast\", \"target\": -17, \"layers\": [{\"src\": \"heroes/spells/Magic_Spells_CastShort_Push14.wav\", \"start\": 0.1, \"dur\": 0.7, \"pitch\": -3}], \"fade_out\": 0.15}"
+    },
+    {
+      "file": "sfx_spell_lich_bolt_hit.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic Smite.wav",
+          "start": 0.85,
+          "dur": 0.55,
+          "pitch": -3,
+          "fade_out": 0.2
+        }
+      ],
+      "lowpass_hz": 3500,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Lich: the hit alternative soul has two tones - split them, the first as the spell starts, the second as it lands; where the cast is already approved and its own (not a stand-in or a copy), give the impact only the second part: a spell that lands once makes one sound'. The soul alternative was Life Tap's draw (the first tone) over Magic Smite's blow (the second). His spell 1 cast is approved and his own (round 1), so the landing is the blow alone: Magic Smite from 0.85 s, three down. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"impact\", \"target\": -15, \"layers\": [{\"src\": \"heroes/spells/Magic_Spells_Impact_Creation20.wav\", \"start\": 0.03, \"dur\": 0.5, \"pitch\": -6, \"lowpass_hz\": 4000}], \"fade_out\": 0.15}"
+    },
+    {
+      "file": "sfx_spell_lich_nova.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Spells_CastLong_Combo_Dark02.wav",
+          "start": 0.15,
+          "dur": 1.0,
+          "pitch": -4,
+          "fade_in": 0.05,
+          "fade_out": 0.3
+        },
+        {
+          "src": "heroes/spells/curse.ogg",
+          "start": 0.4,
+          "dur": 0.9,
+          "pitch": -5,
+          "gain_db": -6,
+          "fade_out": 0.3
+        }
+      ],
+      "lowpass_hz": 3500,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Lich: redo the rest of the spells (all but spell 1's cast) - he is a dark mage'. Spell 2's cast (the bone hands): a long dark combo cast from its loudest four down, the curse's drone under it. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_lich_raise.ogg",
+      "role": "cry",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic_Transformation03.wav",
+          "start": 0.2,
+          "dur": 1.6,
+          "pitch": -6,
+          "fade_out": 0.4
+        },
+        {
+          "src": "heroes/spells/Magic_Spells_CastLong_Combo_Dark02.wav",
+          "start": 0.8,
+          "dur": 1.2,
+          "pitch": -6,
+          "offset": 0.3,
+          "gain_db": -6,
+          "fade_out": 0.4
+        }
+      ],
+      "lowpass_hz": 3000,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Lich: redo the rest of the spells (all but spell 1's cast) - he is a dark mage'. Spell 3's cast (his raising): the transformation six down with the dark combo's middle under it - the ghost's moan is gone. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_lich_rise.ogg",
+      "role": "effect",
+      "target": -19,
+      "layers": [
+        {
+          "src": "heroes/spells/Magic Smite.wav",
+          "start": 0.85,
+          "dur": 0.6,
+          "pitch": -6,
+          "fade_out": 0.2
+        },
+        {
+          "src": "heroes/spells/Magic_Transformation03.wav",
+          "start": 0.5,
+          "dur": 0.9,
+          "pitch": -7,
+          "offset": 0.1,
+          "gain_db": -6,
+          "fade_out": 0.4
+        }
+      ],
+      "lowpass_hz": 3500,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Lich: redo the rest of the spells (all but spell 1's cast) - he is a dark mage'. A raised one rising (the black column bursting from the ground): Magic Smite's dark blow six down and the transformation's swell seven down after it - it was a creation impact. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_voice_lich_hit_a.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/lich/dead/VO_RLK_867_Male_Vrykul_Death_01.wav",
+          "start": 0.1,
+          "dur": 0.24,
+          "pitch": -5,
+          "fade_out": 0.06
+        },
+        {
+          "src": "monsters/universal/Demon_29.wav",
+          "start": 0.35,
+          "dur": 0.24,
+          "pitch": -3,
+          "gain_db": -4,
+          "fade_out": 0.08
+        }
+      ],
+      "lowpass_hz": 3500,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Lich: death a darker, more monster voice; the hits after it'. His new file five semitones down, a demon's deep growl (Demon_29) and a roar under it, rolled off above 3.5 kHz: hit a: 0.10 s +0.24 five down, Demon_29 at 0.35 s under it. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/0014_monster_ghost_vocal_b.wav\", \"start\": 0.05, \"dur\": 0.27, \"pitch\": -2}], \"fade_out\": 0.08}"
+    },
+    {
+      "file": "sfx_voice_lich_hit_b.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/lich/dead/VO_RLK_867_Male_Vrykul_Death_01.wav",
+          "start": 0.45,
+          "dur": 0.24,
+          "pitch": -5,
+          "fade_out": 0.06
+        },
+        {
+          "src": "monsters/universal/Demon_29.wav",
+          "start": 0.55,
+          "dur": 0.24,
+          "pitch": -3,
+          "gain_db": -4,
+          "fade_out": 0.08
+        }
+      ],
+      "lowpass_hz": 3500,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Lich: death a darker, more monster voice; the hits after it'. His new file five semitones down, a demon's deep growl (Demon_29) and a roar under it, rolled off above 3.5 kHz: hit b: 0.45 s +0.24 five down, Demon_29 at 0.55 s under it. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/REV_351_D.wav\", \"start\": 0.02, \"dur\": 0.24, \"pitch\": -5}], \"fade_out\": 0.08, \"lowpass_hz\": 5000}"
+    },
+    {
+      "file": "sfx_voice_lich_hit_c.ogg",
+      "role": "voice-hit",
+      "target": -19,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/lich/dead/VO_RLK_867_Male_Vrykul_Death_01.wav",
+          "start": 0.95,
+          "dur": 0.23,
+          "pitch": -5,
+          "fade_out": 0.06
+        },
+        {
+          "src": "monsters/universal/Demon_29.wav",
+          "start": 0.75,
+          "dur": 0.24,
+          "pitch": -3,
+          "gain_db": -4,
+          "fade_out": 0.08
+        }
+      ],
+      "lowpass_hz": 3500,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Lich: death a darker, more monster voice; the hits after it'. His new file five semitones down, a demon's deep growl (Demon_29) and a roar under it, rolled off above 3.5 kHz: hit c: 0.95 s +0.23 five down, Demon_29 at 0.75 s under it. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"voice-hit\", \"target\": -19, \"layers\": [{\"src\": \"monsters/death_sound/SCH_181_D.wav\", \"start\": 0.08, \"dur\": 0.24, \"pitch\": -5}], \"fade_out\": 0.08, \"lowpass_hz\": 5000}"
+    },
+    {
+      "file": "sfx_voice_lich_death.ogg",
+      "role": "voice-death",
+      "target": -17,
+      "layers": [
+        {
+          "src": "NovejsiZvuk/monstrum/lich/dead/VO_RLK_867_Male_Vrykul_Death_01.wav",
+          "start": 0.45,
+          "dur": 0.62,
+          "pitch": -5,
+          "fade_out": 0.2
+        },
+        {
+          "src": "monsters/universal/Demon_29.wav",
+          "start": 0.3,
+          "dur": 0.62,
+          "pitch": -3,
+          "gain_db": -4,
+          "fade_out": 0.2
+        },
+        {
+          "src": "monsters/death_sound/Monster9_Death10.wav",
+          "start": 0.3,
+          "dur": 0.55,
+          "pitch": -6,
+          "gain_db": -7,
+          "fade_out": 0.2
+        }
+      ],
+      "fade_in": 0.02,
+      "tail_s": 0.2,
+      "tail_mix": 0.25,
+      "fade_out": 0.25,
+      "lowpass_hz": 3500,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Lich: death a darker, more monster voice; the hits after it'. His new file five semitones down, a demon's deep growl (Demon_29) and a roar under it, rolled off above 3.5 kHz: the death. From the designer's new sources (Zvuk_hra/NovejsiZvuk, 2026-10-10), no licence or readme: licence not verified. From the designer's sound folder, which came with no licence or readme: licence not verified. Before: {\"role\": \"voice-death\", \"target\": -17, \"layers\": [{\"src\": \"monsters/death_sound/REV_352_D.wav\", \"start\": 0.42, \"dur\": 0.98, \"pitch\": -3}, {\"src\": \"monsters/death_sound/0014_monster_ghost_vocal_b.wav\", \"start\": 0.1, \"dur\": 0.9, \"pitch\": -5, \"offset\": 0.05, \"gain_db\": -8}], \"fade_out\": 0.35}"
+    },
+    {
+      "file": "sfx_spell_witch_volley.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/spells/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav",
+          "start": 0.0,
+          "dur": 0.34,
+          "fade_out": 0.08
+        },
+        {
+          "src": "heroes/spells/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav",
+          "start": 0.0,
+          "dur": 0.34,
+          "pitch": 1,
+          "offset": 0.15,
+          "fade_out": 0.08
+        },
+        {
+          "src": "heroes/spells/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav",
+          "start": 0.0,
+          "dur": 0.4,
+          "pitch": -1,
+          "offset": 0.3,
+          "fade_out": 0.12
+        }
+      ],
+      "why": "2026-10-11, the designer: 'Spell 2: the aeroplane sound away - your own, or spell 1's sound three times quickly'. Spell 1's cast (MAGEvil Dark Energy Attack) three times, 0.15 s apart, each its first 0.34 s, the second a semitone up and the third one down - three skulls leaving. Replaces dark_portal_wind_effect_04 (the 'aeroplane'). From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_witch_spin.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/warrior_sounds/sword_swing/WHOOSH PASS SF LOW.wav",
+          "start": 0.55,
+          "dur": 0.75,
+          "pitch": -2,
+          "fade_in": 0.05,
+          "fade_out": 0.2
+        },
+        {
+          "src": "heroes/warrior_sounds/sword_swing/WHOOSH PASS SF LOW.wav",
+          "start": 0.6,
+          "dur": 0.6,
+          "pitch": -1,
+          "offset": 0.45,
+          "fade_out": 0.2
+        },
+        {
+          "src": "heroes/universal_hit/WHOOSH AIR Steady Smooth_02.wav",
+          "start": 0.3,
+          "dur": 0.6,
+          "pitch": -5,
+          "offset": 0.75,
+          "gain_db": -3,
+          "fade_out": 0.2
+        }
+      ],
+      "lowpass_hz": 2500,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Witch spell 3 cast: the idea fits, but instead of the watery sound a dark shwoom, like wind, only darker'. WHOOSH PASS SF LOW (its rush, 0.55 s on, centroid 2-5 kHz falling) two and then one semitone down, the second sooner - the spin quickening - and a steady air whoosh five down at the end; all of it under 2.5 kHz. The swirl and the crackle (the 'water') are gone. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_witch_blast.ogg",
+      "role": "impact",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav",
+          "start": 1.1,
+          "dur": 0.75,
+          "pitch": -5,
+          "fade_out": 0.25
+        },
+        {
+          "src": "heroes/spells/Magic_Spells_Impact_Creation20.wav",
+          "start": 0.05,
+          "dur": 0.6,
+          "pitch": -9,
+          "gain_db": -4,
+          "fade_out": 0.2
+        },
+        {
+          "src": "heroes/spells/curse.ogg",
+          "start": 0.5,
+          "dur": 0.7,
+          "pitch": -3,
+          "gain_db": -6,
+          "fade_out": 0.3
+        }
+      ],
+      "lowpass_hz": 3000,
+      "why": "2026-10-11, round 2 (the designer's picks from the night's preview): 'Witch spell 3 impact sounds like a cannon: not physical, a dark magic impact, darker'. No explosion or punch in it now: the dark energy attack's second burst (1.10 s, its loudest) five semitones down, a creation impact nine down under it and the curse's drone three down - rolled off above 3 kHz. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_banshee_bolt_hit.ogg",
+      "role": "impact",
+      "target": -16,
+      "layers": [
+        {
+          "src": "monsters/universal/shade5.wav",
+          "start": 0.08,
+          "dur": 0.5,
+          "fade_out": 0.12
+        },
+        {
+          "src": "heroes/spells/coldsnap.wav",
+          "start": 0.0,
+          "dur": 0.35,
+          "gain_db": -9
+        }
+      ],
+      "why": "2026-10-11, the designer: 'the banshee's spells sound other than the witch's'. Her own, from the folder's ghost sounds (the shade set, the ghost vocals, the cold): spell 1's landing (was the witch's hex hit): a shade's rush and a breath of cold. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_banshee_wave_hit.ogg",
+      "role": "impact",
+      "target": -16,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/WHOOSH AIR Steady Smooth_02.wav",
+          "start": 0.5,
+          "dur": 0.18,
+          "pitch": -1,
+          "fade_in": 0.01,
+          "fade_out": 0.08
+        },
+        {
+          "src": "heroes/universal_hit/WHOOSH AIR Steady Smooth_02.wav",
+          "start": 0.5,
+          "dur": 0.18,
+          "pitch": -3,
+          "offset": 0.09,
+          "fade_out": 0.08
+        },
+        {
+          "src": "heroes/universal_hit/WHOOSH AIR Steady Smooth_02.wav",
+          "start": 0.5,
+          "dur": 0.18,
+          "pitch": 1,
+          "offset": 0.18,
+          "gain_db": -1,
+          "fade_out": 0.08
+        },
+        {
+          "src": "heroes/universal_hit/WHOOSH AIR Steady Smooth_02.wav",
+          "start": 0.5,
+          "dur": 0.3,
+          "pitch": -4,
+          "offset": 0.27,
+          "gain_db": -2,
+          "fade_out": 0.15
+        },
+        {
+          "src": "heroes/spells/coldsnap.wav",
+          "start": 0.0,
+          "dur": 0.3,
+          "offset": 0.03,
+          "gain_db": -7
+        }
+      ],
+      "highpass_hz": 180,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Banshee spell 2 impact: fewer physical / mechanical parts'. Still several quick hits, but each a breath of air - the steady whoosh round its loudest (0.5 s) - not an impact sound; a breath of cold under them, the low end rolled off. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_banshee_veil_cast.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/WHOOSH AIR Steady Smooth_02.wav",
+          "start": 0.1,
+          "dur": 0.9,
+          "pitch": -5,
+          "reverse": true,
+          "fade_in": 0.1
+        },
+        {
+          "src": "heroes/spells/curse.ogg",
+          "start": 0.5,
+          "dur": 1.0,
+          "pitch": -2,
+          "gain_db": -6,
+          "fade_in": 0.2,
+          "fade_out": 0.3
+        }
+      ],
+      "lowpass_hz": 3500,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Banshee spell 3 and its impact: the water sound and that strange thing away, redo'. The icy ambience (the 'water') and the cold impact are gone: the cast is a whoosh drawn in backwards five down over the curse's low dark drone - her veil gathering. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_banshee_veil_hit.ogg",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav",
+          "start": 1.1,
+          "dur": 0.45,
+          "pitch": -6,
+          "fade_out": 0.15
+        },
+        {
+          "src": "heroes/universal_hit/WHOOSH AIR Steady Smooth_02.wav",
+          "start": 0.55,
+          "dur": 0.45,
+          "pitch": -3,
+          "gain_db": -5,
+          "fade_out": 0.2
+        }
+      ],
+      "lowpass_hz": 3500,
+      "role": "impact",
+      "why": "2026-10-11, round 4 (the designer's picks from round 3's preview): 'Banshee: everything in the game, and the alternative dark instead of the current one' - approved, locked: the preview's alternative, in the game. 2026-10-11, round 3 (the designer's picks from round 2's preview): 'Banshee spell 3 and its impact: the water sound and that strange thing away, redo'. The icy ambience (the 'water') and the cold impact are gone: Impact, alternative: the dark energy's burst six down instead of curse3, the same rushing whoosh. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_zombie_claw_cast.ogg",
+      "role": "cast",
+      "target": -18,
+      "layers": [
+        {
+          "src": "monsters/attack/ZOMBIE Idle 04.wav",
+          "start": 0.15,
+          "dur": 0.6,
+          "pitch": -1,
+          "fade_out": 0.15
+        },
+        {
+          "src": "monsters/zombie_hit/Zombie Subject B Hiss (1).wav",
+          "start": 0.45,
+          "dur": 0.45,
+          "pitch": -2,
+          "gain_db": -8,
+          "fade_out": 0.15
+        }
+      ],
+      "why": "2026-10-11, round 4 (the designer's picks from round 3's preview): 'Zombie spell 1 cast: keep the monster's sound, take away the short whoosh right after it'. Round 3's cast without the swish (Fast Action Swish at 0.45 s): the snarl and its hiss only. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_lich_grip.ogg",
+      "target": -15,
+      "layers": [
+        {
+          "src": "heroes/spells/curse3.ogg",
+          "start": 0.0,
+          "dur": 0.25,
+          "pitch": -4,
+          "fade_out": 0.08
+        },
+        {
+          "src": "Breaking_Bones_-_Sound_Effect_for_editing_JeRaKBQrxmg.wav",
+          "start": 0.2,
+          "dur": 0.12,
+          "offset": 0.02,
+          "gain_db": -6
+        },
+        {
+          "src": "heroes/spells/Magic_Spells_CastLong_Combo_Dark02.wav",
+          "start": 0.3,
+          "dur": 0.7,
+          "pitch": -8,
+          "offset": 0.08,
+          "gain_db": -7,
+          "fade_out": 0.25
+        }
+      ],
+      "lowpass_hz": 3500,
+      "role": "impact",
+      "why": "2026-10-11, round 4 (the designer's picks from round 3's preview): 'Lich: everything in the game, and the alternative instead of the current one' - approved, locked: the preview's alternative, in the game. 2026-10-11, round 3 (the designer's picks from round 2's preview): 'Lich spell 2 impact: the monster's sound away; the drain is good but too like the death knight's spell - make it different'. The drain was Life Tap, the knight's own drain: none of it here, and no Bovine skeleton. Alternative: the same grip, the pull his own spell 2 cast's dark combo eight down. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    },
+    {
+      "file": "sfx_spell_soul_heal.ogg",
+      "role": "cast",
+      "target": -17,
+      "layers": [
+        {
+          "src": "heroes/universal_hit/Dark_Spell_Life_Tap_03.wav",
+          "start": 0.0,
+          "dur": 1.0,
+          "pitch": -4,
+          "reverse": true,
+          "fade_in": 0.15
+        },
+        {
+          "src": "heroes/spells/Magic_Spells_Impact_Creation20.wav",
+          "start": 0.05,
+          "dur": 0.5,
+          "pitch": -10,
+          "offset": 0.9,
+          "gain_db": -9,
+          "fade_in": 0.05,
+          "fade_out": 0.25
+        }
+      ],
+      "fade_out": 0.3,
+      "why": "2026-10-11, round 3 (the designer's picks from round 2's preview): 'Death knight: dark heal B3' - approved, locked, in the game: the sound of his healing from the damage he drains (spellCues.ts healSoundOf). Life Tap played backwards four semitones down - a draw inwards - and a creation impact ten down, soft, as a low bloom at its end. Role cast: it swells to its end, so it is not held to opening with its peak. From the designer's sound folder, which came with no licence or readme: licence not verified."
+    }
+  ]
+}

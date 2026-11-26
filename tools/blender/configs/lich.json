@@ -1,0 +1,24 @@
+{
+  "_note_avatar": "HEAD AVATAR (2026-10-09), the designer's FINAL pick: pose 'L2' with glowing eyes 'ice r5'. POSE L2 - the BOSS style the deathknight's head had (his recipe, which the designer picked on 2026-10-04): render_avatar.py on a COPY of the idle's blend (<source>/Lich/avatars/Lich_avatar_copy.blend, a copy of LichIdle_staffB.blend) through a copy of this config with \"avatar_specular\": 0, with --center-face --cam-yaw 0 --hdri courtyard --zoom 0.85 --cam-height -0.05 --hdri-strength 0.2 --flat-light 0.35 --rim-light 6 --hide-object Meshy_lich-scythe-textured_Mesh_0 (the scythe's blade arcs across his face); no --keep-pose, no --pose-frame: the idle's own head search picks frame 253 and the head solve squares his face and chest to the camera. Backdrop: the boss's corona (monsterArt.ts BACKDROP). EYES - painted on the avatar only: MONSTER_EYES lich { glow: \"ice\", eyes: [[229, 221, 5], [284, 224, 5]] } (monsterArt.ts; the ice glow, a frosty blue round a white core, is EYE_GLOWS.ice in monsterAvatarAura.ts), placed on the render's own pale glints in his sockets - a re-render moves them and they must be read again. No --mask. Then npm run bake:variants. WHAT WAS TRIED AND NOT TAKEN: symmetric poses off the death take with the camera levelled (--keep-pose --action mixamo.com.010 --pose-frame 6 --cam-roll -1.9; --pose-frame 9 --cam-roll -1.45 --cam-pitch 1.7 - shoulders level, mirror test skull 3.4 / shoulders 14.3 against L2's 10.0 / 29.5); no idle frame is symmetric (his scythe arm is raised in all 381, the elbows 15-18 cm apart); eyes white/red/ice at r14, r7, and white/ice at r5/r6. The designer kept L2.",
+  "_note": "Lich - MONSTER, the graveyard's boss (2026-10-09), front view only. The designer's six .blend files (<source>/Lich/, copied from his Temp export: LichIdle, LichHit, LichDeathblend, Lich1.spell, Lich2.spell, Lich3.spell) hold ONE character - body co_sha 979ee4ec2c376d20 (154762 verts), 65-bone rest 0830eff1b2395783, the same eleven actions key-for-key - and differ only in where the scythe (Meshy_lich-scythe-textured_Mesh_0, bone-parented to mixamorig:LeftHandThumb4) sits: he placed it per take. His mapping: mixamo.com.009 idle, .007 hit from ~f35 (the hands joined oddly before), .010 dead, .003 spell1 (skip ~30 frames, cast ~90-120, 10-15 frames shorter so it reads as a quick autoattack), .006 spell2, .004 spell3; the rest ignored. FACING: test stills at yaw 300/330/0/30/60/180 on the idle - yaw 0 shows him square, so front=0 and face_fix=0. One render per file, all into one out_dir, all pinned to one camera: cam_ref_action mixamo.com.009 (in every file) and cam_scale_factor - the idle pass's own calibration (a split character with a prop needs it). PREP, every base_blend is a COPY: idle - tools/blender/prop_slide.py LichIdle.blend LichIdle_staffB.blend scythe 0.35 mixamo.com.009 1 (the scythe slid up its shaft 0.35 m: its top 0.192 body heights over his head, grayet's staff 0.18-0.20; it was +0.014 resting on the floor - the developer: staff and figure at grayet's height, the staff a little higher if anything; variants A +0.00 and C +0.45 rendered for the preview only); hit - LichHit.blend was saved with the armature in EDIT mode, so the rig never posed (every frame the rest pose): LichHit_fix.blend is the same file switched to object mode, rest hash unchanged; spells 1-3 - tools/blender/straighten_facing.py <file> <out> mixamo.com.009 <action>:perframe (spell1 swung -113..+37 degrees off the idle's facing, spell2 -24..+112, spell3 -26..+13; after, within +-6), spell1 then tools/blender/cut_frames.py <tmp> Lich1_front.blend mixamo.com.003.front 92 103 (twelve of the ~25 still frames of its cast pose, f85-109 under 1.3 cm a frame). PASS 1/6 - the idle, whose calibration every pass is pinned to.",
+  "base_blend": "render-sources/Lich/LichIdle_staffB.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "no_shadow_objects": ["Meshy_lich-scythe-textured_Mesh_0"],
+  "out_dir": "render-sources/lich_render_out",
+  "face_fix": 0.0,
+  "views": {
+    "front": 0
+  },
+  "frame_fill": 0.4,
+  "resolution": 1536,
+  "cam_ref_action": "mixamo.com.009",
+  "cam_scale_factor": 0.7227,
+  "jobs": [
+    {
+      "src": "mixamo.com.009",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median"
+    }
+  ]
+}

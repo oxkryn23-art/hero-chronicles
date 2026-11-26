@@ -1,0 +1,114 @@
+{
+ "/bg/official/map_01.jpg": {
+  "sha": "f8aebcf29cb29341",
+  "skip": "PSNR 38.4 dB at q99, under 40.0"
+ },
+ "/bg/official/map_02.jpg": {
+  "sha": "f8aebcf29cb29341",
+  "skip": "PSNR 38.4 dB at q99, under 40.0"
+ },
+ "/bg/official/map_03.jpg": {
+  "sha": "bde0c4a6b9266201",
+  "skip": "PSNR 39.0 dB at q99, under 40.0"
+ },
+ "/bg/official/map_04.jpg": {
+  "sha": "03f187694c0ef88e",
+  "skip": "PSNR 39.6 dB at q99, under 40.0"
+ },
+ "/bg/official/map_05.jpg": {
+  "sha": "debb3d1dadaf6ae5",
+  "skip": "PSNR 35.8 dB at q99, under 40.0"
+ },
+ "/bg/official/map_06.jpg": {
+  "sha": "debb3d1dadaf6ae5",
+  "skip": "PSNR 35.8 dB at q99, under 40.0"
+ },
+ "/bg/official/map_07.jpg": {
+  "sha": "c606056ec597dcc6",
+  "w": 2048,
+  "h": 1136,
+  "file": "/bg/official-half/map_07.webp",
+  "q": 95,
+  "psnr": 40.6
+ },
+ "/bg/official/map_08.jpg": {
+  "sha": "2e544c86805c4ac1",
+  "skip": "PSNR 37.6 dB at q99, under 40.0"
+ },
+ "/bg/official/map_09.jpg": {
+  "sha": "bd13b450712c4d05",
+  "skip": "PSNR 39.1 dB at q99, under 40.0"
+ },
+ "/bg/official/map_10.jpg": {
+  "sha": "92763c4fd0a41b50",
+  "w": 2048,
+  "h": 1136,
+  "file": "/bg/official-half/map_10.webp",
+  "q": 92,
+  "psnr": 40.3
+ },
+ "/bg/official/map_11.jpg": {
+  "sha": "c529f8e218122a90",
+  "w": 2048,
+  "h": 1136,
+  "file": "/bg/official-half/map_11.webp",
+  "q": 92,
+  "psnr": 40.4
+ },
+ "/bg/official/map_12.jpg": {
+  "sha": "41dd1dcc8200b451",
+  "w": 2048,
+  "h": 1136,
+  "file": "/bg/official-half/map_12.webp",
+  "q": 92,
+  "psnr": 41.1
+ },
+ "/bg/official/map_13.jpg": {
+  "sha": "ad52a78906c0bcd8",
+  "w": 2048,
+  "h": 1136,
+  "file": "/bg/official-half/map_13.webp",
+  "q": 95,
+  "psnr": 40.1
+ },
+ "/bg/official/map_14.jpg": {
+  "sha": "61532e282aa81ce8",
+  "skip": "PSNR 40.0 dB at q99, under 40.0"
+ },
+ "/bg/official/map_15.jpg": {
+  "sha": "eaea031bc06a5fda",
+  "w": 2048,
+  "h": 1136,
+  "file": "/bg/official-half/map_15.webp",
+  "q": 92,
+  "psnr": 40.6
+ },
+ "/bg/official/map_16.jpg": {
+  "sha": "60a5a7400ecca714",
+  "skip": "PSNR 39.5 dB at q99, under 40.0"
+ },
+ "/bg/official/map_17.jpg": {
+  "sha": "a259f2e77baeb2f2",
+  "w": 2048,
+  "h": 1136,
+  "file": "/bg/official-half/map_17.webp",
+  "q": 95,
+  "psnr": 40.9
+ },
+ "/bg/official/map_18.jpg": {
+  "sha": "c1a7973b5d143332",
+  "w": 2048,
+  "h": 1136,
+  "file": "/bg/official-half/map_18.webp",
+  "q": 95,
+  "psnr": 40.0
+ },
+ "/bg/official/map_19.jpg": {
+  "sha": "163bc59c66f387ed",
+  "w": 2048,
+  "h": 1136,
+  "file": "/bg/official-half/map_19.webp",
+  "q": 97,
+  "psnr": 40.6
+ }
+}

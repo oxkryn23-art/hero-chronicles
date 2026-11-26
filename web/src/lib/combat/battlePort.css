@@ -1,0 +1,100 @@
+/*
+ * THE FIGHT IN THE MAP'S RECTANGLE (battlePort.ts; featureFlags BATTLE_IN_VIEWPORT):
+ * its box, and the copies of the rules sized in vw/vh of what stands in it. The
+ * window's units are the wrong box there, as on the phone's stage (landscapeStage.css);
+ * cqw/cqh are the box's own. battlePort.test.ts reads each rule back out of its
+ * component and fails when the component changes.
+ */
+.battleport {
+  display: block;
+  position: fixed;
+  z-index: 60;
+  overflow: hidden;
+  /* the containing block of every position: fixed layer of the fight */
+  contain: layout paint;
+  container-type: size;
+  animation: battleport-in 0.2s ease-out both;
+  transition: opacity 0.2s ease-in;
+}
+.battleport.fading { opacity: 0; pointer-events: none; }
+@keyframes battleport-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* the loading screen (Loading.svelte) needs no copy since 2026-11-05: index.html's loading look is cut from its
+   own box (container units), so in the box it is the same screen already */
+
+/* the location's card (LocationIntro.svelte) */
+html.pc .battleport .locintro .lb { height: 9.5cqh; }
+/* its lines and its words in the windows' gold, the kit's double line on the bars' inner edges */
+html.pc .battleport .locintro .lb.top { box-shadow: 0 1px 0 var(--ob-line2), 0 4px 0 #000, 0 5px 0 var(--ob-line); }
+html.pc .battleport .locintro .lb.bot { box-shadow: 0 -1px 0 var(--ob-line2), 0 -4px 0 #000, 0 -5px 0 var(--ob-line); }
+html.pc .battleport .locintro .ch { font-size: clamp(12px, 1.15cqw, 24px); color: var(--ob-head); }
+html.pc .battleport .locintro .sub { color: var(--ob-head); }
+html.pc .battleport .locintro .quote { color: var(--ob-ink); }
+html.pc .battleport .locintro .rule b { border-color: var(--ob-head); background: var(--ob-deep); }
+html.pc .battleport .locintro .rule { gap: 0.75cqw; margin: 0.45cqw 0 0.2cqw; }
+html.pc .battleport .locintro .rule i { width: clamp(60px, 11.5cqw, 240px); }
+html.pc .battleport .locintro .lettering { width: min(37cqw, 813px); }
+html.pc .battleport .locintro .name { font-size: clamp(28px, 5.2cqw, 104px); }
+html.pc .battleport .locintro .part { margin-top: 0.75cqw; font-size: clamp(13px, 1.8cqw, 36px); }
+html.pc .battleport .locintro .sub { margin-top: 0.55cqw; font-size: clamp(12px, 0.95cqw, 19px); }
+html.pc .battleport .locintro .quote { margin-top: 0.9cqw; max-width: min(88cqw, 900px); font-size: clamp(12px, 1.1cqw, 22px); }
+html.pc .battleport .locintro .foot { font-size: clamp(12px, 1.1cqw, 22px); }
+
+/* VICTORY / DEFEAT and the chest (ChestReward.svelte): in the middle of the box */
+html.pc .battleport .chestreward .victory { font-size: clamp(30px, 9cqw, 120px); }
+html.pc .battleport .chestreward .loc { font-size: clamp(14px, 2.6cqw, 30px); }
+html.pc .battleport .chestreward .chestwrap { width: min(70cqw, 52cqh); margin-top: 1cqh; }
+html.pc .battleport .chestreward .hint { margin-top: 1cqh; font-size: clamp(12px, 1.7cqw, 16px); }
+html.pc .battleport .chestreward :is(.xpgain, .xplabel, .lvup) { font-size: max(12px, 1.8cqh); }
+html.pc .battleport .chestreward .islot span { font-size: max(12px, 1.5cqh); }
+html.pc .battleport .chestreward .ploc { font-size: max(12px, 2.9cqh); }
+html.pc .battleport .chestreward .hname { font-size: max(12px, 2.7cqh); }
+html.pc .battleport .chestreward .clabel { font-size: max(12px, 2.9cqh); }
+html.pc .battleport .chestreward .cval { font-size: max(12px, 3.2cqh); }
+html.pc .battleport .chestreward .pbtn span { font-size: max(12px, 3.2cqh); }
+
+/* the boss bar, the same share of the box as of the whole screen (Battle.svelte .bossbar, `--bossbar-offset`) */
+html.pc .battleport .bossbar { top: calc(124px * var(--ry, 1)); width: 52%; }
+/* ...and in the windows' look (ui/pcKit.css): a square frame, a straight bar; its reds are the boss's */
+html.pc .battleport .bossframe {
+  --u: 0.6; padding: 10px 14px; clip-path: none; border: 0; background: var(--ob-win);
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--ob-frame-gold), 0 8px 22px rgba(0, 0, 0, 0.65), inset 0 0 0 1px var(--ob-line2);
+}
+html.pc .battleport .bossframe::before, html.pc .battleport .bossframe::after { display: none; }
+html.pc .battleport .bossbars { transform: none; border: 1px solid var(--ob-line2); background: var(--ob-deep); }
+
+/* AN EFFECT'S ICON AND ITS TURNS. A pill is 21 field px, on a field drawn scaled and a figure a scene scales
+   again (0.6-1): under 10 px on screen at 1366. So it keeps 18 px on screen (--pill-floor), its number 11 and in
+   its corner, whatever scales it; a row is still PILLS_PER_ROW long, past the bar's width where it must. On a field
+   drawn large enough the pill is what it always was. The arrow over a figure reads the same --pill-h. */
+html.pc .battleport .field .fighter { --pill-h: max(21px, calc(var(--pill-floor) / var(--field-k, 1) / var(--sc, 1))); --pill-px: calc(1px / var(--field-k, 1) / var(--sc, 1)); }
+html.pc .battleport .bossbar { --pill-h: max(21px, var(--pill-floor)); --pill-px: 1px; }
+html.pc .battleport { --pill-floor: 18px; }
+html.pc .battleport .pills { align-self: flex-start; width: calc(var(--pills-lead) + 5 * (var(--pill-h) + var(--pill-row-gap))); }
+html.pc .battleport .pill { border-radius: 0; box-sizing: border-box; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75); }
+html.pc .battleport .pillturns {
+  right: calc(-2 * var(--pill-px)); bottom: calc(-2 * var(--pill-px)); min-width: calc(9 * var(--pill-px)); padding: 0 calc(1 * var(--pill-px));
+  border-radius: 0; font-size: calc(11 * var(--pill-px)); background: var(--ob-glass);
+}
+
+/* the Arena's minigame (MinigameCard.svelte): the card stands as it is, its small lines read */
+html.pc .battleport .mglay :is(.rw, .hint, .opp) { font-size: 12px; }
+/* ...in the windows' look */
+html.pc .battleport .mglay .card {
+  border: 0; border-radius: 0; background: var(--ob-win);
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--ob-frame-gold), 0 12px 30px rgba(0, 0, 0, 0.7), inset 0 0 0 1px var(--ob-line2);
+}
+html.pc .battleport .mglay h3 { color: var(--ob-title); }
+html.pc .battleport .mglay .rw { color: var(--ob-head); }
+html.pc .battleport .mglay :is(.hint, .opp) { color: var(--ob-muted); }
+html.pc .battleport .mglay :is(.count, .big, .glyph) { color: var(--ob-title); }
+html.pc .battleport .mglay .opts button { border: 0; border-radius: 0; color: var(--obsidian-ink); background: var(--obsidian-fill); box-shadow: inset 0 0 0 1px var(--obsidian-line); }
+html.pc .battleport .mglay .opts button:hover { color: var(--ob-title); box-shadow: inset 0 0 0 2px #ffe2a0; }
+html.pc .battleport .mglay .opts .k { color: var(--ob-muted); }
+html.pc .battleport .mglay :is(.react, .needle, .slot, .bar) { border-radius: 0; }
+html.pc .battleport .mglay .needle { border-color: var(--ob-line2); }
+html.pc .battleport .mglay .slot { border-color: var(--ob-line); }
+html.pc .battleport .mglay .slot.now { border-color: #ffe2a0; }
+
+/* the world map's own loading cover, when a press comes before its boot has finished (Adventure.svelte): the same
+   screen, in the map's rectangle - no copy either, as for the fight's loading screen above */

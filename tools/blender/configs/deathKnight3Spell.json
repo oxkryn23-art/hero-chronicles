@@ -1,0 +1,14 @@
+{
+  "_comment": "deathknight PASS 3/3 - spell3. Both extra .blend files call their takes 'mixamo.com' and 'mixamo.com.001', but the two files hold DIFFERENT animations under those names (frame 1 of one against frame 1 of the other overlaps by 2%), so the file matters, not just the action name. This one's 68-frame 'mixamo.com' is the spell3 that ships: matched frame by frame against the packed sheet it scores a median IoU of 0.79, against 0.45 for the take deathKnight.blend's own config was rendering under that name. That wrong take is why deathKnight.json no longer has a spell3 job. Rendering it from a config instead of injecting it with --replace-anim also puts it back into the shared crop box scan, which fixes a real defect in what shipped: every one of the 60 packed spell3 frames was cut off at the bottom (up to a 72px run of opaque pixels on the last row) because replace_animation crops with the STORED box and this take stands lower in frame than anything the box was measured from. CAM_SCALE_FACTOR 0.7360 is deathKnight.blend's own calibration. Left to itself this pass measures 2.8116 m - its reference frame holds the blade overhead - and calibrates x0.6046, which is exactly why the spell3 that ships today has a body 18% narrower than every other animation of the same character. Re-render: blender -b --python tools/blender/render_character.py -- tools/blender/configs/deathKnight3Spell.json",
+  "base_blend": "render-sources/deathknight3spell.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/deathknight_render_out",
+  "face_fix": 0.0,
+  "views": { "front": 0 },
+  "frame_fill": 0.5,
+  "cam_scale_factor": 0.736,
+  "cam_ref_action": "mixamo.com",
+  "jobs": [
+    { "src": "mixamo.com", "out": "spell3", "freeze_legs": false, "ref_mode": "frame0" }
+  ]
+}

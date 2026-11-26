@@ -1,0 +1,51 @@
+{
+  "_note": "Glowing eyes (2026-10-09): two ember spheres over the eyeballs (radius 0.0095, 3 mm proud of the eyeball: at 0.012 an eye stood past the face's profile on a death frame and changed the silhouette), skinned like the face round them (attach 'skin': the eye region is head 0.94 / neck 0.06). Colours are EYE_GLOWS.ember. Render: tools/blender/configs/zombie.json with base_blend pointed at the copy, in its own job order. See tools/pack_monster_eyes.py.",
+  "render_config": "tools/blender/configs/zombie.json",
+  "bone": "mixamorig:Head",
+  "attach": "skin",
+  "eyes": [
+    [
+      -0.0348,
+      -0.0805,
+      0.8815
+    ],
+    [
+      0.0342,
+      -0.0805,
+      0.8815
+    ]
+  ],
+  "radius": 0.0095,
+  "core": [
+    255,
+    200,
+    120
+  ],
+  "color": [
+    255,
+    110,
+    25
+  ],
+  "rim": [
+    150,
+    40,
+    8
+  ],
+  "strength": 1.0,
+  "gate": {
+    "hue": [
+      0,
+      50
+    ],
+    "sat": 0.45,
+    "val": 0.45
+  },
+  "alpha_before": {
+    "zombie_front_idle": "37791f6b5ad9f317",
+    "zombie_front_hit": "22698da003167898",
+    "zombie_front_dead": "1db393c752b70b37",
+    "zombie_front_spell1": "f199cff14bc6b7c5",
+    "zombie_front_spell2": "f199cff14bc6b7c5",
+    "zombie_front_spell3": "2cc0457d8a4521cd"
+  }
+}

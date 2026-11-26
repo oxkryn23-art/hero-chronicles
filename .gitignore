@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+web/node_modules/
+# Vite's pre-bundled deps (web/vite.config.ts, cacheDir)
+web/.vite/
+
+# Build output
+dist/
+web/dist/
+
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*keypair*.json
+*secret*.json
+id_rsa*
+id_ed25519*
+
+# Local game state: the snapshot holds live session tokens (bearer
+# credentials), the backups copy it, and the audit log names admin actions.
+# DATA_DIR and BACKUP_DIR are overridable; the wildcards catch likely names.
+.data/
+*.data/
+/data/
+state-backups/
+*state-backups/
+admin-audit.log
+admin-audit-*.log
+abuse-flags.log
+flagged-accounts.log
+crash-*.json
+stall-*.json
+
+# Logs and tool output (tools write their screenshots, measurements and
+# previews under out/)
+*.log
+out/
+
+# Local machine / editor config
+.vscode/
+.idea/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Sprite pipeline: what does not belong in git
+**/_bak_originals/
+**/_bak_prev/
+*.bak
+*.bak2
+# Raw Blender frame output (gigabytes per character)
+*_render_out/
+# Legacy per-character sheets, superseded by /sprites/packed/
+web/public/sprites/*.png
+
+__pycache__/
+
+# Local PvP test session token
+.pvp-session.txt
+
+# Blender source files and render output (not shipped; the configs in
+# tools/blender/configs/ point here, relative to the repo root)
+render-sources/

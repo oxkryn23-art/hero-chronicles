@@ -1,0 +1,25 @@
+{
+  "_note": "Lich PASS 4/6 - spell1, the straightened and cut take from f31 (the first ~30 frames skipped), 117 frames against the source's 129 after the skip. See lich.json.",
+  "base_blend": "render-sources/Lich/Lich1_front.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "no_shadow_objects": ["Meshy_lich-scythe-textured_Mesh_0"],
+  "out_dir": "render-sources/lich_render_out",
+  "face_fix": 0.0,
+  "views": {
+    "front": 0
+  },
+  "frame_fill": 0.4,
+  "resolution": 1536,
+  "cam_ref_action": "mixamo.com.009",
+  "cam_scale_factor": 0.7227,
+  "jobs": [
+    {
+      "src": "mixamo.com.003.front.cut",
+      "out": "spell1",
+      "freeze_legs": false,
+      "ref_mode": "frame0",
+      "frame_start": 31,
+      "frame_end": 147
+    }
+  ]
+}

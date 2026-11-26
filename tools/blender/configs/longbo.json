@@ -1,0 +1,50 @@
+{
+  "_note": "Longbo - common HERO, rendered in TWO passes from the two .blend files the developer's addCharacter.txt names: Longbo1 -> spell1 (+spell3 reuse), spell2, dead, hit; Longbo2 -> idle ('mixamo.com3 - the other file' in the Longbo1 block, then 'longbo2: mixamo.com3 - idle'). Both passes share out_dir, frame_fill and cam_ref_action - that last one keeps ONE camera calibration across the two runs, which otherwise each scale the rig off their own first job. Props: a quiver on Spine2 and a mesh on LeftHandRing4, both parented to the armature object, so _meshes() already includes them in the fit measurement. See longbo2.json for the idle pass.",
+  "base_blend": "render-sources/Longbo1.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/render_out/longbo",
+  "face_fix": 20.0,
+  "frame_fill": 0.45,
+  "cam_ref_action": "mixamo.com.003",
+  "jobs": [
+    {
+      "src": "mixamo.com.004",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com",
+      "out": "spell1",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.001",
+      "out": "spell2",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com",
+      "out": "spell3",
+      "reuse": "spell1"
+    }
+  ],
+  "_note_mask": "This pass renders its mask from its OWN file. NO mask_blend: pointing --mask at <source>/Longbo2.blend was tried and refused - the bow sits 0.178 m apart between the two files (its object-level location differs; the meshes, rest pose and all five actions are identical), which the packer caught as a silhouette 118 px off on hit frame 0. The 'skin' attribute was instead COPIED into Longbo1.blend with tools/blender/copy_mask_attribute.py - index to index, guarded by vertex count and a coordinate hash - so each file renders its own animations with its own prop placement. The two files stay separate, which is the designer's own call.",
+  "_note_mask_protect": "Bow (bone-parented to LeftHandRing4) and quiver (Spine2), plus the arrows in it: PROTECTED by name, so the recolour never reaches them. They were on `mask_snap` (threshold 13) until 2026-09-24, which is the opposite - snap gives up the flat protection so a painted ornament can take the element - and the note here still claimed they were protected while the config said otherwise. The designer's call is protection, and it is not free: measured on the packed idle sheet, step 5 falls from 1268 to 317 pixels on the back and from 610 to 233 on the front, because most of what reached step 5 was the snapped ornament on these two props rather than paint on the body. `mask_protect` and `mask_snap` contradict each other by design and the packer STOPs on a mesh named in both. BOTH configs need the same list; the packer pairs them by out_dir, not by name.",
+  "mask_protect": [
+    "Meshy_Meshy_Model_mesh_node",
+    "Meshy_elf-ranger-quiver-v2-50k_output_unwrapped"
+  ],
+  "mask_step_plateau": [
+    1
+  ],
+  "_note_mask_step_plateau": "STEP 1 IS HIS HAIR AND NOTHING ELSE, which needs the packer's help because the mask's own antialiased edges disagree. `rampStepOf` rounds the fade from a step-5 trim down to unpainted through steps 4, 3, 2 and 1, so a `level: 1` row drew a hairline of hair colour around every trim on the costume, plus a handful of strays - measured on his front idle frame, the hair is 496 pixels and the leftovers were 14, 8, 5 and 5. `mask_step_plateau` keeps step 1 only where it is a plateau and drops the islands under 5% of the largest, which takes his step 1 from 127799 to 43809 pixels on the front sheet and 146124 to 85283 on the back. It is OFF for every character that does not name it."
+}

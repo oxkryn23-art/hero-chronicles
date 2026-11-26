@@ -1,0 +1,51 @@
+{
+  "_note_avatar": "HEAD AVATAR (re-rendered 2026-10-04, the designer's pick out of a symmetry sweep): render_avatar.py on a COPY of base_blend, never the original, with --center-face --hdri courtyard --flat-light 0.8 --auto-head-roll --zoom 1.1 --cam-height -0.4 --cam-pitch -22 --head-pitch 26 --action mixamo.com.004 --pose-frame 281. Frame 281 of the hit take scored the most symmetric of every second frame of all five takes (shoulders, forearms and hands mirrored about the chest), with his hands down and his head on the centre line; the raised head and the camera from below bring his face up out of his shoulders. His MASK keeps his red eyes: python tools/blender/monster_glow_mask.py web/public/heroes/avatars/gargoyle.png web/public/heroes/avatars/gargoyle_mask.png --hue 340,20 --sat 0.5 --val 0.5 --keep 2 - the stricter thresholds and --keep 2 because at the defaults the mask also took the lid under his left eye, lit red by the eye.",
+  "_comment": "addCharacterMonster (front-only, skip back view). base_blend is the designer's own raw single-file export, used directly. FACE_FIX: 0.0 -- determined EMPIRICALLY via test_yaws.py, and CORRECTED after a first wrong call: yaw 0 shows the FACE (eyes, snout, jaw, horns swept back) = FRONT; yaw 180 shows the crest on the crown, the spine ridge and the tail = BACK. The first pass shipped 180 by misreading the crest+spine as a face+chest; the tell is the tail, which hangs from the base of the spine and is only prominent from behind. Cross-checked against skeleton/zombie's own confirmed front renders. spell2 REUSES spell1's frames (both from mixamo.com.002): render_character.py file-copies them, so two identical sheets ship on purpose (a known VRAM cost of duplicated spell sheets). Re-render: blender -b --python tools/blender/render_character.py -- tools/blender/configs/gargoyle.json",
+  "_note_tail": "TAIL UP (2026-10-12, the designer's approval): the tail hung 0.44 m under the floor, skinned to the left thigh, and the camera above drew it under his feet, where it read as lying in front of him. base_blend is now gargoyle_tail55.blend, made from his own gargoyle.blend (kept unchanged, archived) by tools/blender/gargoyle_tail_up.py: the tail turned 55 deg up behind him, bent in from the joint, its thigh weight moved to the hips. cam_scale_factor pins the rig scale cam_setup() measured on the old file (1.70 / 2.310017 m): the tail under the floor was part of that bbox, and without the pin the new file calibrates x0.8985, a 22% bigger render that would overflow the frame. out_dir is a new folder; gargoyle_render_out holds the frames of the sheets shipped before.",
+  "base_blend": "render-sources/gargoyle_tail55.blend",
+  "cam_scale_factor": 0.735925,
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/gargoyle_render_out_tail55",
+  "face_fix": 0.0,
+  "views": {
+    "front": 0
+  },
+  "frame_fill": 0.5,
+  "jobs": [
+    {
+      "src": "mixamo.com",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median"
+    },
+    {
+      "src": "mixamo.com.004",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.001",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "spell1",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "spell2",
+      "reuse": "spell1"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "spell3",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    }
+  ]
+}

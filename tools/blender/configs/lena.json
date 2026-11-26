@@ -1,0 +1,57 @@
+{
+  "avatar_skin_smooth": 5.0,
+  "_note_avatar_skin": "render_avatar.py only (the sprites never read it). The light on the skin smoothed and the texture kept (tools/blender/skin_smooth.py): sigma 5 px, no tone. Turned on 2026-09-29 for every head avatar but dagerna's own V3, after measuring the faceting on all ten. Remove the key, or --skin-smooth 0, for the render without it.",
+  "_comment": "Lena — cleric with a bone-parented book on mixamorig:LeftHand. The -70/-80 deg local-Y offset the developer posed by hand was NOT baked into the takes (twist about the bone's own Y measured 2.1/9.8 deg, not 70/80), so it was applied as a constant per-keyframe offset q_anim @ q_offset before this render — see lena_base.blend. HERO: views omitted, so the script renders the default Back+Front. dead hides the book from frame 117: the book hangs below the body's own ground line from there on, which would grow the SHARED crop box downward and shrink the character in every animation (frame 116 is the last frame where the book is still above the body, and it is also where the book is smallest on screen and most occluded, so it is the cheapest cut). frame_fill 0.80, NOT the 0.44 a raw measure_fit asks for: measure_fit counts the character TRAVELING during a take (dead falls ~1 m sideways -> 179.9%), but the real render cancels that travel per frame via the grounding correction — verified by rendering the full dead take at 0.80: 0 of 210 frames touch the canvas edge, max bbox occupancy 74.7%. measure_fit is falsely pessimistic for traveling takes; the binding constraint is the SILHOUETTE, and the worst silhouette (spell2 Front incl. the book) is ~88% at 0.80.",
+  "base_blend": "render-sources/lena_base.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/lena_render_out",
+  "face_fix": 0.0,
+  "frame_fill": 0.8,
+  "jobs": [
+    {
+      "src": "mixamo.com.001",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median"
+    },
+    {
+      "src": "mixamo.com",
+      "out": "spell1",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "spell2",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "spell3",
+      "reuse": "spell2"
+    },
+    {
+      "src": "mixamo.com.004",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0",
+      "hide_from": {
+        "Meshy_Meshy_Model_mesh_node": 117
+      }
+    }
+  ],
+  "mask_snap": [
+    "Meshy_Meshy_Model_mesh_node"
+  ],
+  "mask_snap_threshold": 110,
+  "_note_mask": "The 'skin' attribute was painted in <source>/healer.blend and COPIED into this file with tools/blender/copy_mask_attribute.py on 2026-09-15 (21790 of 154563 vertices, co_sha 74d300352443eacd on both). Both files carry the same five actions, rest pose, body and book transform. THE STEP PAINT WAS PAINTED IN THIS FILE, not copied - the developer worked straight in the render blend on 2026-09-23 - and folded in the same day (backup lena_base.bak-2026-09-23-preSteps.blend): body 80160 of 154563 - step 1 hair 62404, step 2 eyes 17, step 4 ornaments 1560, step 5 trims 16179, with 21 vertices in both 1 and 4, 17 in both 1 and 5 and 4 in both 4 and 5, each kept at the lower - plus the book's 1053 of 2160 at step 5. The save dropped nothing: no datablock in this file has zero users. The mask pass runs the same job loop, so the book is hidden from dead frame 117 there too.",
+  "_note_mask_blend": "healer.blend IS NOT USABLE AS A mask_blend, measured rather than assumed: merge_step_paint.py's own --base comparison puts the book 0.321 m from where this file has it. The two agree vertex for vertex on both meshes (body co_sha 5c0581df43332aac, book 2faef9c788af5074) AND on the book's object-level location - what differs is the POSE, because the per-keyframe -70/-80 deg offset described in _comment lives in this file and not in healer. render_character.py opens mask_blend INSTEAD OF the base, so a mask rendered there would protect a book that is 0.321 m away. This is longbo's case again and the reason the attribute is folded INTO the render file.",
+  "_note_mask_snap": "THE BOOK IS SNAPPED, NOT PROTECTED, since 2026-09-23. It sat in mask_protect because it carries no 'skin' and an unprotected prop is recoloured whole; it now carries real step paint on 1053 of its 2160 vertices, so protecting it would throw that paint away. EVERY ONE of lena's five paint layers had to be renamed first: step_paint.py's NAME_STEP is `step(\\d+)`, the literal word, and hers were style1_vlasy, style2_oci, style4_ozdoby, style5_lemy and style_weapon, all painted white on BLACK so the fill fallback had nothing to read either - the fold STOPPED with five problems. Renamed in a COPY (values verified unchanged by a sha over each layer before and after). The four body names only gained the word `step` and kept the designer's own digit; `style_weapon` had no digit at all and step 5 was picked for it, the same one mohan's and memfis's swords got. THE THRESHOLD IS MEASURED AND IS HER OWN. README.md 2c: an idle-only mask pass over a copy whose book carries NO elem_step - unpainted but not protected. LENA RESIZES, which is why her number cannot be taken from memfis: scale 0.4342, 816x936 cropped down to 354x406 with LANCZOS, and that resampling is what raises the floor. Deep inside the book (blue 255) green reaches 24 back and 22 front against memfis's 7-8, who does not resize at all. Over the whole marked set it reaches 110 in both views - the body bleeding through half-covered pixels at the book's silhouette - and 110 promotes nothing unpainted in either view while 109 still promotes 2 px back and 1 px front. NOT 115, 90, 72 OR 13: memfis's 115 is above her maximum and would promote nothing at all, but it is his number for a chain without a downscale; mohan's 90 would promote 0.13% and 0.08% of her unpainted book, dagerna's 72 0.66% and 0.21%, hanca's and longbo's 13 3.34% and 1.31%. Step 5's own byte is 128, so 110 leaves 18 bytes of headroom under real paint."
+}

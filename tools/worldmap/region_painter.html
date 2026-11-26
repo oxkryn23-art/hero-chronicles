@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Region Painter — Overlord Rising</title>
+<style>
+  :root{--bg:#0f1216;--panel:#171c22;--line:#2a333d;--txt:#d7e0e8;--dim:#7d8b98;--acc:#d9b45a}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--txt);
+       display:flex;height:100vh;overflow:hidden;user-select:none}
+  #side{width:276px;flex:none;background:var(--panel);border-right:1px solid var(--line);
+        display:flex;flex-direction:column}
+  h1{font-size:15px;margin:14px 16px 3px;letter-spacing:.04em}
+  .sub{font-size:12px;color:var(--dim);margin:0 16px 12px}
+  #list{flex:1;overflow:auto;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:center;gap:9px;padding:8px 16px;cursor:pointer;border-bottom:1px solid #1e252c}
+  .row:hover{background:#1d242b}
+  .row.active{background:#232c35;box-shadow:inset 3px 0 0 var(--acc)}
+  .dot{width:12px;height:12px;border-radius:3px;flex:none;border:1px solid #0006}
+  .nm{flex:1;font-size:13px}
+  .ct{font-size:11px;color:#6fcf7f;font-variant-numeric:tabular-nums}
+  .ct.no{color:#5d6b78}
+  #tools{padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+  .seg{display:flex;gap:6px}
+  button{background:#212a33;color:var(--txt);border:1px solid var(--line);border-radius:6px;
+         padding:7px 9px;cursor:pointer;font-size:13px;flex:1}
+  button:hover{background:#2a343e}
+  button.on{background:var(--acc);color:#241d09;border-color:var(--acc);font-weight:600}
+  button.pri{background:var(--acc);color:#241d09;border-color:var(--acc);font-weight:600}
+  label.file input{display:none}
+  .fld{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+  .fld input[type=range]{flex:1}
+  #help{font-size:11.5px;color:var(--dim);padding:9px 16px;border-top:1px solid var(--line);line-height:1.7}
+  kbd{background:#222b34;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:11px}
+  #stage{flex:1;position:relative;overflow:hidden;background:#0a0d10}
+  canvas{position:absolute;inset:0;cursor:none}
+  #drop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+        flex-direction:column;gap:8px;color:var(--dim);pointer-events:none;text-align:center}
+  #hud{position:absolute;left:12px;bottom:12px;background:#000b;padding:6px 11px;border-radius:6px;
+       font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}
+</style>
+</head>
+<body>
+
+<div id="side">
+  <h1>Region Painter</h1>
+  <p class="sub">Paint every location. Each pixel belongs to exactly one location, so borders sort themselves out.</p>
+  <div id="list"></div>
+  <div id="tools">
+    <label class="file"><button class="pri"
+      onclick="this.parentNode.querySelector('input').click()">Load map…</button>
+      <input type="file" accept="image/*" id="mapfile"></label>
+    <div class="seg">
+      <button id="tBrush" class="on">Brush <kbd>B</kbd></button>
+      <button id="tFill">Fill <kbd>G</kbd></button>
+      <button id="tErase">Eraser <kbd>E</kbd></button>
+    </div>
+    <div class="fld">size <input type="range" id="size" min="4" max="400" value="90">
+      <span id="sizev">90</span></div>
+    <div class="seg">
+      <button id="btnBarrier" class="on">Stop at lines</button>
+      <button id="btnPreview">Preview <kbd>P</kbd></button>
+    </div>
+    <div class="seg">
+      <button id="btnUndo">Undo <kbd>Ctrl+Z</kbd></button>
+      <button id="btnClear">Clear location</button>
+    </div>
+    <button class="pri" id="btnExport">Export regions_paint.png</button>
+  </div>
+  <div id="help">
+    <kbd>drag</kbd> paint &nbsp; <kbd>Alt</kbd> temporary eraser<br>
+    <kbd>[</kbd> <kbd>]</kbd> brush size &nbsp; <kbd>wheel</kbd> zoom<br>
+    <kbd>Space+drag</kbd> pan &nbsp; <kbd>F</kbd> fit to view<br>
+    <kbd>↑</kbd><kbd>↓</kbd> next location &nbsp; <kbd>1</kbd>–<kbd>0</kbd> quick select
+  </div>
+</div>
+
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="drop"><strong>Drop a map here</strong>
+    <span>the one with red outlines works too — the fill tool stops at them</span></div>
+  <div id="hud"></div>
+</div>
+
+<script>
+// ---- regions: order and colours MUST match build_masks_from_paint.py -------
+const REGIONS = [
+  ['nelychbo','NELYCHBO',[162,108,255]], ['windhaven','WINDHAVEN',[84,182,255]],
+  ['sunderash','SUNDERASH',[224,180,106]], ['frosthold','FROSTHOLD',[159,216,255]],
+  ['dragonscar','DRAGONSCAR',[255,122,60]], ['verdanthia','VERDANTHIA',[140,224,106]],
+  ['mirehollow','MIREHOLLOW',[127,143,90]], ['hellvorge','HELLVORGE',[255,77,60]],
+  ['aurelium','AURELIUM',[255,233,168]], ['arena','ARENA',[201,201,214]],
+];
+const MAXDIM = 2048;
+
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+const listEl=document.getElementById('list'), hud=document.getElementById('hud');
+
+let img=null, W=0, H=0;
+let idx=null;                // Uint8Array: 0 = none, 1..10 = region
+let barrier=null;            // Uint8Array: 1 = red line (barrier for the fill tool)
+let overlayCv=null, overlayCtx=null, darkCv=null, baseCv=null;
+let active=1, tool='brush', brush=90, useBarrier=true, preview=false;
+let view={s:1,ox:0,oy:0}, painting=false, panning=false, panStart=null, altErase=false;
+let last=null, undo=[], dirty=true, mouse=null;
+
+const idOf=i=>REGIONS[i-1][0];
+
+function buildList(){
+  listEl.innerHTML='';
+  REGIONS.forEach(([id,name,c],i)=>{
+    const n=i+1, cnt=idx?count(n):0;
+    const row=document.createElement('div');
+    row.className='row'+(n===active?' active':'');
+    row.innerHTML=`<span class="dot" style="background:rgb(${c})"></span>
+      <span class="nm">${name}</span>
+      <span class="ct ${cnt?'':'no'}">${cnt?(cnt/(W*H)*100).toFixed(1)+' %':'—'}</span>`;
+    row.onclick=()=>{active=n;buildList();draw();};
+    listEl.appendChild(row);
+  });
+}
+function count(n){let c=0;for(let i=0;i<idx.length;i++)if(idx[i]===n)c++;return c;}
+
+// ---- loading --------------------------------------------------------------
+function loadImage(file){
+  const im=new Image();
+  im.onload=()=>{
+    const k=Math.min(1, MAXDIM/Math.max(im.width,im.height));
+    W=Math.round(im.width*k); H=Math.round(im.height*k);
+    baseCv=document.createElement('canvas'); baseCv.width=W; baseCv.height=H;
+    baseCv.getContext('2d').drawImage(im,0,0,W,H);
+    img=baseCv;
+    idx=new Uint8Array(W*H);
+    detectBarrier();
+    makeDark();
+    overlayCv=document.createElement('canvas'); overlayCv.width=W; overlayCv.height=H;
+    overlayCtx=overlayCv.getContext('2d');
+    undo=[]; dirty=true; fit(); buildList(); draw();
+    document.getElementById('drop').style.display='none';
+  };
+  im.src=URL.createObjectURL(file);
+}
+
+function detectBarrier(){
+  const d=baseCv.getContext('2d').getImageData(0,0,W,H).data;
+  barrier=new Uint8Array(W*H);
+  let n=0;
+  for(let i=0,p=0;i<barrier.length;i++,p+=4){
+    const r=d[p],g=d[p+1],b=d[p+2];
+    if(r>150 && g<110 && b<110 && r-g>80 && r-b>80){barrier[i]=1;n++;}
+  }
+  useBarrier = n > W*H*0.005;
+  document.getElementById('btnBarrier').classList.toggle('on', useBarrier);
+  document.getElementById('btnBarrier').textContent =
+    n ? 'Stop at lines ('+(n/(W*H)*100).toFixed(0)+' %)' : 'No lines found';
+}
+
+function makeDark(){
+  darkCv=document.createElement('canvas'); darkCv.width=W; darkCv.height=H;
+  const c=darkCv.getContext('2d'); c.drawImage(baseCv,0,0);
+  const im=c.getImageData(0,0,W,H), p=im.data;
+  for(let i=0;i<p.length;i+=4){
+    const g=p[i]*.299+p[i+1]*.587+p[i+2]*.114;
+    p[i]  =(p[i]  *.18+g*.82)*.44*.74+38*.26;
+    p[i+1]=(p[i+1]*.18+g*.82)*.44*.74+52*.26;
+    p[i+2]=(p[i+2]*.18+g*.82)*.44*.74+48*.26;
+  }
+  c.putImageData(im,0,0);
+}
+
+// ---- drawing -------------------------------------------------------------
+function rebuildOverlay(){
+  const im=overlayCtx.createImageData(W,H), p=im.data;
+  for(let i=0,q=0;i<idx.length;i++,q+=4){
+    const v=idx[i];
+    if(!v) continue;
+    const c=REGIONS[v-1][2];
+    p[q]=c[0];p[q+1]=c[1];p[q+2]=c[2];p[q+3]=preview?255:110;
+  }
+  overlayCtx.putImageData(im,0,0);
+  dirty=false;
+}
+
+function fit(){
+  view.s=Math.min(cv.width/W, cv.height/H)*0.95;
+  view.ox=(cv.width-W*view.s)/2; view.oy=(cv.height-H*view.s)/2;
+}
+const toImg=(px,py)=>[Math.round((px-view.ox)/view.s), Math.round((py-view.oy)/view.s)];
+
+function resize(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;if(img){fit();draw();}}
+addEventListener('resize',resize);
+
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(!img) return;
+  if(dirty) rebuildOverlay();
+  const w=W*view.s, h=H*view.s;
+
+  if(preview){
+    ctx.drawImage(darkCv,view.ox,view.oy,w,h);
+    const tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H;
+    const t=tmp.getContext('2d');
+    t.filter='blur('+Math.max(1,W*0.006)+'px)';
+    t.drawImage(overlayCv,0,0);
+    t.filter='none'; t.globalCompositeOperation='source-in';
+    t.drawImage(baseCv,0,0);
+    ctx.drawImage(tmp,view.ox,view.oy,w,h);
+    hud.textContent='PREVIEW fog of war   |   P back to painting';
+    return;
+  }
+
+  ctx.drawImage(baseCv,view.ox,view.oy,w,h);
+  ctx.drawImage(overlayCv,view.ox,view.oy,w,h);
+
+  if(mouse && tool!=='fill'){
+    ctx.beginPath();
+    ctx.arc(mouse[0],mouse[1],brush*view.s/2,0,7);
+    ctx.strokeStyle=(tool==='erase'||altErase)?'#ff6b6b':'#fff';
+    ctx.lineWidth=1.5; ctx.stroke();
+  }
+  hud.textContent=`${idOf(active)}   tool: ${tool==='fill'?'fill':(tool==='erase'||altErase?'eraser':'brush')}`
+    +`   size ${brush}px   zoom ${(view.s*100|0)}%`;
+}
+
+// ---- painting -------------------------------------------------------------
+function snapshot(){undo.push(idx.slice());if(undo.length>12)undo.shift();}
+
+function stamp(x,y,val){
+  const r=brush/2, r2=r*r;
+  const x0=Math.max(0,x-r|0), x1=Math.min(W-1,x+r|0);
+  const y0=Math.max(0,y-r|0), y1=Math.min(H-1,y+r|0);
+  for(let yy=y0;yy<=y1;yy++){
+    const dy=yy-y;
+    for(let xx=x0;xx<=x1;xx++){
+      const dx=xx-x;
+      if(dx*dx+dy*dy<=r2) idx[yy*W+xx]=val;
+    }
+  }
+  dirty=true;
+}
+
+function line(a,b,val){
+  const d=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  const steps=Math.max(1,Math.ceil(d/(brush/4)));
+  for(let i=0;i<=steps;i++)
+    stamp(Math.round(a[0]+(b[0]-a[0])*i/steps), Math.round(a[1]+(b[1]-a[1])*i/steps), val);
+}
+
+function bucket(sx,sy,val){
+  if(sx<0||sy<0||sx>=W||sy>=H) return;
+  const start=sy*W+sx;
+  if(useBarrier && barrier[start]) return;
+  const seen=new Uint8Array(W*H);
+  const st=[start]; seen[start]=1; let n=0;
+  while(st.length){
+    const p=st.pop(); idx[p]=val; n++;
+    const x=p%W, y=(p/W)|0;
+    if(x>0)   push(p-1); if(x<W-1) push(p+1);
+    if(y>0)   push(p-W); if(y<H-1) push(p+W);
+  }
+  function push(q){
+    if(seen[q]) return;
+    if(useBarrier && barrier[q]) return;
+    seen[q]=1; st.push(q);
+  }
+  dirty=true;
+  return n;
+}
+
+// ---- input ----------------------------------------------------------------
+cv.addEventListener('mousedown',e=>{
+  if(!img) return;
+  const r=cv.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
+  if(panning){panStart={x:px,y:py,ox:view.ox,oy:view.oy};return;}
+  snapshot();
+  const [x,y]=toImg(px,py);
+  if(tool==='fill'){
+    const n=bucket(x,y,active);
+    if(n && n>W*H*0.35 && !confirm('The fill covered '+(n/(W*H)*100|0)+' % of the map — the line probably has a gap there.\n\nKeep it?'))
+      { idx=undo[undo.length-1].slice(); dirty=true; }
+  }else{
+    painting=true; last=[x,y];
+    stamp(x,y,(tool==='erase'||altErase)?0:active);
+  }
+  buildList(); draw();
+});
+
+cv.addEventListener('mousemove',e=>{
+  if(!img) return;
+  const r=cv.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
+  mouse=[px,py];
+  if(panStart){view.ox=panStart.ox+px-panStart.x;view.oy=panStart.oy+py-panStart.y;draw();return;}
+  if(painting){
+    const p=toImg(px,py);
+    line(last,p,(tool==='erase'||altErase)?0:active);
+    last=p;
+  }
+  draw();
+});
+addEventListener('mouseup',()=>{if(painting){painting=false;buildList();}panStart=null;});
+cv.addEventListener('mouseleave',()=>{mouse=null;draw();});
+
+cv.addEventListener('wheel',e=>{
+  if(!img) return; e.preventDefault();
+  const r=cv.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
+  const [ix,iy]=[(px-view.ox)/view.s,(py-view.oy)/view.s];
+  view.s*=e.deltaY<0?1.12:1/1.12;
+  view.ox=px-ix*view.s; view.oy=py-iy*view.s;
+  draw();
+},{passive:false});
+
+function setTool(t){
+  tool=t;
+  for(const [b,k] of [['tBrush','brush'],['tFill','fill'],['tErase','erase']])
+    document.getElementById(b).classList.toggle('on',k===t);
+  draw();
+}
+
+addEventListener('keydown',e=>{
+  if(e.code==='Space'){panning=true;e.preventDefault();}
+  if(e.key==='Alt'){altErase=true;draw();}
+  if(e.key==='b'||e.key==='B')setTool('brush');
+  if(e.key==='g'||e.key==='G')setTool('fill');
+  if(e.key==='e'||e.key==='E')setTool('erase');
+  if(e.key==='p'||e.key==='P'){preview=!preview;dirty=true;draw();}
+  if(e.key==='f'||e.key==='F'){fit();draw();}
+  if(e.key==='[')setBrush(brush-Math.max(2,brush*0.2));
+  if(e.key===']')setBrush(brush+Math.max(2,brush*0.2));
+  if(e.ctrlKey&&(e.key==='z'||e.key==='Z')&&undo.length){idx=undo.pop();dirty=true;buildList();draw();}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    active=((active-1+(e.key==='ArrowDown'?1:-1)+REGIONS.length)%REGIONS.length)+1;
+    buildList();draw();e.preventDefault();
+  }
+  if(/^[0-9]$/.test(e.key)){const n=e.key==='0'?10:+e.key;if(n<=REGIONS.length){active=n;buildList();draw();}}
+});
+addEventListener('keyup',e=>{
+  if(e.code==='Space')panning=false;
+  if(e.key==='Alt'){altErase=false;draw();}
+});
+
+function setBrush(v){
+  brush=Math.max(4,Math.min(400,Math.round(v)));
+  document.getElementById('size').value=brush;
+  document.getElementById('sizev').textContent=brush;
+  draw();
+}
+document.getElementById('size').oninput=e=>setBrush(+e.target.value);
+document.getElementById('tBrush').onclick=()=>setTool('brush');
+document.getElementById('tFill').onclick=()=>setTool('fill');
+document.getElementById('tErase').onclick=()=>setTool('erase');
+document.getElementById('btnPreview').onclick=()=>{preview=!preview;dirty=true;draw();};
+document.getElementById('btnUndo').onclick=()=>{if(undo.length){idx=undo.pop();dirty=true;buildList();draw();}};
+document.getElementById('btnBarrier').onclick=e=>{
+  useBarrier=!useBarrier; e.target.classList.toggle('on',useBarrier);
+};
+document.getElementById('btnClear').onclick=()=>{
+  snapshot();
+  for(let i=0;i<idx.length;i++) if(idx[i]===active) idx[i]=0;
+  dirty=true; buildList(); draw();
+};
+document.getElementById('mapfile').onchange=e=>e.target.files[0]&&loadImage(e.target.files[0]);
+document.body.addEventListener('dragover',e=>e.preventDefault());
+document.body.addEventListener('drop',e=>{
+  e.preventDefault();
+  const f=e.dataTransfer.files[0];
+  if(f&&f.type.startsWith('image'))loadImage(f);
+});
+
+document.getElementById('btnExport').onclick=()=>{
+  if(!img) return;
+  const miss=REGIONS.filter((_,i)=>!count(i+1)).map(r=>r[1]);
+  if(miss.length && !confirm('Not painted: '+miss.join(', ')+'\n\nExport anyway?')) return;
+  const out=document.createElement('canvas'); out.width=W; out.height=H;
+  const o=out.getContext('2d');
+  const im=o.createImageData(W,H), p=im.data;
+  for(let i=0,q=0;i<idx.length;i++,q+=4){
+    const v=idx[i];
+    if(v){const c=REGIONS[v-1][2];p[q]=c[0];p[q+1]=c[1];p[q+2]=c[2];p[q+3]=255;}
+    else {p[q]=p[q+1]=p[q+2]=0;p[q+3]=255;}
+  }
+  o.putImageData(im,0,0);
+  out.toBlob(b=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(b); a.download='regions_paint.png'; a.click();
+  });
+};
+
+buildList(); resize();
+</script>
+</body>
+</html>

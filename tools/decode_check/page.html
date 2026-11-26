@@ -1,0 +1,65 @@
+<!doctype html>
+<html><body><script type="module">
+// What tools/decode_check/check.cjs asks the browser. Each check returns plain numbers.
+const now = () => performance.now();
+const blobOf = async (url) => (await fetch(url, { cache: "no-store" })).blob();
+async function img(blob) {
+  const u = URL.createObjectURL(blob);
+  const i = new Image();
+  await new Promise((ok, no) => { i.onload = ok; i.onerror = no; i.src = u; });
+  return i;
+}
+function upload(g, src) {
+  const t = g.createTexture();
+  g.bindTexture(g.TEXTURE_2D, t);
+  // Phaser's own upload flags (WebGLTextureWrapper: pma true, flipY false)
+  g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false);
+  const t0 = now();
+  g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, src);
+  g.finish();
+  return [t, now() - t0];
+}
+function readBack(g, tex, w, h) {
+  const fb = g.createFramebuffer();
+  g.bindFramebuffer(g.FRAMEBUFFER, fb);
+  g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, tex, 0);
+  const px = new Uint8Array(w * h * 4);
+  g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px);
+  g.bindFramebuffer(g.FRAMEBUFFER, null);
+  return px;
+}
+const cmp = (a, b) => { let d = 0, m = 0; for (let k = 0; k < a.length; k++) { const x = Math.abs(a[k] - b[k]); if (x) { d++; if (x > m) m = x; } } return { bytes: a.length, differ: d, max: m }; };
+
+// phaserBitmaps.ts: the texels of `url` uploaded from an <img> and from createImageBitmap, and each one's
+// texImage2D time on the main thread
+window.textures = async (url) => {
+  const g = document.createElement("canvas").getContext("webgl");
+  const blob = await blobOf(url);
+  const i = await img(blob);
+  const b = await createImageBitmap(blob, { premultiplyAlpha: "premultiply", colorSpaceConversion: "default" });
+  const [ti, msImg] = upload(g, i), [tb, msBitmap] = upload(g, b);
+  return { url, size: [i.width, i.height], msImg: Math.round(msImg), msBitmap: Math.round(msBitmap), ...cmp(readBack(g, ti, i.width, i.height), readBack(g, tb, b.width, b.height)) };
+};
+
+// pngEncode.ts: a painted canvas (gradients, soft alpha, the shapes a glow or a frame has) encoded by
+// toDataURL and by an OffscreenCanvas in a worker - the two PNGs decoded and compared pixel for pixel
+window.encode = async (workerUrl) => {
+  const c = document.createElement("canvas");
+  c.width = 300; c.height = 220;
+  const x = c.getContext("2d");
+  const gr = x.createRadialGradient(150, 110, 5, 150, 110, 140);
+  gr.addColorStop(0, "rgba(255,200,40,0.95)"); gr.addColorStop(0.5, "rgba(120,40,200,0.35)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+  x.fillStyle = gr; x.fillRect(0, 0, 300, 220);
+  x.globalAlpha = 0.37; x.fillStyle = "#3fa0ff"; x.beginPath(); x.arc(90, 70, 50, 0, 7); x.fill();
+  x.globalAlpha = 0.81; x.strokeStyle = "#ff3355"; x.lineWidth = 7; x.strokeRect(20, 20, 260, 180);
+  const viaData = await img(await blobOf(c.toDataURL("image/png")));
+  const w = new Worker(workerUrl, { type: "module" });
+  const bitmap = await createImageBitmap(c);
+  const blob = await new Promise((ok) => { w.onmessage = (e) => ok(e.data.blob); w.postMessage({ id: 1, bitmap }, [bitmap]); });
+  const viaWorker = await img(blob);
+  const read = (im) => { const k = document.createElement("canvas"); k.width = im.width; k.height = im.height; const kx = k.getContext("2d"); kx.drawImage(im, 0, 0); return kx.getImageData(0, 0, im.width, im.height).data; };
+  return { size: [c.width, c.height], ...cmp(read(viaData), read(viaWorker)) };
+};
+window.ready = true;
+</script></body></html>

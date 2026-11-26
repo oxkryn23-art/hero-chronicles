@@ -1,0 +1,54 @@
+{
+  "avatar_skin_smooth": 3.0,
+  "_note_avatar_skin": "render_avatar.py only (the sprites never read it). The light on the skin smoothed and the texture kept (tools/blender/skin_smooth.py): sigma 3 px, no tone. Turned on 2026-09-29 for every head avatar but dagerna's own V3, after measuring the faceting on all ten. Milder than the others (sigma 3, not 5): the designer's call. Remove the key, or --skin-smooth 0, for the render without it.",
+  "_comment": "Grayet ('Archmage Tom.blend') \u2014 mage, ranged. mixamorig:Hips-rooted (Mixamo-retargeted), self-contained (staff bone-parented to mixamorig:LeftHand already, no build_base/place.py step needed). Facing determined empirically via test_yaws.py (0/90/160/180/270/340, ref_action mixamo.com.001): yaw=0 is a clean FRONT (face+staff crystal toward camera), yaw=180 a clean BACK (cape/back-of-head/staff raised) \u2014 confirmed by also checking yaw=160 (a ~20deg-off 3/4-back) and yaw=340 (a ~20deg-off 3/4-front), both consistent with FACE_FIX=20 (YAW_ALLY 160+20=180=true back; YAW_ENEMY 340+20=360=0=true front). Standard 2-view HERO (no 'views' key -> default Back/Front), like lena/ryass. Action mapping is the designer's own literal spec: mixamo.com->dead, mixamo.com.001->idle, mixamo.com.002->spell1 AND spell2 (shared via reuse), mixamo.com.003->spell3, mixamo.com.004->hit, mixamo.com.005 CONFIRMED a byte-for-byte duplicate of mixamo.com.001 (Blender pose-hash probe: 381 frames both, 57/57 common bones, 285/285 sampled pose components exact bit-for-bit matches, max diff 0.000000) \u2014 deliberately NOT a job here, per the designer's own instruction to ignore it.",
+  "base_blend": "render-sources/Archmage Tom.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "out_dir": "render-sources/grayet_render_out",
+  "face_fix": 20.0,
+  "frame_fill": 0.6,
+  "jobs": [
+    {
+      "src": "mixamo.com.001",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "spell1",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.002",
+      "out": "spell2",
+      "reuse": "spell1"
+    },
+    {
+      "src": "mixamo.com.003",
+      "out": "spell3",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com.004",
+      "out": "hit",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    },
+    {
+      "src": "mixamo.com",
+      "out": "dead",
+      "freeze_legs": false,
+      "ref_mode": "frame0"
+    }
+  ],
+  "_note_mask": "The 'skin' attribute is painted in THIS file ('Archmage Tom.blend', 8805 of 153817 body vertices), so nothing is copied. mask_protect is the staff, bone-parented to mixamorig:LeftHand: it has no 'skin' attribute, so the mask material reads 0 on it and it would otherwise be recoloured.",
+  "mask_snap": [
+    "Meshy_nobleman-staff-50k_output_unwrapped"
+  ],
+  "mask_snap_threshold": 115,
+  "_note_mask_snap": "MEASURED ON GRAYET, not copied. With his staff's `elem_step` set to black on all 25533 vertices and no skin - unpainted and unprotected - the step channel over the marked prop reaches max 115 across the idle frames, 99th percentile 57, 95th 1-2, mean 1.3. 115 is that maximum, so nothing unpainted is ever promoted. It happens to equal memfis's number and was not taken from it; his prop is a different mesh at a different density and the two were measured apart.",
+  "_note_mask_protect_removed": "The staff left `mask_protect` for `mask_snap` on 2026-09-24, at the designer's call, so its painted `step5_zbran` can reach the shader. The two keys contradict each other by design and the packer STOPs on both."
+}

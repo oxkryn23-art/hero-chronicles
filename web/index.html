@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <!-- The loading look (the developer's brief, 2026-11-05): the landing page's own painting, the same box and cut as
+         the landing (Landing.svelte .scene), darkened; its title (text in Cinzel, an inline SVG: src/lib/boot/bootLook.ts
+         TITLE_SVG) where the landing has it; a thin silver line with a
+         gold fill and its percent at the foot; and the mist already moving. In plain HTML and CSS, so the page is
+         never blank while the script downloads - the first paint has all of it:
+           - the picture: a 1.2 KB pre-blurred plate inlined below (--bl-lqip, src/lib/boot/plate-lqip.webp), the
+             sharp plate fetched at once (the preload; the same srcset and sizes as the landing, so the landing reuses
+             the very file) and faded in over it by /boot-splash.js;
+           - the mist: CSS strips of a 1.6 KB inlined texture (--bl-fog) under a 1.3 KB inlined mask (--bl-mask), from
+             the first frame, no script. The WebGL mist (src/lib/boot/bootMist.ts, a small module of its own, not the
+             game's bundle) starts on this screen after the first paint and fades in over the strips, which fade out
+             by as much (--gl); the landing then takes over that very canvas, so its mist never starts again.
+         The same classes draw the app's own loading screen (Loading.svelte): one look wherever the game loads.
+         src/lib/boot/inlineAssets.test.ts holds the inlined bytes to their files. The CSP allows no inline script and
+         no event-handler attribute, so everything that moves is /boot-splash.js and bootMist.ts. -->
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      imagesrcset="/landing/v2/plate-1280.webp 1280w, /landing/v2/plate-1920.webp 1920w, /landing/v2/plate-2560.webp 2560w, /landing/v2/plate-3840.webp 3840w"
+      imagesizes="max(100vw, 177.7vh)" />
+    <!-- boot-look -->
+    <style id="boot-look">
+      :root {
+        --bl-lqip: url(data:image/webp;base64,UklGRtwEAABXRUJQVlA4INAEAAAwLACdASrwAIcAPt1cpk2oqbAmLNWtCgAbiWVttoAsA1gbXUF7Vm8j/29jnRXzf/fbgD//wvcld8fcyp24WJAiL5Tp5VPNa2uYX3watrpBig3U8QwwhxgLv58eOnqb3W4IwnC0MXpZDaxaejJoII82hs9BUng6J044LVPhZYEy9ylxodD4xsjh+O0oYLYaxmkLO+Vb2NLf/45OZYiArJr8Qlr71eaX8201sWVApdTEmfI5xKhTX/6TxL7onxNJPb7MzKTNTKgVtCxhzK17y8h8/6qqMM5p8WGYf6NTRkjCKQ7kJR5SlyPuD2XzGFyWKPtI4M7zW05Oui58+TaHNVKbrlUMRAdsPIz+JopRu/Ec9MZXwu/lGXUaUcMsD64O8udnB1160Pe8FckbZI/ROAt2MwhJ6/LEgsh4E56ddDH2YlDBIskpfQYDBzJhNGOdji7+t1YCl2rqG+LeKg4hLG5lAZ1KAE0MViEsAAD+8KJQbaHdq6r4fZ6lpYgpf8srkbN+KoSiq3BCErVghkAXVSC0a6A6FzbPowVShqirGHsNmmqunEIJ5/Glf9ruWh9gC9n+qBjNsF9rphvOpZL/i61cGzwaamxGGC8POxG8gvpoxEmtUET+qUHtpjb2lm9gJ8uSSUuH+x7UJl+1wGXYfxZyFtO9tSdS69joA9DW21erOLovTD0OoWXYvHmOsatrgq45HBLzwcsuaDlanLWphe8Ltb9+qy7G38LbfvSPjVVwOE5Jfo0eG+jLGyJepEsXuPeVIJIiujC+nazTYN1RZrw0l60GTa2+x2RSGKgS68+ipt860vb/zXgIQCBCA+iIED4vUx3ZTabzUAeOA1A6QcXSw+JE1iPgiqyvyOsqTlZRYz8nO7luScrerIrDCSZIaXXwAxdobI1wkizLaXw+S3cW/3+jXrjCORn1jG52kobwnV35GTs8LbNjikYGpvkOJOD1tNWKDmG8b/Vd7wPzbwjfzTHT7hlTeQWcqXZLIcXEP42NTzIf3kBED6DK6NuHi8wVAW9Ylivdy9TV/7HNxpt5HEODNlarYkqkC6w0JGuHL4Tg070t5AkTnsylCam1A4lL9kdZTDrIUkOqjkjewt4G2qNlmOBbGQeQLAPZ5Nwl7FRHakaSSjS5QyfRrPLHPPfqpXRDno3ENGpm4I0UKjYrOXpHu3rXmSSW3b8xVFhi5NDPyoqyGTNFPq8EeSXNWsWJEBDZ/blIXyvQfL7ATMfu+OVWnfd3cNdU35M6/s2w5wpEqkdmAALfy4lXoN6c0xS5jeiqQ8j6z8LfjyID+zPxpQxyQuZjoYk9P1QYwS+1zR4Cy+Y3A7JSfsMYcDTy3sZDNPX5fk1dfhaoFjg1yZF6NW2k11HRJzwr1kBwhALxWQNZqF76e9FytrQzJeaj+Q7pWpj/Q0rmkH1FDTfYFfrEKTQnjMqAPoTi1+ubGeGzzk7BB8dywAchc05/T9iDgNigTvdFCQG/w86VL1gAuew1zF/2qYruL6SgtAfrXnVL/2s89gYIYqPquftWyqBCi/XuTqzSlvT/mAa6HvTan+BVs+myeAjHhz4yLuoVE4PyzDoXWszqLeivf5LkjhQDjBs6Z+lx2y+h8nSXVZ/T+tyfc1IABVYzj/mbAf+1GjSAAA==);
+        --bl-fog: url(data:image/webp;base64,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);
+        --bl-mask: url(data:image/webp;base64,UklGRvgEAABXRUJQVlA4TOsEAAAv74AhEE2obSNJ0UPo/ht+xjii/xMQPhZTiKcoOwyo10Kf3kYwuZURFlQJYcVjNb4VSbJs27at+v8/PS5ZxjVLyad+UaiPjQIK9d3BoT12UEhojxUiFLZtg7SD/9/lbQI+yJ/+/9P/v2P6N9LHQw+6Mj7wgXmaHyR8CMe4tAZC2sfR5kl+mJOUcXkFNHYWOW0EAZG1lwYSBNv0JEFSBARdGUEeLGAngWAgi5QrOwiasIlniTIYwOHSCpKwo8g5fwARZZbXBkgTbc1zEFkEDFwfMG2N7SQUEZTRtRExEVA8DQMRZF6bkNREOU3AQIzMcnFNM0XkpEE5EGFXJlwSEUk8CUQRQVwaWRBAWDBPElkF5ZVxV1MQOW4nIQYYg7wooSZoSoLGeQfKIaMrYitiarIBgnMSAyYiBrwcYR+LIoLiuAHhSdghiAGqy7G4IAeJBTnGWQUoxiIuRayisbDZoiFtxHk9EFRU18HdNm1JU0GUHONMEtBANNCLE8KH0ApoCrJJksyZVqCIiD40XxyJrgJiCoIsIA8bTn0DlhPFvHn16y0gIoDIchTJKE6mAcUwMO+X5q6mbYuItIltGhBx+o9xB3KKgQ+b1+XuIpoKCCIGIknEE7yXpYJqxu9ek+4tLYgbsgmSoEE8zY/ehBimiu9ekHsviCxoCoggbWRQz8IvBYZhYqb3q9F7QUVhBbHlaJiRE8/z/gLsOEMz80rcdWFhYUFkkaMZEMTwVL/WHRiqmeb9KnR371u6ARU3EUDaMSGKp/u3+gyHqama76dmh3V3RRA23Q4oJCAjBBXPd7/caKo5zFMbdXcVFEENtQWWlmMQNPGc7y+Qapqp9zyze3fXFIEVREHbtjboEMMT/6jbgmlq6vtprZ+6gnYjO2qaCOxoOTbFk/95CzPxPrx7OoG7996JsIupbCYa6GBUDi/w/gJi4s3Uhz+d9b5dZLFVVBBNAI3ZKiZe49dnWDMM0/f4PMK99xa5E12QRRZSMIIcmniZ/rwLhmZi/up5fO69y6IiiyiihoaRNNTwUv829xLDUMP7ryfhfe+neSMeW2EBAYFwiBperR/Jgj20919PwL3vW+MWXBZYQxAyAop6xwv+/Mm2ycg47786l3vfu6YuqGxqKUEQFE3Di/bncgMSjPT9fv/PBASC/i3de3dzUWRRbEMs823BMPHKP79WlpbGsJp3UfTviSrrpjyOah64yyqtueK2II4GEWP1jlfvr9tjsEVAHshgHiymoNnGDrBvM4wEWlBkTQUEkCBrmIkr+PnTXZHEiAxGI/BBiCMIJi3wXhiBDJa0VVjQ5GhRQ++4jL++1odJEOHI2EYHARNjmYWEdKR46Ky0yNLCLMeKmuJSvr/fuwogQI6EwfD4HtC2FDCQiCRAQhQEE4gxhhmuZx0WTIBwdAh64LDQJjiCUAYGAd0htByT947TDBd1d11tR5CwEAZCwYTEEAhwBEqOCSYhFNUM1/XXvcty82+aZYOkCUgGZoABYfxLA8MZmXhzab9+3be7qRhmEjCGKWQYkgmE8a8TArKBaeLq7kd83a4KaIYJFaA5G8cAgzSQjH8djTXDJb5/fe6tohmCFIWyswPEwwADOUoYEQwzXOf78/Nvu7u0yFEKQHIkHxQEPhIEiGqGK/6DiimKB0A2DhX/djFMEDX86f8//f/bhAA=);
+      }
+      /* Cinzel for the line's words and the title, declared here as public/fonts/fonts.css declares it (that file comes
+         after the splash): they wait for it, hidden, rather than show in another face first (/boot-splash.js `bl-fonts`,
+         the title's `in`), and show anyway after 3 s */
+      @font-face { font-family: "Cinzel"; font-style: normal; font-display: swap; font-weight: 400 900;
+        src: url("/fonts/cinzel-latin.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      #boot-splash:not(.bl-fonts) .bl-row { opacity: 0; animation: bl-late 0s 3s forwards; }
+      @keyframes bl-late { to { opacity: 1; } }
+      #boot-splash { position: fixed; inset: 0; z-index: 1000; }
+      .bl { --u: min(calc(100cqw / 1920), calc(100cqh / 1080)); overflow: hidden; container-type: size; background: #070a17; color: #e6e8f2; }
+      .bl.loading { position: fixed; inset: 0; }
+      /* the landing's 16:9 box over the window, focused on the wanderer and the cathedral (Landing.svelte .scene) */
+      .bl-scene {
+        z-index: 0; --fx: 0.5; --fy: 0.55;
+        --sw: max(100cqw, calc(100cqh * 16 / 9)); --sh: max(100cqh, calc(100cqw * 9 / 16));
+        position: absolute; width: var(--sw); height: var(--sh);
+        left: calc((100cqw - var(--sw)) * var(--fx)); top: calc((100cqh - var(--sh)) * var(--fy));
+        background: #070a17 var(--bl-lqip) 0 0 / 100% 100% no-repeat;
+      }
+      .bl-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+      .bl-plate { opacity: 0; transition: opacity 0.4s ease-out; }
+      .bl-plate.in { opacity: 1; }
+      .bl-plate.now { transition: none; }
+      /* the landing's own shading of its sky and ground (Landing.svelte .scene::after) */
+      .bl-scene::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+        background: linear-gradient(180deg, rgba(4, 6, 16, .45), transparent 22%, transparent 64%, rgba(4, 6, 16, .55)); }
+      /* the mist: the landing's CSS strips, their texture and mask inlined; --bl-t (s) puts every strip where a
+         strip started with the page would be, so a loading screen that opens later carries on the same drift */
+      .bl-mist { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: calc(1 - var(--gl, 0)); }
+      .bl-fogs { position: absolute; inset: 0;
+        -webkit-mask: var(--bl-mask) 0 0 / 100% 100% no-repeat; mask: var(--bl-mask) 0 0 / 100% 100% no-repeat; }
+      .bl-fog { position: absolute; left: -2%; right: -2%; }
+      .bl-fog i { position: absolute; top: 0; bottom: 0; left: 0; width: 200%; will-change: transform;
+        background: var(--bl-fog) repeat-x 0 0 / 50% 100%;
+        animation: bl-drift-r 150s linear infinite; animation-delay: calc(var(--bl-t, 0) * -1s); }
+      .bl-fog.far { top: 40%; height: 24%; opacity: .5; }
+      .bl-fog.mid { top: 47%; height: 28%; opacity: .36; }
+      .bl-fog.mid i { animation-name: bl-drift-l; animation-duration: 105s; background-position: 37% 0; }
+      .bl-fog.low { top: 54%; height: 28%; opacity: .28; }
+      .bl-fog.low i { animation-duration: 72s; background-position: 71% 0; }
+      .bl-fog.veil { top: 64%; height: 50%; opacity: .26;
+        -webkit-mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, .35) 35%, rgba(0, 0, 0, .35) 65%, #000);
+        mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, .35) 35%, rgba(0, 0, 0, .35) 65%, #000); }
+      .bl-fog.veil i { animation-name: bl-drift-l; animation-duration: 90s; background-position: 13% 0; }
+      @keyframes bl-drift-r { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+      @keyframes bl-drift-l { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+      .bl-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; display: block; }
+      /* darker than the landing, so the words stand out; the landing has none of it */
+      .bl-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(4, 5, 12, 0.18), rgba(3, 4, 10, 0.62)), rgba(5, 7, 16, 0.3); }
+      /* the words: the landing's column (Landing.svelte .ui) - the title where the landing's title is */
+      .bl-ui { --nav-f: clamp(13px, calc(var(--u) * 15), 20px); position: absolute; inset: 0; z-index: 2; box-sizing: border-box;
+        display: flex; flex-direction: column; align-items: center; padding: calc(var(--u) * 46) 0 calc(var(--u) * 26); pointer-events: none; }
+      .bl-nav { flex: none; height: calc(var(--nav-f) * 1.4); }
+      .bl-title { flex: 0 1 auto; min-height: 34px; width: 100%; box-sizing: border-box; margin: max(8px, calc(var(--u) * 46 - var(--nav-f) * 1.4)) 0 0;
+        display: flex; justify-content: center; }
+      /* the title: text in Cinzel, engraved silver (bootLook.ts TITLE_SVG), in the box the title picture had */
+      .bl-title svg { display: block; width: min(calc(var(--u) * 960), 100%); height: auto; max-height: 100%; overflow: visible;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .55)) drop-shadow(0 0 10px rgba(0, 0, 0, .35));
+        opacity: 0; transition: opacity 0.4s ease-out; animation: bl-late 0s 3s forwards; }
+      .bl-title.in svg { opacity: 1; }
+      .bl-title.now svg { transition: none; }
+      .bl-room { flex: 1 1 0; min-height: 8px; }
+      .bl-bottom { flex: none; width: min(560px, calc(100% - 48px)); margin-bottom: max(18px, calc(var(--u) * 132));
+        display: flex; flex-direction: column; align-items: stretch; gap: 10px; pointer-events: auto; }
+      /* the line: a thin silver rule between two diamonds, filled in gold to a bright diamond head */
+      .bl-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+      .bl-msg { margin: 0; font: 600 clamp(12px, calc(var(--u) * 15), 18px) Cinzel, Georgia, serif; letter-spacing: .26em; text-transform: uppercase;
+        color: #d9dce6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        text-shadow: 0 2px 8px #000, 0 0 14px rgba(0, 0, 0, .85), 0 0 4px rgba(0, 0, 0, .9); }
+      .bl-pct { font: 700 clamp(12px, calc(var(--u) * 15), 18px) Cinzel, Georgia, serif; letter-spacing: .08em; color: #ffe2a0;
+        font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, .8); }
+      .bl-line { position: relative; height: 2px; margin: 0 9px; background: linear-gradient(90deg, rgba(201, 205, 218, .25), rgba(201, 205, 218, .55) 50%, rgba(201, 205, 218, .25));
+        box-shadow: 0 0 6px 1px rgba(0, 0, 0, .55); }
+      .bl-line::before, .bl-line::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; box-sizing: border-box;
+        border: 1px solid #c9cdda; background: #0b0e1c; transform: translate(-50%, -50%) rotate(45deg); }
+      .bl-line::before { left: -5px; }
+      .bl-line::after { left: calc(100% + 5px); }
+      .bl-fill { position: absolute; left: 0; top: -0.5px; bottom: -0.5px; width: calc(var(--p, 0) * 100%);
+        background: linear-gradient(90deg, rgba(214, 176, 108, .25), #e8c476 70%, #ffe9a8); box-shadow: 0 0 10px rgba(255, 220, 150, .7); }
+      .bl-fill::after { content: ""; position: absolute; right: -4px; top: 50%; width: 7px; height: 7px; transform: translateY(-50%) rotate(45deg);
+        background: #fff6d8; box-shadow: 0 0 12px 3px rgba(255, 220, 150, .9); }
+      /* nothing true to say about how far along it is: a glint runs along the line instead (Loading.svelte) */
+      .bl-line.indet { overflow: hidden; }
+      .bl-line.indet .bl-fill { width: 22%; animation: bl-glint 1.6s ease-in-out infinite; }
+      .bl-line.indet .bl-fill::after { display: none; }
+      @keyframes bl-glint { from { left: -22%; } to { left: 100%; } }
+      /* the end: the splash fades away; `bare` - the landing under it already shows the same picture and mist */
+      #boot-splash.bl-out { pointer-events: none; opacity: 0; transition: opacity 0.45s ease-in; }
+      #boot-splash.bl-bare, #boot-splash.bl-bare::before { background: transparent; }
+      #boot-splash.bl-bare .bl-scene, #boot-splash.bl-bare::before { visibility: hidden; }
+      #boot-splash.bl-free { pointer-events: none; }
+      /* An upright window (Landing.svelte, max-width 700px): the painting as a band over a blurred copy of itself. */
+      @media (max-width: 700px) {
+        .bl::before { content: ""; position: absolute; inset: -40px; filter: blur(18px) brightness(.5) saturate(.9);
+          background: #0b0f22 var(--bl-lqip) 30% 50% / cover no-repeat; }
+        .bl-scene { --sw: calc(100cqw / 0.6); --sh: calc(100cqw / 0.6 * 9 / 16);
+          left: calc(100cqw / 0.6 * -0.215); top: calc(40cqh - 100cqw / 0.6 * 9 / 32);
+          -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 84%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 14%, #000 84%, transparent); }
+        .bl-ui { padding: 14px 16px; }
+        .bl-title { margin-top: max(8px, calc(max(64px, 9cqh) - 14px - var(--nav-f) * 1.4)); }
+        .bl-title svg { width: min(100%, 520px); }
+        .bl-bottom { margin-bottom: max(24px, 12cqh); }
+        .bl-msg { letter-spacing: .16em; }
+      }
+      /* A short landscape window (Landing.svelte, max-height 500px). */
+      @media (max-height: 500px) and (min-width: 701px) {
+        .bl-scene { --fy: 0.45; }
+        .bl-ui { padding: 14px 0 8px; }
+        .bl-title { margin-top: max(6px, calc(36px - var(--nav-f) * 1.4)); }
+        .bl-title svg { width: min(40cqw, 420px, 100%); }
+        .bl-bottom { margin-bottom: 16px; }
+      }
+      /* A phone or tablet: the game is its 1920x1080 stage, letterboxed (landscapeStage.css). Before the script has
+         put the stage up this box stands where it will be, so nothing moves when it does. */
+      @media (hover: none) and (pointer: coarse) {
+        html:not(.ls-stage) { height: 100%; background:
+          radial-gradient(ellipse 70% 80% at 50% 50%, rgba(232, 196, 118, 0.07), rgba(232, 196, 118, 0) 70%),
+          radial-gradient(ellipse at 50% 50%, #15120d 0%, #0a0907 55%, #040303 100%); }
+        #boot-splash { inset: auto; left: 50%; top: 50%; translate: -50% -50%;
+          width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); }
+      }
+      html.ls-stage #boot-splash { inset: auto; translate: none; left: var(--ls-x, 0px); top: var(--ls-y, 0px); width: 1920px; height: 1080px; }
+      /* Reduced motion: the mist keeps a drift four times slower (Landing.svelte), no glint. */
+      @media (prefers-reduced-motion: reduce) {
+        .bl-fog i { animation-duration: 600s; }
+        .bl-fog.mid i { animation-duration: 420s; }
+        .bl-fog.low i { animation-duration: 288s; }
+        .bl-fog.veil i { animation-duration: 360s; }
+        .bl-line.indet .bl-fill { animation: none; left: 39%; }
+      }
+    </style>
+    <!-- /boot-look -->
+    <!-- The tab's icon. The same list stands on the server's own pages
+         (src/server/favicon-links.ts); a new picture bumps ?v= in both. -->
+    <link rel="icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=1" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=1" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1" />
+    <title>Hero Chronicles</title>
+  </head>
+  <body>
+    <!-- boot-splash -->
+    <div id="boot-splash" class="bl" aria-hidden="true">
+      <div class="bl-scene">
+        <picture>
+          <source type="image/webp" srcset="/landing/v2/plate-1280.webp 1280w, /landing/v2/plate-1920.webp 1920w, /landing/v2/plate-2560.webp 2560w, /landing/v2/plate-3840.webp 3840w" sizes="max(100vw, 177.7vh)" />
+          <img class="bl-plate" src="/landing/v2/plate-1920.jpg" alt="" fetchpriority="high" decoding="async" />
+        </picture>
+        <div class="bl-mist">
+          <div class="bl-fogs"><div class="bl-fog far"><i></i></div><div class="bl-fog mid"><i></i></div><div class="bl-fog low"><i></i></div></div>
+          <div class="bl-fog veil"><i></i></div>
+        </div>
+      </div>
+      <div class="bl-shade"></div>
+      <div class="bl-ui">
+        <div class="bl-nav"></div>
+        <div class="bl-title"><svg class="hc-title" viewBox="0 0 1028 131" width="1028" height="131" role="img" aria-label="Hero Chronicles"><defs><linearGradient id="hc-title-silver" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="80"><stop offset="0" stop-color="#ffffff"/><stop offset=".1" stop-color="#eeeef0"/><stop offset=".4" stop-color="#d3d3d7"/><stop offset=".64" stop-color="#a6a6ac"/><stop offset=".82" stop-color="#8d8d95"/><stop offset=".9" stop-color="#bdbdc2"/><stop offset=".95" stop-color="#f4f3f2"/><stop offset="1" stop-color="#6c6e75"/></linearGradient><linearGradient id="hc-title-star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3c4ca"/><stop offset="1" stop-color="#f4f3f2"/></linearGradient><linearGradient id="hc-title-rule" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9cdda" stop-opacity="0"/><stop offset=".35" stop-color="#e4e6ec" stop-opacity=".85"/><stop offset="1" stop-color="#f6f7fa"/></linearGradient></defs><text x="514" y="80" text-anchor="middle" textLength="1012" lengthAdjust="spacing" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="96" fill="url(#hc-title-silver)" stroke="#23252c" stroke-opacity=".55" stroke-width="1.6" paint-order="stroke">HERO CHRONICLES</text><g class="hc-title-orn"><rect x="286" y="109" width="212" height="2" fill="url(#hc-title-rule)"/><rect x="530" y="109" width="212" height="2" fill="url(#hc-title-rule)" transform="rotate(180 636 110)"/><path d="M514 97 L516.8 107.2 L527 110 L516.8 112.8 L514 123 L511.2 112.8 L501 110 L511.2 107.2 Z" fill="url(#hc-title-star)" stroke="#23252c" stroke-opacity=".45" stroke-width=".8"/></g></svg></div>
+        <div class="bl-room"></div>
+        <div class="bl-bottom">
+          <div class="bl-row"><p class="bl-msg">Loading game…</p><span class="bl-pct"></span></div>
+          <div class="bl-line"><div class="bl-fill"></div></div>
+        </div>
+      </div>
+    </div>
+    <script src="/boot-splash.js" async></script>
+    <!-- /boot-splash -->
+    <!-- The stylesheets stand AFTER the splash, not in the head: everything the splash draws is inline above, and a
+         stylesheet blocks the painting only of what follows it - so the splash paints as soon as the page is here,
+         not after ~350 KB of the game's CSS has shared the line with the picture. The game's own CSS goes here too
+         in a build (web/bootMistEntry.ts, appCssAfterSplash). A stylesheet still holds the game's script back until
+         it has come, so the app never starts unstyled.
+         Onyx & Gold theme fonts: Cinzel headings/numbers, Manrope body.
+         Served by the game itself (public/fonts/fonts.css says why): no
+         visitor's address goes to Google, and the CSP names no font host. -->
+    <link href="/fonts/fonts.css" rel="stylesheet" />
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

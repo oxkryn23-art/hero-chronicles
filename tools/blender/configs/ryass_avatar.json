@@ -1,0 +1,33 @@
+{
+  "_comment": "Ryass - HEAD AVATAR ONLY. render_avatar.py reads this; the sprites are rendered from ryass.json and never from here. It exists because his avatar is rendered from a different .blend than his sprites: ryass_avatar.blend is ryass_base.blend with the step paint folded again so that the GLASSES carry step 4 over the whole frame (a copy made 2026-09-29; ryass_base.blend itself was not opened for writing). On a sprite the frames are thinner than a pixel and the paint does nothing (ryass.json, _note_glasses); on the face they are what the mask overlay's #00B300 lines up with.",
+  "base_blend": "render-sources/ryass_avatar.blend",
+  "camera_script": "tools/blender/sprite_cam_v6.py",
+  "face_fix": 0.0,
+  "frame_fill": 0.8,
+  "jobs": [
+    {
+      "src": "mixamo.com",
+      "out": "idle",
+      "freeze_legs": true,
+      "ref_mode": "median"
+    }
+  ],
+  "avatar_skin_smooth": 8.0,
+  "_note_avatar_skin": "Sigma 8, against 5 for most of the roster: his face is coarser and 5 left the planes of light visible ('FIX 2', 2026-09-29). No tone.",
+  "avatar_face_mesh_smooth": {
+    "repeat": 20,
+    "ball": [
+      -0.04,
+      0.02,
+      0.05,
+      0.045
+    ]
+  },
+  "_note_avatar_face_mesh": "His left cheek (the viewer's left) is a few huge flat triangles with strands of hair fused into it as thin blades. The mesh is smoothed inside a ball in Head-bone space, in memory only; the glasses sit at the ball's edge, where the weight is ~0. 1445 vertices.",
+  "avatar_face_tex_blur": {
+    "sigma": 12,
+    "min_weight": 0.15
+  },
+  "_note_avatar_face_tex": "The texture still carries faint streaks along the same blades once the cheek is flat; blurred inside the same ball, sigma 12 texels of the 4096 texture.",
+  "_note_avatar_args": "The rest of the recipe is arguments: --zoom 1.20 --center-face --hdri courtyard --flat-light 0.8 --persp 22 --cam-yaw 25 --head-yaw -25. The camera stands 25 degrees to the viewer's right of a head that keeps facing where it faced, which turns the damaged cheek away from the lens."
+}
