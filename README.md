@@ -1,5 +1,7 @@
 # Hero Chronicles — a turn-based 4v4 RPG in the browser
 
+**[Play it in your browser](https://hero-chronicles.onrender.com/)** (a free Render instance: the first visit after a quiet spell takes about a minute to wake it up, and the game state resets now and then).
+
 A browser monster-collector RPG with **server-authoritative, deterministic
 turn-based combat**: summon heroes, gear them up, clear PvE regions, fight
 other players in the Arena and run a guild. Built end-to-end in TypeScript —
