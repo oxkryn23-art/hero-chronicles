@@ -1,0 +1,21 @@
+# Render Blueprint: the public demo of Hero Chronicles on Render's free plan (one Docker web service, the same image
+# as the Dockerfile). Create it once from https://render.com/deploy?repo=https://github.com/oxkryn23-art/hero-chronicles
+#
+# Free plan notes: the service sleeps after 15 minutes without visitors (the first visit then takes about a minute)
+# and has no persistent disk, so the game state starts fresh after a sleep or a deploy. That is fine for a demo.
+# autoDeploy is off: every build clones the repository with its Git LFS sprites (about 1 GB of GitHub's free monthly
+# LFS bandwidth), so deploy by hand from the Render dashboard ("Manual Deploy") when a change should go live.
+services:
+  - type: web
+    name: hero-chronicles
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: false
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # required in production (src/server/seed-salt.ts); Render generates a random value once
+      - key: SEED_SALT
+        generateValue: true
