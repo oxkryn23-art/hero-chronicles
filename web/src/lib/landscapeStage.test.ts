@@ -112,6 +112,68 @@ describe("installLandscapeStage", () => {
     expect(document.getElementById("app")!.hasAttribute("inert")).toBe(false);
     off();
   });
+
+  it("keeps the stage's zoom while the on-screen keyboard is up for a text field, and follows a real resize otherwise", async () => {
+    const m = await import("./landscapeStage");
+    const { win, vv, fire } = fakeWindow(844, 390, true);
+    m.installLandscapeStage(document, win);
+    const meta = () => document.querySelector("meta")!.getAttribute("content");
+    const before = meta();
+    const input = document.createElement("input");
+    document.body.appendChild(input);
+    input.focus();
+    Object.assign(vv, { width: 844, height: 170 }); // the keyboard
+    fire("vv:resize");
+    expect(meta()).toBe(before);
+    Object.assign(vv, { width: 844, height: 390 }); // the keyboard goes, the field keeps the focus
+    fire("vv:resize");
+    expect(meta()).toBe(before);
+    input.blur();
+    Object.assign(vv, { width: 900, height: 300 }); // not typing: a real change of the screen's shape
+    fire("vv:resize");
+    expect(meta()).toMatch(new RegExp(`^width=${layoutWidthFor(900 / 300)}, `));
+  });
+});
+
+describe("full screen on the first touch", () => {
+  function fakeDoc(enabled: boolean, grant: boolean) {
+    const listeners = new Map<string, () => void>();
+    const requestFullscreen = vi.fn(() => (grant ? Promise.resolve() : Promise.reject(new Error("denied"))));
+    const doc = {
+      fullscreenEnabled: enabled,
+      fullscreenElement: null,
+      documentElement: { requestFullscreen },
+      addEventListener: (t: string, f: () => void) => listeners.set(t, f),
+      removeEventListener: (t: string) => listeners.delete(t),
+    } as unknown as Document;
+    return { doc, requestFullscreen, tap: () => listeners.get("pointerup")?.(), listening: () => listeners.has("pointerup") };
+  }
+  const flush = () => new Promise((r) => setTimeout(r, 0));
+
+  it("asks on the first touch, then locks landscape and stops asking", async () => {
+    const { enterFullscreenOnFirstTouch } = await import("./landscapeStage");
+    const lock = vi.fn(() => Promise.resolve());
+    const { doc, requestFullscreen, tap, listening } = fakeDoc(true, true);
+    enterFullscreenOnFirstTouch(doc, { screen: { orientation: { lock } } } as unknown as Window);
+    expect(requestFullscreen).not.toHaveBeenCalled();
+    tap();
+    await flush();
+    expect(requestFullscreen).toHaveBeenCalledOnce();
+    expect(lock).toHaveBeenCalledWith("landscape");
+    expect(listening()).toBe(false);
+  });
+
+  it("asks again on the next touch when the browser said no, and never where there is no Fullscreen API", async () => {
+    const { enterFullscreenOnFirstTouch } = await import("./landscapeStage");
+    const refused = fakeDoc(true, false);
+    enterFullscreenOnFirstTouch(refused.doc, {} as Window);
+    refused.tap();
+    await flush();
+    expect(refused.listening()).toBe(true);
+    const none = fakeDoc(false, true);
+    enterFullscreenOnFirstTouch(none.doc, {} as Window);
+    expect(none.listening()).toBe(false);
+  });
 });
 
 /**

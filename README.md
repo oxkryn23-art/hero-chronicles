@@ -137,7 +137,7 @@ rewards are never trusted from the client.
 ## Tests
 
 - **Server, engine and tools:** `npm test` — 253 test files, 2,680 tests
-- **Web client:** `npm --prefix web test` — 372 test files, 4,432 tests
+- **Web client:** `npm --prefix web test` — 372 test files, 4,435 tests
 - A few asset-pipeline checks (sheet hashes against their PNG sources, mask
   overlays, dev-only 3D models) need source files that are not shipped in this
   repository and skip themselves without them (5 root and 40 web tests).

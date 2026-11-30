@@ -151,6 +151,12 @@ export function installLandscapeStage(doc: Document = document, win: Window = wi
     doc.head.appendChild(meta);
   }
   let layoutW = 0;
+  let appliedAspect = 0;
+  /** A text field has the focus: the on-screen keyboard is up, or about to be. */
+  const typing = (): boolean => {
+    const a = doc.activeElement as HTMLElement | null;
+    return !!a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.isContentEditable);
+  };
 
   const apply = () => {
     // The visual viewport always has the screen's aspect, whatever the meta
@@ -162,6 +168,12 @@ export function installLandscapeStage(doc: Document = document, win: Window = wi
     const vh = vv ? vv.height : win.innerHeight;
     if (!(vw > 0 && vh > 0)) return;
     const aspect = vw / vh;
+    // The on-screen keyboard takes a slice off the visual viewport's height,
+    // never its width. Re-zooming for it shrank the whole stage to a strip
+    // while the player typed in the chat: the stage stays as it is until the
+    // keyboard goes (its resize, or the field's focusout, applies again).
+    if (appliedAspect > 0 && typing() && aspect > appliedAspect * 1.08) return;
+    appliedAspect = aspect;
     const want = layoutWidthFor(aspect);
     // One px of slack: a browser bar that shows or hides moves the aspect by a
     // hair, and re-zooming the whole page for it is not worth a flicker.
@@ -188,5 +200,33 @@ export function installLandscapeStage(doc: Document = document, win: Window = wi
   win.addEventListener("resize", apply);
   win.addEventListener("orientationchange", apply);
   win.visualViewport?.addEventListener("resize", apply);
+  doc.addEventListener("focusout", () => win.setTimeout?.(apply, 350));
+  enterFullscreenOnFirstTouch(doc, win);
   return true;
+}
+
+/**
+ * Full screen on the first touch - a browser grants it only inside a user
+ * gesture - so the stage gets the whole screen instead of the part the
+ * address bar and the system bars leave. Where the browser allows it
+ * (Android Chrome), landscape is locked as well. Asked for until it is granted
+ * once; a player who leaves full screen afterwards is not asked again.
+ * iPhone Safari has no Fullscreen API for pages: there the web app manifest
+ * (Add to Home Screen) opens the game without the browser's bars.
+ */
+export function enterFullscreenOnFirstTouch(doc: Document = document, win: Window = window): void {
+  const root = doc.documentElement;
+  if (!doc.fullscreenEnabled || typeof root.requestFullscreen !== "function") return;
+  const ask = () => {
+    if (doc.fullscreenElement) return doc.removeEventListener("pointerup", ask, true);
+    root.requestFullscreen({ navigationUI: "hide" }).then(
+      () => {
+        doc.removeEventListener("pointerup", ask, true);
+        const orientation = win.screen?.orientation as (ScreenOrientation & { lock?: (o: string) => Promise<void> }) | undefined;
+        orientation?.lock?.("landscape").catch(() => {});
+      },
+      () => {},
+    );
+  };
+  doc.addEventListener("pointerup", ask, true);
 }

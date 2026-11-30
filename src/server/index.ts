@@ -23,6 +23,7 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { notModified } from "./notModified";
 import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
+import { compress } from "hono/compress";
 import { HTTPException } from "hono/http-exception";
 import { randomUUID } from "node:crypto";
 import { RunError, accountNeedsName, type DungeonDef, type GearSlot, type GuildRole } from "../game/types";
@@ -2682,6 +2683,10 @@ app.use("/*", async (c, next) => {
   return c.text("Not Found", 404);
 });
 
+// The built client's text files (the JS bundles, CSS, JSON, SVG) go out gzipped
+// to a browser that accepts it - about a third of the bytes. Pictures and
+// audio are compressed already and pass through as they are.
+app.use("/*", compress());
 app.use("/*", notModified);
 app.use("/*", serveStatic({
   root: "./web/dist",
